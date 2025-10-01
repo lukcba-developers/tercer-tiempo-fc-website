@@ -1,0 +1,541 @@
+.donations {
+  background: linear-gradient(180deg, var(--blanco) 0%, var(--gris-claro) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hero de Donaciones con Imagen */
+.donations-hero {
+  position: relative;
+  height: 500px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--spacing-xxl);
+  box-shadow: var(--shadow-xl);
+}
+
+.donations-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.donations-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+    rgba(45, 90, 61, 0.9) 0%,
+    rgba(58, 115, 80, 0.8) 50%,
+    rgba(197, 162, 60, 0.3) 100%);
+  z-index: 2;
+}
+
+.donations-hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 3;
+  width: 90%;
+  max-width: 800px;
+}
+
+.donations-hero-content .section-title {
+  color: var(--blanco);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: var(--spacing-md);
+}
+
+.donations-hero-content .section-subtitle {
+  color: var(--blanco);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+  opacity: 0.95;
+}
+
+.donations-hero-content .badge-tercer-puesto {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Sección de Impacto */
+.impact-section {
+  margin-bottom: var(--spacing-xxl);
+  position: relative;
+  z-index: 1;
+}
+
+.impact-title {
+  font-size: 2rem;
+  color: var(--verde-oscuro);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  font-weight: 700;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.impact-card {
+  background: var(--blanco);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: all var(--transition-base);
+  border: 1px solid rgba(197, 162, 60, 0.1);
+}
+
+.impact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.impact-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.impact-card h4 {
+  color: var(--primary-green);
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.impact-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.impact-bar {
+  background: var(--light-bg);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.impact-progress {
+  background: linear-gradient(90deg, var(--gold), var(--gold-hover));
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5px;
+}
+
+.impact-progress span {
+  font-size: 0.7rem;
+  color: var(--white);
+  font-weight: 700;
+  position: absolute;
+  right: 5px;
+}
+
+/* Selector de Donación */
+.donation-selector {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.selector-title {
+  font-size: 1.75rem;
+  color: var(--primary-green);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.donation-amounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.donation-card {
+  background: var(--light-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.donation-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.donation-card.selected {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--white) 100%);
+  border-color: var(--gold);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-xl);
+}
+
+.donation-card.popular {
+  border-color: var(--gold-light);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--primary-green);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.donation-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.donation-amount {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary-green);
+  margin-bottom: var(--spacing-xs);
+}
+
+.donation-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.donation-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Cantidad Personalizada */
+.custom-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.custom-input {
+  width: 100px;
+  padding: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid var(--gold-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--primary-green);
+  margin: var(--spacing-sm) 0;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* Beneficios */
+.benefits-section {
+  background: linear-gradient(135deg, rgba(27, 58, 31, 0.03) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.benefits-section h4 {
+  color: var(--primary-green);
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.benefit-icon {
+  font-size: 1.5rem;
+}
+
+/* Acción de Donación */
+.donation-action {
+  text-align: center;
+}
+
+.donation-btn {
+  min-width: 300px;
+  font-size: 1.25rem;
+  padding: 20px 40px;
+  margin-bottom: var(--spacing-md);
+}
+
+.donation-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.secure-icon {
+  font-size: 1.2rem;
+}
+
+/* Testimonios de Donantes */
+.donor-testimonials {
+  margin-bottom: var(--spacing-2xl);
+  position: relative;
+  z-index: 1;
+}
+
+.donor-testimonials h3 {
+  font-size: 1.75rem;
+  color: var(--primary-green);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.testimonial {
+  background: var(--white);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial p {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.testimonial-author strong {
+  color: var(--primary-green);
+  font-size: 1.1rem;
+}
+
+.testimonial-author span {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+/* Contador de Impacto */
+.impact-counter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.counter-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.counter-label {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+/* Beneficios de donación */
+.donation-benefits {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--spacing-sm);
+  font-size: 0.85rem;
+  color: var(--verde-oscuro);
+}
+
+.donation-benefits li {
+  padding: 4px 0;
+  color: var(--gris-medio);
+}
+
+/* Monto de impacto */
+.impact-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dorado);
+  margin: var(--spacing-sm) 0;
+}
+
+/* Métodos de pago */
+.payment-methods {
+  background: linear-gradient(135deg, rgba(45, 90, 61, 0.03) 0%, rgba(197, 162, 60, 0.05) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-xl) 0;
+}
+
+.payment-methods h4 {
+  color: var(--verde-oscuro);
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.payment-method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--blanco);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.payment-method:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.payment-icon {
+  font-size: 2rem;
+}
+
+.payment-method span:last-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  text-align: center;
+}
+
+/* WhatsApp CTA */
+.whatsapp-cta {
+  background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  text-align: center;
+  margin-top: var(--spacing-xxl);
+  box-shadow: var(--shadow-lg);
+}
+
+.whatsapp-cta h3 {
+  color: var(--blanco);
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.whatsapp-cta .btn {
+  background: var(--blanco);
+  color: var(--verde-oscuro);
+}
+
+.whatsapp-cta .btn:hover {
+  background: var(--dorado);
+  color: var(--verde-oscuro);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .donations-hero {
+    height: 350px;
+    border-radius: var(--radius-lg);
+  }
+
+  .donations-hero-content .section-title {
+    font-size: clamp(2rem, 6vw, 2.5rem);
+  }
+
+  .donations-hero-content .section-subtitle {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    padding: 0 var(--spacing-md);
+  }
+
+  .donation-amounts {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-btn {
+    min-width: 100%;
+  }
+
+  .impact-counter {
+    grid-template-columns: repeat(2, 1fr);
+    padding: var(--spacing-lg);
+  }
+
+  .counter-number {
+    font-size: 2rem;
+  }
+}

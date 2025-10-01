@@ -1,0 +1,577 @@
+/* Estilos generales para todas las páginas */
+.page-container {
+  min-height: 100vh;
+  padding-top: 80px; /* Para el header fixed */
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+  padding: var(--spacing-xxl) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(197, 162, 60, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(74, 140, 99, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--blanco);
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.page-subtitle {
+  font-size: 1.25rem;
+  color: var(--blanco-90);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Calendario Styles */
+.calendario-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.calendario-section h2 {
+  font-size: 2rem;
+  color: var(--verde-oscuro);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.partidos-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.partido-card {
+  background: var(--blanco);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--spacing-lg);
+  align-items: center;
+  transition: all var(--transition-base);
+}
+
+.partido-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.partido-fecha {
+  text-align: center;
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, var(--dorado) 0%, var(--dorado-hover) 100%);
+  border-radius: var(--radius-md);
+  color: var(--verde-oscuro);
+}
+
+.partido-fecha .fecha {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.partido-fecha .hora {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.partido-info h3 {
+  color: var(--verde-oscuro);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.partido-info .lugar {
+  color: var(--gris-medio);
+  margin-bottom: var(--spacing-xs);
+}
+
+.tipo-badge {
+  display: inline-block;
+  background: var(--verde-claro);
+  color: var(--blanco);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.partido-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Horarios Section */
+.horarios-section {
+  background: var(--gris-claro);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.horarios-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-lg);
+}
+
+.horarios-info {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.horario-item {
+  background: var(--blanco);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.horario-item .dia {
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  font-size: 1.1rem;
+}
+
+.horario-item .hora {
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+.horario-item .descripcion {
+  color: var(--gris-medio);
+  flex-basis: 100%;
+}
+
+/* Picados Styles */
+.picados-hero {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-claro) 100%);
+}
+
+.picados-info {
+  padding: var(--spacing-xl) 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.info-card {
+  background: var(--blanco);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.info-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.info-card h3 {
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Formulario de Inscripción */
+.inscripcion-section {
+  background: var(--gris-claro);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.inscripcion-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-md);
+}
+
+.form-intro {
+  text-align: center;
+  color: var(--gris-medio);
+  margin-bottom: var(--spacing-xl);
+}
+
+.inscripcion-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--verde-oscuro);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px;
+  border: 2px solid var(--gris-claro);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: all var(--transition-rapida);
+  background: var(--blanco);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 3px rgba(197, 162, 60, 0.1);
+}
+
+.form-actions {
+  text-align: center;
+}
+
+/* Reglas Section */
+.reglas-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.reglas-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-xl);
+}
+
+.reglas-list {
+  list-style: none;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reglas-list li {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  background: var(--blanco);
+  border-left: 4px solid var(--dorado);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: 1.1rem;
+  transition: all var(--transition-base);
+}
+
+.reglas-list li:hover {
+  transform: translateX(10px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Contacto Styles */
+.contacto-hero {
+  background: linear-gradient(135deg, var(--dorado) 0%, var(--dorado-hover) 100%);
+}
+
+.contacto-main {
+  padding: var(--spacing-xl) 0;
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.contacto-card {
+  background: var(--blanco);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+}
+
+.contacto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.whatsapp-card {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: var(--blanco);
+}
+
+.whatsapp-card h3,
+.whatsapp-card p {
+  color: var(--blanco);
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-link {
+  color: var(--dorado);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+/* Redes Sociales */
+.redes-section {
+  background: var(--gris-claro);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.redes-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-xl);
+}
+
+.redes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.red-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background: var(--blanco);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.red-social:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.red-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.red-name {
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  font-size: 1.1rem;
+}
+
+.red-info {
+  color: var(--gris-medio);
+  font-size: 0.9rem;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.faq-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-xl);
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--blanco);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: var(--spacing-md);
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 1.1rem;
+}
+
+.faq-item summary:hover {
+  background: var(--gris-claro);
+}
+
+.faq-item[open] summary {
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.faq-item p {
+  padding: var(--spacing-md);
+  color: var(--gris-oscuro);
+  line-height: 1.6;
+  border-top: 1px solid var(--gris-claro);
+}
+
+/* Mapa Section */
+.mapa-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.mapa-section h2 {
+  text-align: center;
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-xl);
+}
+
+.mapa-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.mapa-placeholder {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.mapa-info {
+  background: var(--blanco);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.mapa-info h3 {
+  color: var(--verde-oscuro);
+  margin-bottom: var(--spacing-md);
+}
+
+.mapa-info ul {
+  list-style: none;
+  margin-bottom: var(--spacing-md);
+}
+
+.mapa-info li {
+  padding: var(--spacing-xs) 0;
+  color: var(--gris-oscuro);
+}
+
+.mapa-tip {
+  background: var(--dorado-light);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--verde-oscuro);
+}
+
+/* CTA Sections */
+.cta-section,
+.contacto-cta {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  background: linear-gradient(135deg,
+    rgba(45, 90, 61, 0.05) 0%,
+    rgba(197, 162, 60, 0.05) 100%);
+  border-radius: var(--radius-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.cta-section h3,
+.contacto-cta h3 {
+  color: var(--verde-oscuro);
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.cta-section p,
+.contacto-cta p {
+  color: var(--gris-medio);
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .partido-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .partido-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .mapa-container {
+    grid-template-columns: 1fr;
+  }
+
+  .horario-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}

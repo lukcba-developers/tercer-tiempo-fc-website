@@ -1,70 +1,169 @@
-# Getting Started with Create React App
+# Tercer Tiempo FC - Sitio Web Oficial
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[![React](https://img.shields.io/badge/React-19.1.1-blue.svg)](https://reactjs.org/)
+[![React Router](https://img.shields.io/badge/React_Router-7.9.3-red.svg)](https://reactrouter.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Available Scripts
+Sitio web oficial del club amateur de fútbol **Tercer Tiempo FC** de Córdoba, Argentina. Una aplicación web moderna construida con React que captura la esencia y el espíritu de un verdadero equipo de barrio.
 
-In the project directory, you can run:
+## 🏆 Características
 
-### `npm start`
+- **Diseño Responsive**: Optimizado para dispositivos móviles y desktop
+- **Navegación SPA**: Single Page Application con React Router
+- **Identidad Cordobesa**: Contenido auténtico con jerga y tono local
+- **Secciones Destacadas**:
+  - Hero carousel dinámico
+  - Crack de la Cancha (Jugador destacado)
+  - Calendario de partidos
+  - Sistema de donaciones
+  - Historia del club con timeline interactivo
+  - Noticias y novedades
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ Tecnologías
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Frontend**: React 19.1.1
+- **Routing**: React Router DOM 7.9.3
+- **Estilos**: CSS Modules con variables CSS custom
+- **Testing**: Jest + React Testing Library
+- **Build Tool**: Create React App
 
-### `npm test`
+## 🚀 Instalación y Desarrollo
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerrequisitos
 
-### `npm run build`
+- Node.js >= 16.0.0
+- npm >= 8.0.0
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Instalación
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Clonar el repositorio
+git clone https://github.com/tercertiempofc/tercer-tiempo-fc-website.git
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Navegar al directorio
+cd tercer-tiempo-fc-website
 
-### `npm run eject`
+# Instalar dependencias
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Desarrollo
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+# Iniciar servidor de desarrollo
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+El sitio estará disponible en `http://localhost:3000`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Build de Producción
 
-## Learn More
+```bash
+# Crear build optimizado
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Testing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+# Ejecutar tests
+npm test
 
-### Code Splitting
+# Ejecutar tests con coverage
+npm test -- --coverage
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📁 Estructura del Proyecto
 
-### Analyzing the Bundle Size
+```
+src/
+├── components/          # Componentes reutilizables
+│   ├── Header/         # Navegación principal
+│   ├── Hero/           # Carousel principal
+│   ├── PlayerOfTheWeek/ # Crack de la Cancha
+│   ├── News/           # Sección de noticias
+│   ├── Donations/      # Sistema de donaciones
+│   ├── History/        # Timeline del club
+│   └── Footer/         # Pie de página
+├── pages/              # Páginas de la aplicación
+│   ├── Calendario.js   # Página de calendario
+│   ├── Picados.js      # Página de picados
+│   └── Contacto.js     # Página de contacto
+├── App.js              # Componente principal
+└── App.css             # Variables CSS globales
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🎨 Sistema de Diseño
 
-### Making a Progressive Web App
+### Paleta de Colores
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- **Verde Oscuro**: `#2D5A3D` - Color principal del club
+- **Verde Medio**: `#3A7350` - Gradientes y acentos
+- **Verde Claro**: `#4A8C63` - Elementos secundarios
+- **Verde Neón**: `#39FF14` - Títulos destacados
+- **Dorado**: `#C5A23C` - CTAs y elementos importantes
+- **Colores de UI**: Grises y blancos para contenido
 
-### Advanced Configuration
+### Tipografía
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **Primaria**: Inter, system fonts
+- **Títulos**: Bebas Neue, Montserrat
 
-### Deployment
+## 🌟 Características Destacadas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Hero Carousel
+- Carrusel automático con navegación manual
+- Efectos de parallax y animaciones suaves
+- CTAs dinámicos con React Router
 
-### `npm run build` fails to minify
+### Crack de la Cancha
+- Sistema de jugador destacado semanal
+- Efectos glassmorphism y partículas animadas
+- Estadísticas interactivas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Timeline Histórico
+- Línea de tiempo interactiva con efectos visuales
+- Fondo oscuro para mejor contraste
+- Iconos destacados con animaciones
+
+### Sistema de Donaciones
+- Niveles de donación con nombres creativos
+- Integración con WhatsApp para procesamiento
+- Diseño que motiva la participación
+
+## 📱 Integración WhatsApp
+
+El sitio incluye múltiples puntos de contacto via WhatsApp:
+- Donaciones
+- Inscripciones a picados
+- Contacto general
+- Confirmación de asistencia
+
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
+
+## 👥 Equipo
+
+**Tercer Tiempo FC** - Club Amateur de Fútbol
+- **Fundado**: 2018
+- **Ubicación**: Córdoba, Argentina
+- **Filosofía**: "Donde la amistad se patea y se brinda"
+
+## 📞 Contacto
+
+- **WhatsApp**: +54 9 351 234 5678
+- **Email**: info@tercertiempofc.com
+- **Ubicación**: Av. Hipólito Yrigoyen 496, Barrio Jardín, Córdoba
+
+---
+
+**¡Dale que la banda te está esperando!** ⚽💚
