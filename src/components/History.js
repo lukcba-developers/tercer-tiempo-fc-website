@@ -4,37 +4,31 @@ import './History.css';
 const History = () => {
   const milestones = [
     {
-      year: "2018",
+      year: "Enero 2025",
       title: "El Asado del Miércoles",
-      description: "Todo arrancó en un asado random un miércoles. Entre el vino y el chori, alguien tiró: '¿Y si armamos un equipo?'. Y acá estamos, che.",
+      description: "Todo arrancó en un asado random un miércoles en Despeñaderos. Entre el vino y el chori, alguien tiró: '¿Y si armamos un equipo?'. Y acá estamos, che.",
       icon: "🥩"
     },
     {
-      year: "2019",
+      year: "Febrero 2025",
       title: "El Grupo de WhatsApp",
       description: "Se armó el grupo 'Los Pibes FC' (después lo cambiamos como 10 veces). De 8 pasamos a 20 en dos semanas. La cosa se puso seria.",
       icon: "📱"
     },
     {
-      year: "2020",
-      title: "La Pandemia no nos Paró",
-      description: "Mientras todos estaban encerrados, nosotros nos juntábamos a patear (con barbijo y todo, pero la bocha rodaba igual).",
-      icon: "😷"
-    },
-    {
-      year: "2021",
-      title: "La Gran 7, Nuestra Casa",
-      description: "Conseguimos turno fijo los domingos a las 20hs en La Gran 7. Desde entonces, es sagrado: llueva, truene o haga 40 grados.",
+      year: "Marzo 2025",
+      title: "La Primera Cancha",
+      description: "Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados.",
       icon: "🏟️"
     },
     {
-      year: "2023",
-      title: "50 Locos y Contando",
-      description: "Ya somos más de 50. Tuvimos que armar dos equipos porque no entrábamos en la cancha. El asado post-partido es multitudinario.",
+      year: "Junio 2025",
+      title: "Crece la Banda",
+      description: "Ya somos más de 15 locos. El asado post-partido se volvió tradición y cada vez viene más gente a bancarnos.",
       icon: "👥"
     },
     {
-      year: "2025",
+      year: "Agosto 2025",
       title: "3er Puesto en el Relámpago",
       description: "¡Salimos terceros en el Torneo Relámpago de Invierno! Perdimos en semis por penales, pero la fiesta fue como si hubiéramos salido campeones.",
       icon: "🏆"
@@ -46,29 +40,29 @@ const History = () => {
       name: "El Toti Rodríguez",
       role: "Fundador y Asador Oficial",
       stats: "El del asado del miércoles. Sin él no existiríamos.",
-      years: "Desde el día 0",
-      achievements: ["Mejor asado 2019-2025", "Nunca faltó un domingo", "Record: 3 goles de chilena"]
+      years: "Desde enero 2025",
+      achievements: ["Mejor asado 2025", "Nunca faltó un domingo", "Record: 3 goles de chilena"]
     },
     {
       name: "Fede 'La Muralla'",
       role: "Arquero Legendario",
-      stats: "300+ penales atajados (contando los picados)",
-      years: "2018-presente",
+      stats: "30+ penales atajados (contando los picados)",
+      years: "2025-presente",
       achievements: ["Valla menos vencida 2023", "Atajó 3 penales seguidos borracho", "Nunca se lesionó"]
     },
     {
       name: "Juan 'El Profe'",
       role: "DT y Alma del Equipo",
-      stats: "10 copas ganadas, 0 expulsiones, 1000 puteadas",
-      years: "2019-presente",
-      achievements: ["Mejor DT 2022", "Inventó la formación 2-3-5", "Motivador oficial"]
+      stats: "1 copa ganada, 0 expulsiones, 100 puteadas",
+      years: "2025-presente",
+      achievements: ["Mejor DT 2025", "Inventó la formación 2-3-5", "Motivador oficial"]
     },
     {
       name: "Pablo 'El Negro'",
       role: "Goleador y Cebador",
-      stats: "150+ goles, 500+ fernets preparados",
-      years: "2018-presente",
-      achievements: ["Goleador 2021-2024", "Mejor fernet de Córdoba", "Hat-trick en una final"]
+      stats: "15+ goles, 50+ fernets preparados",
+      years: "2025-presente",
+      achievements: ["Goleador 2025", "Mejor fernet de Despeñaderos", "Hat-trick en una final"]
     }
   ];
 
@@ -108,8 +102,8 @@ const History = () => {
           <div className="history-hero-overlay"></div>
           <div className="history-hero-content">
             <span className="badge-tercer-puesto">🏆 3er Puesto Torneo Relámpago 2025</span>
-            <span className="history-hero-year">2018 - 2025</span>
-            <h3 className="history-hero-title">7 Años de Amistad y Fútbol</h3>
+            <span className="history-hero-year">2025 - Presente</span>
+            <h3 className="history-hero-title">Primer Año de Amistad y Fútbol</h3>
           </div>
         </div>
 
@@ -117,14 +111,14 @@ const History = () => {
           <div className="intro-content">
             <h3>¿Cómo arrancó todo esto?</h3>
             <p>
-              Mirá, te la hacemos corta: Un miércoles cualquiera del 2018, nos juntamos a comer un asado
-              en lo del Toti. Entre el vino y las risas, alguien tiró la idea loca: "¿Y si armamos un
+              Mirá, te la hacemos corta: Un miércoles cualquiera de enero 2025, nos juntamos a comer un asado
+              en lo del Toti en Despeñaderos. Entre el vino y las risas, alguien tiró la idea loca: "¿Y si armamos un
               equipito para jugar los domingos?". Al principio éramos 8 gatos locos que ni botines teníamos.
             </p>
             <p>
               Lo que empezó como una excusa para juntarse y patear una pelota, se transformó en algo más
-              grande. Hoy somos más de 50 amigos que cada domingo nos encontramos en La Gran 7 para darle
-              a la redonda. Ganamos, perdemos, nos puteamos, nos abrazamos, pero sobre todo: la pasamos bien.
+              grande. En estos pocos meses ya somos más de 15 amigos que cada domingo nos encontramos en la cancha
+              para darle a la redonda. Ganamos, perdemos, nos puteamos, nos abrazamos, pero sobre todo: la pasamos bien.
             </p>
             <p>
               <strong>El secreto está en el tercer tiempo:</strong> ese momento sagrado donde el fernet corre,
@@ -133,11 +127,11 @@ const History = () => {
             </p>
             <div className="history-stats">
               <div className="history-stat">
-                <span className="stat-number">312</span>
+                <span className="stat-number">32</span>
                 <span className="stat-label">Domingos jugados</span>
               </div>
               <div className="history-stat">
-                <span className="stat-number">52+</span>
+                <span className="stat-number">15+</span>
                 <span className="stat-label">Amigos en la banda</span>
               </div>
               <div className="history-stat">
@@ -145,8 +139,8 @@ const History = () => {
                 <span className="stat-label">Risas y anécdotas</span>
               </div>
               <div className="history-stat">
-                <span className="stat-number">15</span>
-                <span className="stat-label">Copas ganadas</span>
+                <span className="stat-number">1</span>
+                <span className="stat-label">Copa de Invierno</span>
               </div>
             </div>
           </div>

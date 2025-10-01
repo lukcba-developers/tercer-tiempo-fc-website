@@ -18,7 +18,6 @@ const Footer = () => {
       { label: 'Bancá al equipo', href: '#support' }
     ],
     info: [
-      { label: 'Los picados', href: '#matches' },
       { label: 'Vení a alentar', href: '#attend' },
       { label: 'La remera', href: '#merchandise' },
       { label: 'Las novedades', href: '#news' }
@@ -48,7 +47,7 @@ const Footer = () => {
                 <img src="/escudo-v2.png" alt="Tercer Tiempo FC" className="footer-escudo" />
                 <div className="logo-text">
                   <span className="logo-title">Tercer Tiempo FC</span>
-                  <span className="logo-subtitle">Desde 2018</span>
+                  <span className="logo-subtitle">Desde 2025</span>
                 </div>
               </div>
               <p className="footer-description">
@@ -104,8 +103,17 @@ const Footer = () => {
             <div className="footer-contact">
               <h4 className="footer-title">¿Dónde nos encontrás?</h4>
               <div className="contact-info">
-                <p>📍 Cancha del Club Barrio Jardín</p>
-                <p>Av. Hipólito Yrigoyen 496</p>
+                <p>⚽ <strong>Equipo de:</strong> Despeñaderos, Córdoba</p>
+                <p>📍 <strong>Jugamos en:</strong> La Gran 7 [Complejo Tribunales]</p>
+                <p>Córdoba Capital - Sábados 20:00hs</p>
+                <a
+                  href="https://www.google.com/maps/place/La+Gran+7+%5BComplejo+Tribunales%5D/@-31.4340075,-64.1809108,15z/data=!4m6!3m5!1s0x9432a2ed17f69df1:0x4b6c077a65895199!8m2!3d-31.4340075!4d-64.1809108!16s%2Fg%2F11b8_qw629"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--dorado)', textDecoration: 'none', fontSize: '0.9rem' }}
+                >
+                  🗺️ Ver en Google Maps
+                </a>
                 <p>📞 +54 351 460 3456</p>
                 <p>📱 WhatsApp: +54 9 351 234 5678</p>
               </div>

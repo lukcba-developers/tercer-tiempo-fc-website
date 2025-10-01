@@ -28,12 +28,18 @@ const Contacto = () => {
 
             <div className="contacto-card">
               <div className="card-icon">📍</div>
-              <h3>La Cancha</h3>
-              <p>La Gran 7</p>
+              <h3>Dónde Jugamos</h3>
+              <p>La Gran 7 [Complejo Tribunales]</p>
               <address>
-                Av. Hipólito Yrigoyen 496<br />
-                Barrio Jardín, Córdoba<br />
-                <strong>Domingos 20:00hs</strong>
+                Córdoba Capital<br />
+                <a href="https://www.google.com/maps/place/La+Gran+7+%5BComplejo+Tribunales%5D/@-31.4340075,-64.1809108,15z/data=!4m6!3m5!1s0x9432a2ed17f69df1:0x4b6c077a65895199!8m2!3d-31.4340075!4d-64.1809108!16s%2Fg%2F11b8_qw629"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style={{ color: 'var(--dorado)', textDecoration: 'none' }}>
+                  🗺️ Ver en Google Maps
+                </a><br />
+                <strong>Sábados 20:00hs</strong><br />
+                <small style={{ color: 'var(--texto-secundario)' }}>⚽ Equipo de Despeñaderos</small>
               </address>
             </div>
 
@@ -80,49 +86,20 @@ const Contacto = () => {
           </div>
         </section>
 
-        <section className="faq-section">
-          <h2>Preguntas Frecuentes</h2>
-          <div className="faq-list">
-            <details className="faq-item">
-              <summary>¿Cualquiera puede sumarse?</summary>
-              <p>¡Obvio! Si te gusta el fútbol y la buena onda, sos bienvenido. No importa tu nivel, acá jugamos para divertirnos.</p>
-            </details>
-
-            <details className="faq-item">
-              <summary>¿Cuánto sale jugar?</summary>
-              <p>$2000 por domingo. Incluye la cancha, las pelotas y el tercer tiempo con asado y fernet. Una ganga, che.</p>
-            </details>
-
-            <details className="faq-item">
-              <summary>¿Hay que llevar algo?</summary>
-              <p>Botines, ganas de jugar y buena onda. La camiseta te la prestamos si no tenés. El resto lo ponemos nosotros.</p>
-            </details>
-
-            <details className="faq-item">
-              <summary>¿Y si llueve?</summary>
-              <p>Se juega igual, negro. Solo suspendemos si hay tormenta eléctrica o la cancha está inundada.</p>
-            </details>
-
-            <details className="faq-item">
-              <summary>¿Puedo ir a ver nomás?</summary>
-              <p>Dale, vení. Siempre necesitamos hinchas. Y si te pintó, te sumás al tercer tiempo.</p>
-            </details>
-          </div>
-        </section>
 
         <section className="mapa-section">
           <h2>¿Dónde Queda La Gran 7?</h2>
           <div className="mapa-container">
             <div className="mapa-placeholder">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.0175!2d-64.1945!3d-31.4201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI1JzEyLjQiUyA2NMKwMTEnNDAuMiJX!5e0!3m2!1ses!2sar!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.0171!2d-64.1831208!3d-31.4340075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432a2ed17f69df1%3A0x4b6c077a65895199!2sLa%20Gran%207%20%5BComplejo%20Tribunales%5D!5e0!3m2!1ses!2sar!4v1697834567890!5m2!1ses!2sar"
                 width="100%"
                 height="400"
                 style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación La Gran 7"
+                title="La Gran 7 [Complejo Tribunales] - Córdoba"
               ></iframe>
             </div>
             <div className="mapa-info">
@@ -135,6 +112,11 @@ const Contacto = () => {
               <p className="mapa-tip">
                 <strong>Tip:</strong> Llegá 15 minutos antes para cambiarte tranquilo y entrar en calor.
               </p>
+              <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: 'rgba(57, 255, 20, 0.1)', borderRadius: '8px' }}>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--verde-oscuro)' }}>
+                  💡 <strong>Somos de Despeñaderos</strong> pero jugamos el campeonato en Córdoba Capital los <strong>sábados</strong>
+                </p>
+              </div>
             </div>
           </div>
         </section>

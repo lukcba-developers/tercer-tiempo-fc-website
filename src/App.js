@@ -6,12 +6,13 @@ import Hero from './components/Hero';
 import PlayerOfTheWeek from './components/PlayerOfTheWeek';
 import Stats from './components/Stats';
 import Donations from './components/Donations';
+import Sponsors from './components/Sponsors';
+import Team from './components/Team';
 import Matches from './components/Matches';
 import News from './components/News';
 import History from './components/History';
 import Footer from './components/Footer';
 import Calendario from './pages/Calendario';
-import Picados from './pages/Picados';
 import Contacto from './pages/Contacto';
 
 function HomePage() {
@@ -20,8 +21,10 @@ function HomePage() {
       <Hero />
       <PlayerOfTheWeek />
       <Stats />
+      <Team />
       <Matches />
       <Donations />
+      <Sponsors />
       <News />
       <History />
     </>
@@ -47,7 +50,6 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/calendario" element={<Calendario />} />
-          <Route path="/picados" element={<Picados />} />
           <Route path="/contacto" element={<Contacto />} />
         </Routes>
         <Footer />

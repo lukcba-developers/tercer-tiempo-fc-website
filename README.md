@@ -4,7 +4,7 @@
 [![React Router](https://img.shields.io/badge/React_Router-7.9.3-red.svg)](https://reactrouter.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Sitio web oficial del club amateur de fútbol **Tercer Tiempo FC** de Córdoba, Argentina. Una aplicación web moderna construida con React que captura la esencia y el espíritu de un verdadero equipo de barrio.
+Sitio web oficial del club amateur de fútbol **Tercer Tiempo FC** de Despeñaderos, Córdoba, Argentina. Una aplicación web moderna construida con React que captura la esencia y el espíritu de un verdadero equipo de barrio.
 
 ## 🏆 Características
 
@@ -154,15 +154,15 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 ## 👥 Equipo
 
 **Tercer Tiempo FC** - Club Amateur de Fútbol
-- **Fundado**: 2018
-- **Ubicación**: Córdoba, Argentina
+- **Fundado**: 2025
+- **Ubicación**: Despeñaderos, Córdoba, Argentina
 - **Filosofía**: "Donde la amistad se patea y se brinda"
 
 ## 📞 Contacto
 
 - **WhatsApp**: +54 9 351 234 5678
 - **Email**: info@tercertiempofc.com
-- **Ubicación**: Av. Hipólito Yrigoyen 496, Barrio Jardín, Córdoba
+- **Ubicación**: Despeñaderos, Córdoba
 
 ---
 

@@ -38,36 +38,6 @@ const Donations = () => {
     }
   ];
 
-  const impactAreas = [
-    {
-      title: 'Cancha La Gran 7',
-      description: 'El alquiler de todos los domingos',
-      percentage: 40,
-      icon: '🏟️',
-      amount: '$120.000/mes'
-    },
-    {
-      title: 'Equipamiento',
-      description: 'Pelotas, pecheras, botiquín',
-      percentage: 20,
-      icon: '👕',
-      amount: '$60.000/mes'
-    },
-    {
-      title: 'El Sagrado Tercer Tiempo',
-      description: 'Chori, fernet y birra helada',
-      percentage: 30,
-      icon: '🍻',
-      amount: '$90.000/mes'
-    },
-    {
-      title: 'Torneo Relámpago',
-      description: 'Inscripción y premios',
-      percentage: 10,
-      icon: '🏆',
-      amount: '$30.000/mes'
-    }
-  ];
 
   const handleDonation = () => {
     const amount = isCustom ? customAmount : selectedAmount;
@@ -91,28 +61,6 @@ const Donations = () => {
           </div>
         </div>
 
-        {/* Impacto de las donaciones */}
-        <div className="impact-section">
-          <h3 className="impact-title">¿En qué se va la guita? (Total: $300.000/mes)</h3>
-          <div className="impact-grid">
-            {impactAreas.map((area, index) => (
-              <div key={index} className="impact-card">
-                <div className="impact-icon">{area.icon}</div>
-                <h4>{area.title}</h4>
-                <p>{area.description}</p>
-                <div className="impact-amount">{area.amount}</div>
-                <div className="impact-bar">
-                  <div
-                    className="impact-progress"
-                    style={{ width: `${area.percentage}%` }}
-                  >
-                    <span>{area.percentage}%</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* Selector de cantidad */}
         <div className="donation-selector">
