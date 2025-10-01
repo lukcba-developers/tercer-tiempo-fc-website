@@ -1,0 +1,74 @@
+/* Card Base Styles */
+.card {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Card Variants */
+.card-default {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-bordered {
+  background: white;
+  border: 2px solid var(--gris-claro, #e0e0e0);
+}
+
+.card-elevated {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Padding */
+.card-padding-none {
+  padding: 0;
+}
+
+.card-padding-sm {
+  padding: 12px;
+}
+
+.card-padding-md {
+  padding: 20px;
+}
+
+.card-padding-lg {
+  padding: 32px;
+}
+
+/* Card States */
+.card-hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+.card-clickable:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-padding-lg {
+    padding: 24px;
+  }
+
+  .card-padding-md {
+    padding: 16px;
+  }
+
+  .card-padding-sm {
+    padding: 8px;
+  }
+}

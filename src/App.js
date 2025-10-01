@@ -1,20 +1,51 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
+
+// Context Providers
+import { AppProvider } from './context';
+
+// Common Components
+import { ErrorBoundary } from './components/common/ErrorBoundary';
+
+// Layout Components (not lazy-loaded for better UX)
 import Header from './components/Header';
+import Footer from './components/Footer';
+
+// Home Page Components (not lazy-loaded for better initial load)
 import Hero from './components/Hero';
 import PlayerOfTheWeek from './components/PlayerOfTheWeek';
 import Stats from './components/Stats';
-import Donations from './components/Donations';
-import Sponsors from './components/Sponsors';
 import Team from './components/Team';
 import Matches from './components/Matches';
+import Donations from './components/Donations';
+import Sponsors from './components/Sponsors';
 import News from './components/News';
 import History from './components/History';
-import Footer from './components/Footer';
-import Calendario from './pages/Calendario';
-import Contacto from './pages/Contacto';
 
+// Lazy-loaded Pages
+const Calendario = lazy(() => import('./pages/Calendario'));
+const Contacto = lazy(() => import('./pages/Contacto'));
+
+/**
+ * Loading component for Suspense fallback
+ */
+const LoadingFallback = () => (
+  <div className="loading-fallback" style={{
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: '60vh',
+    fontSize: '1.5rem',
+    color: 'var(--verde-oscuro, #2D5A3D)'
+  }}>
+    Cargando... ⚽
+  </div>
+);
+
+/**
+ * Home Page Component
+ */
 function HomePage() {
   return (
     <>
@@ -31,30 +62,31 @@ function HomePage() {
   );
 }
 
+/**
+ * Main App Component
+ * Now with ErrorBoundary, AppProvider, and performance optimizations
+ */
 function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <Router>
-      <div className="App">
-        <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} scrolled={scrolled} />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/calendario" element={<Calendario />} />
-          <Route path="/contacto" element={<Contacto />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <AppProvider>
+          <div className="App">
+            <Header />
+            <main>
+              <Suspense fallback={<LoadingFallback />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/calendario" element={<Calendario />} />
+                  <Route path="/contacto" element={<Contacto />} />
+                </Routes>
+              </Suspense>
+            </main>
+            <Footer />
+          </div>
+        </AppProvider>
+      </Router>
+    </ErrorBoundary>
   );
 }
 

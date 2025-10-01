@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
 import './Donations.css';
+import { useWhatsApp } from '../hooks';
 
+/**
+ * Donations component
+ * Refactored to use custom hooks and constants
+ */
 const Donations = () => {
   const [selectedAmount, setSelectedAmount] = useState(2500);
   const [customAmount, setCustomAmount] = useState('');
   const [isCustom, setIsCustom] = useState(false);
+  const { sendDonationMessage } = useWhatsApp();
 
+  // Extended donation levels with additional tiers
   const donationLevels = [
     {
       amount: 1000,
@@ -38,12 +45,16 @@ const Donations = () => {
     }
   ];
 
-
   const handleDonation = () => {
     const amount = isCustom ? customAmount : selectedAmount;
-    console.log(`Procesando donación de $${amount} ARS`);
-    // Integración con MercadoPago o transferencia bancaria
-    window.open(`https://wa.me/5493512345678?text=Hola!%20Quiero%20bancar%20al%20equipo%20con%20$${amount}`, '_blank');
+    const tierName = donationLevels.find(l => l.amount === selectedAmount)?.name || '';
+
+    if (!amount || amount < 100) {
+      alert('El monto mínimo es $100');
+      return;
+    }
+
+    sendDonationMessage(amount, tierName);
   };
 
   return (

@@ -1,67 +1,34 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Header.css';
+import { useApp } from '../context';
+import { useNavigation } from '../hooks';
+import { NAV_ITEMS } from '../config/constants';
 
-const Header = ({ isMenuOpen, setIsMenuOpen, scrolled }) => {
-  const location = useLocation();
+/**
+ * Header component with navigation
+ * Uses Context API for menu state and custom hooks for navigation
+ */
+const Header = () => {
   const navigate = useNavigate();
-  const isHomePage = location.pathname === '/';
-
-  const menuItems = [
-    { label: 'Inicio', href: '/', isRoute: true },
-    { label: 'La Banda', href: '#team' },
-    { label: 'Calendario', href: '/calendario', isRoute: true },
-    { label: 'Dale una Mano', href: '#donations', special: true },
-    { label: 'Los que Bancan', href: '#sponsors' },
-    { label: 'Novedades', href: '#news' },
-    { label: 'Hablemos', href: '/contacto', isRoute: true }
-  ];
-
-  const scrollToSection = (sectionId) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest'
-      });
-    }
-  };
+  const { isMenuOpen, toggleMenu, closeMenu, scrolled } = useApp();
+  const { navigateTo } = useNavigation();
 
   const handleClick = (e, item) => {
     e.preventDefault();
-    setIsMenuOpen(false);
+    navigateTo(item, { closeMenu });
+  };
 
-    if (item.isRoute) {
-      navigate(item.href);
-    } else {
-      // Para enlaces de sección (#team, #sponsors, etc.)
-      if (!isHomePage) {
-        // Si no estamos en la página principal, navegar primero y luego scroll
-        navigate('/');
-        // Usar un timeout más largo y verificar que el DOM esté listo
-        const checkAndScroll = () => {
-          const element = document.querySelector(item.href);
-          if (element) {
-            scrollToSection(item.href);
-          } else {
-            // Si no encontró el elemento, intentar nuevamente
-            setTimeout(checkAndScroll, 100);
-          }
-        };
-        setTimeout(checkAndScroll, 500);
-      } else {
-        // Si ya estamos en la página principal, scroll directo
-        scrollToSection(item.href);
-      }
-    }
+  const handleJoinClick = () => {
+    closeMenu();
+    navigate('/contacto');
   };
 
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container">
         <nav className="navbar">
-          <Link to="/" className="nav-logo">
+          <Link to="/" className="nav-logo" onClick={closeMenu}>
             <img src="/escudo-v2.png" alt="Tercer Tiempo FC" className="logo-escudo" />
             <div className="logo-text">
               <span className="logo-title">Tercer Tiempo FC</span>
@@ -70,9 +37,9 @@ const Header = ({ isMenuOpen, setIsMenuOpen, scrolled }) => {
           </Link>
 
           <div className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-            {menuItems.map((item, index) => (
+            {NAV_ITEMS.map((item) => (
               <a
-                key={index}
+                key={item.id}
                 href={item.href}
                 className={`nav-link ${item.special ? 'nav-link-special' : ''}`}
                 onClick={(e) => handleClick(e, item)}
@@ -86,13 +53,14 @@ const Header = ({ isMenuOpen, setIsMenuOpen, scrolled }) => {
           <div className="nav-actions">
             <button
               className="btn btn-gold"
-              onClick={() => navigate('/contacto')}
+              onClick={handleJoinClick}
             >
               ¡Sumate!
             </button>
             <button
               className="menu-toggle"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
             >
               <span></span>
               <span></span>
