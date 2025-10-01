@@ -11,6 +11,8 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 // Layout Components (not lazy-loaded for better UX)
 import Header from './components/Header';
 import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
+import BackToTop from './components/BackToTop';
 
 // Home Page Components (not lazy-loaded for better initial load)
 import Hero from './components/Hero';
@@ -45,19 +47,21 @@ const LoadingFallback = () => (
 
 /**
  * Home Page Component
+ * Reorganizado para mejor UX: Stats arriba para impacto inmediato,
+ * History antes de News para mejor storytelling
  */
 function HomePage() {
   return (
     <>
       <Hero />
-      <PlayerOfTheWeek />
       <Stats />
+      <PlayerOfTheWeek />
       <Team />
       <Matches />
+      <History />
+      <News />
       <Donations />
       <Sponsors />
-      <News />
-      <History />
     </>
   );
 }
@@ -83,6 +87,8 @@ function App() {
               </Suspense>
             </main>
             <Footer />
+            <FloatingWhatsApp />
+            <BackToTop />
           </div>
         </AppProvider>
       </Router>
