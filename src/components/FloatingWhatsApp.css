@@ -1,7 +1,7 @@
 .floating-whatsapp {
   position: fixed;
   bottom: 30px;
-  right: 30px;
+  right: 100px;
   background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
   color: white;
   padding: 15px 25px;
@@ -86,7 +86,7 @@
 @media (max-width: 768px) {
   .floating-whatsapp {
     bottom: 20px;
-    right: 20px;
+    right: 90px;
     padding: 12px 20px;
     font-size: 0.875rem;
   }

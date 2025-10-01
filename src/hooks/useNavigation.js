@@ -31,6 +31,8 @@ export const useNavigation = () => {
     // Route navigation
     if (item.isRoute) {
       navigate(item.href);
+      // Scroll to top when navigating to routes
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (onComplete) onComplete();
       return;
     }
