@@ -24,7 +24,7 @@ import Sponsors from './components/Sponsors';
 import News from './components/News';
 import History from './components/History';
 import WhySupport from './components/WhySupport';
-import SponsorsSocialProof from './components/SponsorsSocialProof';
+// import SponsorsSocialProof from './components/SponsorsSocialProof';
 
 // Lazy-loaded Pages
 const Calendario = lazy(() => import('./pages/Calendario'));
@@ -54,20 +54,19 @@ const LoadingFallback = () => (
  * Home Page Component
  * Reorganizado según funnel de conversión de sponsors:
  * 1. Hero - Primera impresión y CTA principal
- * 2. SponsorsSocialProof - Prueba social inmediata (logos de sponsors)
- * 3. WhySupport - Beneficios de ser sponsor
- * 4. Matches - Próximos partidos (visibilidad del sponsor)
- * 5. PlayerOfTheWeek - Engagement emocional
- * 6. Team - La banda (con accordion para reducir scroll)
- * 7. Sponsors - Sponsors actuales
- * 8. History - Storytelling del club
- * 9. News - Últimas novedades
+ * 2. WhySupport - Beneficios de ser sponsor
+ * 3. Matches - Próximos partidos (visibilidad del sponsor)
+ * 4. PlayerOfTheWeek - Engagement emocional
+ * 5. Team - La banda (con accordion para reducir scroll)
+ * 6. Sponsors - Sponsors actuales
+ * 7. History - Storytelling del club
+ * 8. News - Últimas novedades
  */
 function HomePage() {
   return (
     <>
       <Hero />
-      <SponsorsSocialProof />
+      {/* <SponsorsSocialProof /> */}
       <WhySupport />
       <Matches />
       <PlayerOfTheWeek />
