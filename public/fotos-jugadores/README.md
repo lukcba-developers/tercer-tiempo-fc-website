@@ -99,3 +99,37 @@
   "fecha": ""
 }
 ```
+
+---
+
+## 📸 Fotos del Plantel Completo
+
+Esta carpeta también contiene las fotos de todos los jugadores del plantel que aparecen en la sección "La Banda".
+
+### 📋 Cómo agregar fotos del plantel:
+
+1. **Nombrá las fotos** siguiendo el formato: `nombre-apellido.jpg`
+   - Ejemplos: `felipe-mischis.jpg`, `lucas-benavidez.jpg`
+
+2. **Guardá la foto** en esta carpeta (`public/fotos-jugadores/`)
+
+3. **Actualizá el JSON** en `public/plantel.json`:
+   ```json
+   {
+     "id": 10,
+     "nombre": "Felipe",
+     "apellido": "Mischis",
+     "foto": "/fotos-jugadores/felipe-mischis.jpg",
+     ...
+   }
+   ```
+
+### ✅ Especificaciones:
+- **Tamaño**: 400x400px o 500x500px
+- **Formato**: JPG o PNG
+- **Peso**: Máx. 200KB
+- **Aspecto**: Cuadrada (1:1)
+
+Las fotos se muestran en círculos de 80x80px con efecto hover. Si falta una foto, se muestran las iniciales del jugador automáticamente.
+
+Ver guía completa en: `docs/ACTUALIZAR_PLANTEL.md`
