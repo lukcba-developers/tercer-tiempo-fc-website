@@ -7,7 +7,7 @@
 }
 
 .accordion-section {
-  background: var(--fondo-cancha);
+  background: transparent;
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -77,7 +77,7 @@
 .accordion-content {
   padding: var(--spacing-md);
   animation: slideDown 0.3s ease;
-  background: rgba(45, 90, 61, 0.3);
+  background: var(--white);
   border: 2px solid var(--verde-medio);
   border-top: none;
   border-bottom-left-radius: 12px;
