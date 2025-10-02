@@ -118,9 +118,12 @@ Esta carpeta contiene las fotos de cada jugador.
    ```
 
 ### Tips:
+- ✅ **Las fotos ahora se muestran en círculos** en las tarjetas de jugadores
 - Si la foto no existe, el componente muestra automáticamente las iniciales del jugador con un ícono ⚽
 - Usá fotos cuadradas o con aspect ratio 1:1 para mejor resultado
-- Tamaño recomendado: 400x400px o 500x500px
+- Tamaño recomendado: 400x400px o 500x500px (mínimo 200x200px)
+- La foto se recorta automáticamente en forma circular
+- Se muestra con hover effect cuando pasás el mouse por encima
 
 ---
 

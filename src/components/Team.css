@@ -288,14 +288,50 @@
   margin-bottom: var(--spacing-md);
 }
 
-.player-avatar {
-  font-size: 3.5rem;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+/* Player Avatar - Fotos reales */
+.player-avatar-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--verde-claro) 0%, var(--verde-medio) 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: all var(--transition-base);
+  position: relative;
 }
 
-.player-card:hover .player-avatar {
-  transform: scale(1.1) rotate(10deg);
+.player-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.player-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--verde-claro) 0%, var(--verde-medio) 100%);
+  color: var(--white);
+}
+
+.avatar-initials {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.avatar-emoji {
+  font-size: 1.2rem;
+  margin-top: -4px;
+}
+
+.player-card:hover .player-avatar-wrapper {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(74, 140, 99, 0.3);
 }
 
 .player-badge {
@@ -341,9 +377,18 @@
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--verde-oscuro);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.player-nickname {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--dorado);
+  font-weight: 600;
+  font-style: italic;
+  margin-bottom: 8px;
 }
 
 .player-position {
@@ -357,6 +402,17 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
+}
+
+.player-number {
+  display: inline-block;
+  background: var(--dorado);
+  color: var(--white);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-left: 6px;
 }
 
 .player-age {
