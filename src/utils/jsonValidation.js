@@ -181,6 +181,124 @@ export const validateSponsorsJSON = (data) => {
 };
 
 /**
+ * Valida un jugador individual del plantel
+ * @param {Object} jugador - Datos del jugador
+ * @returns {Object} Resultado de validación
+ */
+export const validateJugadorPlantel = (jugador) => {
+  const errors = [];
+
+  // Campos requeridos
+  const requiredFields = [
+    'id',
+    'nombre',
+    'apellido',
+    'nombreCompleto',
+    'apodo',
+    'posicion',
+    'descripcion',
+    'descripcionCorta',
+    'estadisticas',
+    'activo',
+  ];
+
+  requiredFields.forEach((field) => {
+    if (!(field in jugador)) {
+      errors.push(`Campo requerido faltante: ${field}`);
+    }
+  });
+
+  // Validar tipos
+  if (typeof jugador.id !== 'number') {
+    errors.push('id debe ser un número');
+  }
+
+  if (typeof jugador.nombre !== 'string' || jugador.nombre.trim() === '') {
+    errors.push('nombre debe ser un string no vacío');
+  }
+
+  if (typeof jugador.apellido !== 'string' || jugador.apellido.trim() === '') {
+    errors.push('apellido debe ser un string no vacío');
+  }
+
+  if (typeof jugador.nombreCompleto !== 'string' || jugador.nombreCompleto.trim() === '') {
+    errors.push('nombreCompleto debe ser un string no vacío');
+  }
+
+  if (typeof jugador.apodo !== 'string' || jugador.apodo.trim() === '') {
+    errors.push('apodo debe ser un string no vacío');
+  }
+
+  // Validar posición
+  const posicionesValidas = ['Arquero', 'Defensa', 'Mediocampista', 'Delantero'];
+  if (!posicionesValidas.includes(jugador.posicion)) {
+    errors.push(`posicion debe ser una de: ${posicionesValidas.join(', ')}`);
+  }
+
+  // Validar estadísticas
+  if (jugador.estadisticas) {
+    const requiredStats = [
+      'partidosJugados',
+      'goles',
+      'asistencias',
+      'tarjetasAmarillas',
+      'tarjetasRojas',
+    ];
+
+    requiredStats.forEach((stat) => {
+      if (typeof jugador.estadisticas[stat] !== 'number' || jugador.estadisticas[stat] < 0) {
+        errors.push(`estadisticas.${stat} debe ser un número >= 0`);
+      }
+    });
+  }
+
+  // Validar activo
+  if (typeof jugador.activo !== 'boolean') {
+    errors.push('activo debe ser un booleano');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+};
+
+/**
+ * Valida el JSON completo del plantel
+ * @param {Object} data - Datos del plantel
+ * @returns {Object} Resultado de validación
+ */
+export const validatePlantelJSON = (data) => {
+  const errors = [];
+
+  // Validar estructura principal
+  if (!data.jugadores || !Array.isArray(data.jugadores)) {
+    errors.push('Debe tener un array de jugadores');
+    return { valid: false, errors, data: null };
+  }
+
+  if (!data.estadisticasEquipo || typeof data.estadisticasEquipo !== 'object') {
+    errors.push('Debe tener estadisticasEquipo');
+  }
+
+  // Validar cada jugador
+  data.jugadores.forEach((jugador, index) => {
+    const validation = validateJugadorPlantel(jugador);
+    if (!validation.valid) {
+      errors.push(
+        `Jugador ${index + 1} (${jugador.nombre || 'sin nombre'}): ${validation.errors.join(', ')}`
+      );
+    }
+  });
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    data: errors.length === 0 ? data : null,
+  };
+};
+
+/**
  * Sanitiza HTML para prevenir XSS
  * @param {string} html - HTML a sanitizar
  * @returns {string} HTML seguro

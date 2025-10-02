@@ -1,6 +1,7 @@
-import React, { useState, useCallback } from 'react';
-import { teamMembers, STATUS_BADGES, STAT_LABELS, teamStats } from '../data/team';
+import React, { useState, useCallback, useEffect } from 'react';
+import { STATUS_BADGES, STAT_LABELS } from '../data/team';
 import { useTeamFilters } from '../hooks';
+import { loadAndValidateJSON, validatePlantelJSON } from '../utils/jsonValidation';
 import PlayerCard from './Team/PlayerCard';
 import AccordionTeam from './Team/AccordionTeam';
 import './Team.css';
@@ -8,6 +9,14 @@ import './Team.css';
 const Team = () => {
   const [viewMode, setViewMode] = useState('accordion'); // 'accordion' o 'grid'
   const [selectedPosition, setSelectedPosition] = useState('all');
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [teamStats, setTeamStats] = useState({
+    activePlayers: 0,
+    averageAge: '-',
+    tournamentPosition: '-',
+    willToPlay: '100%',
+  });
+  const [loading, setLoading] = useState(true);
 
   const positions = [
     { code: 'all', name: 'Todo el Plantel' },
@@ -16,6 +25,63 @@ const Team = () => {
     { code: 'MID', name: 'Mediocampistas' },
     { code: 'FWD', name: 'Delanteros' },
   ];
+
+  // Cargar datos del plantel desde JSON
+  useEffect(() => {
+    const cargarPlantel = async () => {
+      setLoading(true);
+      const result = await loadAndValidateJSON('/plantel.json', validatePlantelJSON);
+
+      if (result.success && result.data) {
+        // Mapear jugadores del JSON al formato esperado por el componente
+        const jugadoresMapeados = result.data.jugadores.map((jugador) => ({
+          id: jugador.id,
+          name: jugador.nombreCompleto,
+          nickname: jugador.apodo,
+          position: mapearPosicion(jugador.posicion),
+          positionName: jugador.posicion,
+          number: jugador.numero,
+          photo: jugador.foto,
+          description: jugador.descripcion,
+          descriptionShort: jugador.descripcionCorta,
+          stats: {
+            matches: jugador.estadisticas.partidosJugados,
+            goals: jugador.estadisticas.goles,
+            assists: jugador.estadisticas.asistencias,
+            yellowCards: jugador.estadisticas.tarjetasAmarillas,
+            redCards: jugador.estadisticas.tarjetasRojas,
+          },
+          status: jugador.activo ? 'active' : 'inactive',
+        }));
+
+        setTeamMembers(jugadoresMapeados);
+
+        // Actualizar estadísticas del equipo
+        const estadisticas = result.data.estadisticasEquipo;
+        setTeamStats({
+          activePlayers: estadisticas.totalJugadores,
+          averageAge: estadisticas.promedioEdad || '-',
+          tournamentPosition: '4º',
+          willToPlay: '100%',
+        });
+      }
+
+      setLoading(false);
+    };
+
+    cargarPlantel();
+  }, []);
+
+  // Mapear posición del JSON al código usado en el componente
+  const mapearPosicion = (posicion) => {
+    const mapeo = {
+      Arquero: 'GK',
+      Defensa: 'DEF',
+      Mediocampista: 'MID',
+      Delantero: 'FWD',
+    };
+    return mapeo[posicion] || 'MID';
+  };
 
   // Use custom hook for filtering
   const filteredMembers = useTeamFilters(teamMembers, selectedPosition);
@@ -31,6 +97,20 @@ const Team = () => {
   );
 
   const getStatLabel = useCallback((key) => STAT_LABELS[key] || key, []);
+
+  // Mostrar loading mientras carga datos
+  if (loading) {
+    return (
+      <section id="team" className="team section">
+        <div className="container">
+          <div className="team-header">
+            <span className="section-badge">⚽ La Banda</span>
+            <h2 className="section-title">Cargando plantel...</h2>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="team" className="team section">

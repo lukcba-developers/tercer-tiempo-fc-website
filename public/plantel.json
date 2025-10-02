@@ -1,0 +1,261 @@
+{
+  "temporada": "2025",
+  "ultimaActualizacion": "2025-10-02",
+  "jugadores": [
+    {
+      "id": 1,
+      "nombre": "Cristian",
+      "apellido": "Suppo",
+      "nombreCompleto": "Cristian Suppo",
+      "apodo": "El Saco 'e Papas",
+      "posicion": "Defensa",
+      "numero": null,
+      "foto": "/fotos-jugadores/cristian-suppo.jpg",
+      "descripcion": "Soy **Defensa**, ¡más firme que el **Obelisco de cemento**! Me dicen \"El **Saco 'e Papas**\", porque **siempre estoy atrás, ¡pero tapando los huecos!**",
+      "descripcionCorta": "Más firme que el Obelisco de cemento",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Marcos",
+      "apellido": "Galindez",
+      "nombreCompleto": "Marcos Galindez",
+      "apodo": "El Boludo",
+      "posicion": "Mediocampista",
+      "numero": null,
+      "foto": "/fotos-jugadores/marcos-galindez.jpg",
+      "descripcion": "Soy **Mediocampista**. Me dicen **\"El Boludo\"**... ¡porque **hago trabajar a los demás**! Yo solo pongo la pausa y **la pisadita de lujo**... ¡**¿Viste vos?**!",
+      "descripcionCorta": "Hago trabajar a los demás con la pisadita de lujo",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Edgar Damian",
+      "apellido": "Maldonado",
+      "nombreCompleto": "Edgar Damian Maldonado",
+      "apodo": "El Remis Trucho",
+      "posicion": "Defensa",
+      "numero": null,
+      "foto": "/fotos-jugadores/edgar-maldonado.jpg",
+      "descripcion": "Soy el **Defensa** y me dicen **\"El Remis Trucho\"**. ¿Por qué? **¡Porque llego tarde a todos lados, pero cuando llego, ¡te salvo la noche!** (Es mentira, che, ¡es un tractor!)",
+      "descripcionCorta": "Llego tarde pero te salvo la noche",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "Yutiel",
+      "apellido": "Cortes",
+      "nombreCompleto": "Yutiel Cortes",
+      "apodo": "El Pausado",
+      "posicion": "Mediocampista",
+      "numero": null,
+      "foto": "/fotos-jugadores/yutiel-cortes.jpg",
+      "descripcion": "Soy de ir por la mitad de cancha. ¿Vio' que dicen que soy lento? ¡Es mentira, che! Le estoy dando **tiempo al delantero pa' que no le erra al arco**, si no, ¡**qué desastre**!",
+      "descripcionCorta": "Dándole tiempo al delantero pa' que no erre",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 5,
+      "nombre": "Pedro",
+      "apellido": "Dominguez",
+      "nombreCompleto": "Pedro Dominguez",
+      "apodo": "El Semáforo",
+      "posicion": "Delantero",
+      "numero": null,
+      "foto": "/fotos-jugadores/pedro-dominguez.jpg",
+      "descripcion": "A este lo llaman **\"El Semáforo\"**, porque en el área **siempre está en verde** ¡y la **manda a guardar sin chistar**! ¡No te da tiempo **\"ni pa' la siesta\"**!",
+      "descripcionCorta": "Siempre en verde, manda a guardar sin chistar",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 6,
+      "nombre": "Diego",
+      "apellido": "Farias",
+      "nombreCompleto": "Diego Farias",
+      "apodo": "El Pegamento",
+      "posicion": "Defensa",
+      "numero": null,
+      "foto": "/fotos-jugadores/diego-farias.jpg",
+      "descripcion": "A este le dicen **\"El Pegamento\"**, porque **se pega al delantero** y no lo larga **ni con el GNC**! ¡Te saca la pelota y te deja **\"chuto\"**!",
+      "descripcionCorta": "Se pega al delantero y no lo larga ni con el GNC",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 7,
+      "nombre": "Maico",
+      "apellido": "Carranza",
+      "nombreCompleto": "Maico Carranza",
+      "apodo": "El Fernet",
+      "posicion": "Delantero",
+      "numero": 9,
+      "foto": "/fotos-jugadores/maico-carranza.jpg",
+      "descripcion": "Soy el **Delantero**. Me dicen **\"El Fernet\"** porque **entro por todos lados y ¡siempre te dejo contento!** ¡Un goleador **\"¡Qué cosa!\"**",
+      "descripcionCorta": "Entro por todos lados y siempre te dejo contento",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 8,
+      "nombre": "Dario",
+      "apellido": "Ledesma",
+      "nombreCompleto": "Dario Ledesma",
+      "apodo": "El Compañero",
+      "posicion": "Mediocampista",
+      "numero": null,
+      "foto": "/fotos-jugadores/dario-ledesma.jpg",
+      "descripcion": "Soy el **Mediocampista**. Soy tan importante que si no estoy, **¡el equipo es más aburrido que el noticiero del mediodía!** ¡Un crack con la pelota, mirá vos!",
+      "descripcionCorta": "Sin mí el equipo es más aburrido que el noticiero",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 9,
+      "nombre": "Javier Ezequiel",
+      "apellido": "Carranza",
+      "nombreCompleto": "Javier Ezequiel Carranza",
+      "apodo": "La Máquina",
+      "posicion": "Mediocampista",
+      "numero": null,
+      "foto": "/fotos-jugadores/javier-carranza.jpg",
+      "descripcion": "Soy el **Mediocampista**. ¿Mi secreto? ¡**Corro más que el tiempo** cuando la **\"Doña\"** me manda a comprar pan! ¡**\"¡Una fiera, che!\"**",
+      "descripcionCorta": "Corro más que el tiempo cuando la Doña me manda",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 10,
+      "nombre": "Felipe",
+      "apellido": "Mischis",
+      "nombreCompleto": "Felipe Mischis",
+      "apodo": "El Colo",
+      "posicion": "Defensa",
+      "numero": null,
+      "foto": "/fotos-jugadores/feli.jpeg",
+      "descripcion": "Lo que no tengo de habilidad se equilibra con actitud. Soy **Defensa**. Mi actitud es la de un cordobés enojado: **no pasa nadie, ¡y si pasa, lo pongo a laburar!**",
+      "descripcionCorta": "Actitud de cordobés enojado: no pasa nadie",
+      "estadisticas": {
+        "partidosJugados": 5,
+        "goles": 1,
+        "asistencias": 1,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 11,
+      "nombre": "Gabriel",
+      "apellido": "Quinteros",
+      "nombreCompleto": "Gabriel Quinteros",
+      "apodo": "El Gringo",
+      "posicion": "Delantero",
+      "numero": null,
+      "foto": "/fotos-jugadores/gabriel-quinteros.jpg",
+      "descripcion": "Buen hombre, mujeriego y responsable a la hora de ponerse serio. Soy **Delantero**. Me dicen **\"El Gringo\"**: **se come todos los goles que le dan**, ¡**pero después los mete a todos**!",
+      "descripcionCorta": "Se come los goles pero después los mete a todos",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    },
+    {
+      "id": 12,
+      "nombre": "Lucas",
+      "apellido": "Benavidez",
+      "nombreCompleto": "Lucas Benavidez",
+      "apodo": "El Linyera",
+      "posicion": "Arquero",
+      "numero": 1,
+      "foto": "/fotos-jugadores/lucas-benavidez.jpg",
+      "descripcion": "Spartano. Soy **Arquero**. Me dicen **\"El Linyera\"**... ¡porque **siempre estoy tirado en el piso, ¡pero atajando!** Soy más rápido que **\"una liebre en el monte\"**.",
+      "descripcionCorta": "Siempre tirado en el piso pero atajando",
+      "estadisticas": {
+        "partidosJugados": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "tarjetasAmarillas": 0,
+        "tarjetasRojas": 0
+      },
+      "activo": true
+    }
+  ],
+  "posiciones": {
+    "Arquero": ["Lucas Benavidez"],
+    "Defensa": ["Cristian Suppo", "Edgar Damian Maldonado", "Diego Farias", "Felipe Mischis"],
+    "Mediocampista": ["Marcos Galindez", "Yutiel Cortes", "Dario Ledesma", "Javier Ezequiel Carranza"],
+    "Delantero": ["Pedro Dominguez", "Maico Carranza", "Gabriel Quinteros"]
+  },
+  "estadisticasEquipo": {
+    "totalJugadores": 12,
+    "promedioEdad": null,
+    "partidosJugados": 5,
+    "victorias": 3,
+    "derrotas": 2,
+    "golesAFavor": 26,
+    "golesEnContra": 13
+  }
+}
