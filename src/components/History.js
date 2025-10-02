@@ -69,7 +69,7 @@ const History = () => {
     {
       name: "Pablo 'El Negro'",
       role: 'Goleador y Cebador',
-      stats: '15+ goles, 50+ fernets preparados',
+      stats: '15+ goles, 30+ fernets preparados',
       years: '2025-presente',
       achievements: ['Goleador 2025', 'Mejor fernet de Despeñaderos', 'Hat-trick en una final'],
     },
@@ -105,7 +105,7 @@ const History = () => {
   return (
     <section id="history" className="history section">
       <div className="container">
-        <h2 className="section-title">De 5 pibes con una pelota a 50+ locos que no paran</h2>
+        <h2 className="section-title">De 5 pibes con una pelota a 15+ locos que no paran</h2>
 
         {/* Hook emocional - Intro storytelling */}
         <div className="history-intro">
@@ -115,7 +115,7 @@ const History = () => {
             <strong>"¿Y si armamos un equipo de verdad, che?"</strong>
           </p>
           <p className="intro-highlight">
-            Hoy somos más de 50. Ganamos una copa. Y no paramos de crecer.
+            Hoy somos más de 15. Ganamos una copa. Y no paramos de crecer.
           </p>
           <p className="intro-tagline">Esta es nuestra historia.</p>
         </div>

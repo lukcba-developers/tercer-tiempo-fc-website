@@ -16,7 +16,7 @@ const Hero = () => {
   const slides = [
     {
       title: 'La banda que no para de crecer',
-      subtitle: '50+ locos, ∞ risas, puro fútbol amateur',
+      subtitle: '15+ locos, ∞ risas, puro fútbol amateur',
       cta: '🤝 Bancá al Club',
       ctaAction: handleSponsorClick,
       secondaryCta: 'Conocé más',
@@ -102,7 +102,7 @@ const Hero = () => {
                     <span className="stat-label">Desde que la bocha nos unió</span>
                   </div>
                   <div className="stat-item">
-                    <span className="stat-number">50+</span>
+                    <span className="stat-number">15+</span>
                     <span className="stat-label">La banda que no para de crecer</span>
                   </div>
                   <div className="stat-item">

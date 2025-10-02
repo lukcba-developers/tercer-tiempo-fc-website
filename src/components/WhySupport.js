@@ -43,7 +43,7 @@ const WhySupport = () => {
       icon: '🎯',
       title: 'Visibilidad Real',
       description:
-        'Tu logo en nuestras remeras. 50+ personas lo ven cada domingo + Redes sociales (1000+ seguidores)',
+        'Tu logo en nuestras remeras. 15+ jugadores lo usan cada domingo + Redes sociales (1000+ seguidores)',
     },
     {
       id: 2,

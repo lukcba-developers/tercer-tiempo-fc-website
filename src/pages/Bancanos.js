@@ -122,7 +122,7 @@ const Bancanos = () => {
           <p className="hero-description">
             Visibilidad real con familias de Despeñaderos.
             <br />
-            50+ personas cada domingo. Eventos mensuales.
+            15+ jugadores cada domingo. Eventos mensuales.
             <br />
             Tu logo en remeras, redes y cancha.
           </p>
@@ -196,8 +196,8 @@ const Bancanos = () => {
 
           <div className="stats-grid">
             <div className="stat-item">
-              <span className="stat-number">50+</span>
-              <span className="stat-label">Personas cada domingo</span>
+              <span className="stat-number">15+</span>
+              <span className="stat-label">Jugadores activos</span>
             </div>
             <div className="stat-item">
               <span className="stat-number">15</span>
