@@ -1,37 +1,61 @@
 import React, { useState, useEffect } from 'react';
 import './PlayerOfTheWeek.css';
+import SafeImage from './common/SafeImage';
+import '../components/common/SafeImage.css';
+import { loadAndValidateJSON, validateCrackJSON } from '../utils/jsonValidation';
 
 const PlayerOfTheWeek = () => {
-  // Estado para manejar los datos del jugador
-  const [playerData] = useState({
-    nombre: 'Matías González',
-    apodo: 'El Colo',
-    posicion: 'Mediocampista',
-    partidosJugados: 12,
-    goles: 8,
-    asistencias: 5,
-    descripcion: '¡Metió 2 golazos y armó el asado más épico del año!',
-    foto: null, // En producción vendría de una API o CMS
+  // Estado para manejar los datos del jugador (cargados desde JSON)
+  const [playerData, setPlayerData] = useState({
+    nombre: 'Cargando...',
+    apodo: '',
+    posicion: '',
+    partidosJugados: 0,
+    goles: 0,
+    asistencias: 0,
+    rendimiento: 0,
+    laRompioPor: '',
+    foto: null,
   });
 
-  const [imageLoading, setImageLoading] = useState(true);
-  const [imageError, setImageError] = useState(false);
+  const [cracksAnteriores, setCracksAnteriores] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
+  const [dataLoading, setDataLoading] = useState(true);
 
   useEffect(() => {
+    // Cargar datos desde JSON con validación
+    const cargarDatosJugador = async () => {
+      const result = await loadAndValidateJSON('/crack-de-la-semana.json', validateCrackJSON);
+
+      if (result.success && result.data) {
+        // Actualizar jugador actual
+        setPlayerData({
+          nombre: result.data.jugadorActual.nombre,
+          apodo: result.data.jugadorActual.apodo,
+          posicion: result.data.jugadorActual.posicion,
+          partidosJugados: result.data.jugadorActual.partidosJugados,
+          goles: result.data.jugadorActual.goles,
+          asistencias: result.data.jugadorActual.asistencias,
+          rendimiento: result.data.jugadorActual.rendimiento || 85,
+          laRompioPor: result.data.jugadorActual.laRompioPor,
+          foto: result.data.jugadorActual.foto,
+        });
+
+        // Actualizar cracks anteriores
+        setCracksAnteriores(result.data.cracksAnteriores || []);
+      } else {
+        console.error('❌ Error validando JSON:', result.errors);
+      }
+
+      setDataLoading(false);
+    };
+
+    cargarDatosJugador();
+
     // Animación de entrada
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
   }, []);
-
-  const handleImageLoad = () => {
-    setImageLoading(false);
-  };
-
-  const handleImageError = () => {
-    setImageLoading(false);
-    setImageError(true);
-  };
 
   // Obtener iniciales para el placeholder
   const getInitials = (nombre, apodo) => {
@@ -45,6 +69,19 @@ const PlayerOfTheWeek = () => {
       .slice(0, 2)
       .toUpperCase();
   };
+
+  // Mostrar loading mientras carga datos
+  if (dataLoading) {
+    return (
+      <section id="player-of-week" className="player-of-week section">
+        <div className="container">
+          <div className="player-section-header">
+            <h2 className="section-title">Cargando crack de la semana...</h2>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="player-of-week" className="player-of-week section">
@@ -77,22 +114,13 @@ const PlayerOfTheWeek = () => {
                 <div className="player-photo-section">
                   <div className="photo-container">
                     <div className="photo-glow"></div>
-                    {playerData.foto && !imageError ? (
-                      <>
-                        {imageLoading && (
-                          <div className="photo-loading">
-                            <div className="loader"></div>
-                          </div>
-                        )}
-                        <img
-                          src={playerData.foto}
-                          alt={playerData.nombre}
-                          className="player-photo"
-                          onLoad={handleImageLoad}
-                          onError={handleImageError}
-                          style={{ display: imageLoading ? 'none' : 'block' }}
-                        />
-                      </>
+                    {playerData.foto ? (
+                      <SafeImage
+                        src={playerData.foto}
+                        alt={playerData.nombre}
+                        className="player-photo"
+                        fallbackIcon={`${getInitials(playerData.nombre, playerData.apodo)} ⚽`}
+                      />
                     ) : (
                       <div className="photo-placeholder">
                         <span className="placeholder-initials">
@@ -158,14 +186,17 @@ const PlayerOfTheWeek = () => {
                       <span className="highlight-icon">🔥</span>
                       <span className="highlight-title">LA ROMPIÓ POR:</span>
                     </div>
-                    <p className="highlight-description">{playerData.descripcion}</p>
+                    <p className="highlight-description">{playerData.laRompioPor}</p>
                   </div>
 
                   <div className="performance-bar">
                     <div className="performance-label">Rendimiento</div>
                     <div className="performance-track">
-                      <div className="performance-fill" style={{ width: '85%' }}>
-                        <span className="performance-value">85%</span>
+                      <div
+                        className="performance-fill"
+                        style={{ width: `${playerData.rendimiento}%` }}
+                      >
+                        <span className="performance-value">{playerData.rendimiento}%</span>
                       </div>
                     </div>
                   </div>
@@ -186,47 +217,41 @@ const PlayerOfTheWeek = () => {
         </div>
 
         {/* Sección de cracks anteriores mejorada */}
-        <div className={`previous-players ${isVisible ? 'animate-in-delayed-2' : ''}`}>
-          <h3>Cracks Anteriores</h3>
-          <div className="players-carousel">
-            <div className="previous-player-card">
-              <div className="previous-player-image">
-                <span>FM</span>
-              </div>
-              <div className="previous-player-info">
-                <p className="previous-player-name">Federico "La Muralla"</p>
-                <span className="previous-player-date">Semana pasada</span>
-                <div className="previous-player-stats">
-                  <span>3 atajadas</span>
+        {cracksAnteriores.length > 0 && (
+          <div className={`previous-players ${isVisible ? 'animate-in-delayed-2' : ''}`}>
+            <h3>Cracks Anteriores</h3>
+            <div className="players-carousel">
+              {cracksAnteriores.map((crack, index) => (
+                <div key={index} className="previous-player-card">
+                  <div className="previous-player-image">
+                    {crack.foto ? (
+                      <SafeImage
+                        src={crack.foto}
+                        alt={crack.nombre}
+                        fallbackIcon={crack.iniciales}
+                      />
+                    ) : (
+                      <span>{crack.iniciales}</span>
+                    )}
+                  </div>
+                  <div className="previous-player-info">
+                    <p className="previous-player-name">
+                      {crack.nombre.split(' ')[0]} "{crack.apodo}"
+                    </p>
+                    <span className="previous-player-date">
+                      {crack.semanasPasadas === 1
+                        ? 'Semana pasada'
+                        : `Hace ${crack.semanasPasadas} semanas`}
+                    </span>
+                    <div className="previous-player-stats">
+                      <span>{crack.destacadoPor}</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="previous-player-card">
-              <div className="previous-player-image">
-                <span>JP</span>
-              </div>
-              <div className="previous-player-info">
-                <p className="previous-player-name">Juan "El Profe"</p>
-                <span className="previous-player-date">Hace 2 semanas</span>
-                <div className="previous-player-stats">
-                  <span>2 goles</span>
-                </div>
-              </div>
-            </div>
-            <div className="previous-player-card">
-              <div className="previous-player-image">
-                <span>PN</span>
-              </div>
-              <div className="previous-player-info">
-                <p className="previous-player-name">Pablo "El Negro"</p>
-                <span className="previous-player-date">Hace 3 semanas</span>
-                <div className="previous-player-stats">
-                  <span>4 asistencias</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

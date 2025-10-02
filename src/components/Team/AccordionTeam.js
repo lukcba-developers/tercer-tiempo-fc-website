@@ -11,8 +11,6 @@ const POSITION_CONFIG = {
 };
 
 const AccordionTeam = ({ members, getStatusBadge, getStatLabel }) => {
-  const [expandedPosition, setExpandedPosition] = useState(null);
-
   // Agrupar por posición
   const groupedMembers = members.reduce((acc, member) => {
     const position = member.position;
@@ -23,14 +21,17 @@ const AccordionTeam = ({ members, getStatusBadge, getStatLabel }) => {
     return acc;
   }, {});
 
-  const togglePosition = (position) => {
-    setExpandedPosition(expandedPosition === position ? null : position);
-  };
-
   // Ordenar posiciones: GK, DEF, MID, FWD
   const orderedPositions = ['GK', 'DEF', 'MID', 'FWD'].filter(
     (pos) => groupedMembers[pos] && groupedMembers[pos].length > 0
   );
+
+  // Expandir la primera posición por defecto
+  const [expandedPosition, setExpandedPosition] = useState(orderedPositions[0] || null);
+
+  const togglePosition = (position) => {
+    setExpandedPosition(expandedPosition === position ? null : position);
+  };
 
   return (
     <div className="accordion-team">

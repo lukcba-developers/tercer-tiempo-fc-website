@@ -1,0 +1,40 @@
+{
+  "jugadorActual": {
+    "nombre": "Felipe Mischis",
+    "apodo": "El Colo",
+    "posicion": "Defensor",
+    "foto": "/fotos-jugadores/feli.jpeg",
+    "partidosJugados": 5,
+    "goles": 1,
+    "asistencias": 1,
+    "rendimiento": 95,
+    "laRompioPor": "¡Metió 1 golazos épico desde mitad de cancha!",
+    "fecha": "2025-10-02"
+  },
+  "cracksAnteriores": [
+    {
+      "nombre": "Lucas Benavidez",
+      "apodo": "La Muralla",
+      "iniciales": "LB",
+      "foto": null,
+      "destacadoPor": "15 atajadas clave",
+      "semanasPasadas": 1
+    },
+    {
+      "nombre": "Marcos Galindez",
+      "apodo": "El Pela",
+      "iniciales": "JP",
+      "foto": null,
+      "destacadoPor": "2 goles",
+      "semanasPasadas": 2
+    },
+    {
+      "nombre": "Maicol Carranza",
+      "apodo": "El Capibara",
+      "iniciales": "MC",
+      "foto": null,
+      "destacadoPor": "2 goles y 4 asistencias",
+      "semanasPasadas": 3
+    }
+  ]
+}

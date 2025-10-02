@@ -200,10 +200,28 @@
   margin-bottom: var(--spacing-md);
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
   transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.sponsor-logo-img {
+  max-width: 120px;
+  max-height: 100px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: all var(--transition-base);
 }
 
 .sponsor-card:hover .sponsor-logo {
   transform: scale(1.1) rotate(5deg);
+}
+
+.sponsor-card:hover .sponsor-logo-img {
+  transform: scale(1.15);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
 }
 
 /* Contenido del sponsor */

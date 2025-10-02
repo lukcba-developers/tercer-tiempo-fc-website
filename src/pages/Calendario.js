@@ -1,83 +1,339 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Pages.css';
 
 const Calendario = () => {
-  const proximosPartidos = [
+  const [activeTab, setActiveTab] = useState('resultados');
+
+  // Resultados pasados de Tercer Tiempo en Copa Galaxy
+  const resultadosPasados = [
     {
-      fecha: 'Sábado 14 Dic',
-      hora: '20:00',
-      rival: 'Los Pibes del Barrio',
-      lugar: 'La Gran 7',
-      tipo: 'Liga del Potrero',
+      fecha: 'Sáb 27/09/2025',
+      rival: 'Pampa FC',
+      resultado: '7 - 0',
+      ganado: true,
+      cancha: 'Cancha 10',
     },
     {
-      fecha: 'Sábado 21 Dic',
-      hora: '20:00',
-      rival: 'Los Changos Unidos',
-      lugar: 'La Gran 7',
-      tipo: 'Copa de la Amistad',
+      fecha: 'Sáb 20/09/2025',
+      rival: 'Basile',
+      resultado: '4 - 3',
+      ganado: true,
+      cancha: 'Cancha 11',
     },
     {
-      fecha: 'Sábado 28 Dic',
-      hora: '21:00',
-      rival: 'Los del Fondo',
-      lugar: 'La Gran 7',
-      tipo: 'Amistoso',
+      fecha: 'Sáb 13/09/2025',
+      rival: 'La Vecchia Signora',
+      resultado: '0 - 3',
+      ganado: false,
+      cancha: 'Cancha 5',
+    },
+    {
+      fecha: 'Sáb 06/09/2025',
+      rival: 'La Banda',
+      resultado: '3 - 4',
+      ganado: false,
+      cancha: 'Cancha 9',
+    },
+    {
+      fecha: 'Sáb 23/08/2025',
+      rival: 'Residencial FC',
+      resultado: '12 - 3',
+      ganado: true,
+      cancha: 'Cancha 4',
+    },
+  ];
+
+  // Próximo partido pendiente
+  const proximoPartido = {
+    fecha: 'Por confirmar',
+    rival: 'Por definir',
+    hora: '-',
+    lugar: 'Copa Galaxy',
+    tipo: 'Zona Serie B',
+  };
+
+  // Tabla de posiciones actualizada - Zona Serie B
+  const tablaPosiciones = [
+    {
+      posicion: 1,
+      equipo: 'La Vecchia Signora',
+      puntos: 18,
+      pj: 6,
+      pg: 6,
+      pe: 0,
+      pp: 0,
+      dg: '+16',
+    },
+    {
+      posicion: 2,
+      equipo: 'Algo Tranqui',
+      puntos: 12,
+      pj: 6,
+      pg: 4,
+      pe: 0,
+      pp: 2,
+      dg: '+7',
+    },
+    {
+      posicion: 3,
+      equipo: 'La Banda',
+      puntos: 12,
+      pj: 5,
+      pg: 4,
+      pe: 0,
+      pp: 1,
+      dg: '+5',
+    },
+    {
+      posicion: 4,
+      equipo: 'Tercer Tiempo',
+      puntos: 9,
+      pj: 5,
+      pg: 3,
+      pe: 0,
+      pp: 2,
+      dg: '+13',
+      destacado: true,
+    },
+    {
+      posicion: 5,
+      equipo: 'Notti Pa',
+      puntos: 9,
+      pj: 5,
+      pg: 3,
+      pe: 0,
+      pp: 2,
+      dg: '+3',
+    },
+    {
+      posicion: 6,
+      equipo: 'Basile',
+      puntos: 9,
+      pj: 6,
+      pg: 3,
+      pe: 0,
+      pp: 3,
+      dg: '-1',
+    },
+    {
+      posicion: 7,
+      equipo: 'Pampa FC',
+      puntos: 9,
+      pj: 6,
+      pg: 3,
+      pe: 0,
+      pp: 3,
+      dg: '-6',
+    },
+    {
+      posicion: 8,
+      equipo: 'La Calle 10',
+      puntos: 8,
+      pj: 5,
+      pg: 2,
+      pe: 2,
+      pp: 1,
+      dg: '+8',
+    },
+    {
+      posicion: 9,
+      equipo: 'El Gallo',
+      puntos: 6,
+      pj: 6,
+      pg: 2,
+      pe: 0,
+      pp: 4,
+      dg: '-8',
+    },
+    {
+      posicion: 10,
+      equipo: 'Deportivo Sin Presión',
+      puntos: 5,
+      pj: 5,
+      pg: 1,
+      pe: 2,
+      pp: 2,
+      dg: '0',
+    },
+    {
+      posicion: 11,
+      equipo: 'Los Ruleta F.C.',
+      puntos: 3,
+      pj: 5,
+      pg: 1,
+      pe: 0,
+      pp: 4,
+      dg: '-4',
     },
   ];
 
   return (
     <div className="page-container">
       <div className="page-hero">
-        <h1 className="page-title">¿Cuándo Jugamos?</h1>
+        <h1 className="page-title">Copa Galaxy - Zona Serie B</h1>
         <p className="page-subtitle">
-          Todos los sábados a las 20hs en La Gran 7. Llueva, truene o haga 40 grados.
+          Seguí todos los resultados y la tabla de posiciones de Tercer Tiempo FC
         </p>
       </div>
 
       <div className="container">
-        <section className="calendario-section">
-          <h2>Próximos Picados</h2>
-          <div className="partidos-grid">
-            {proximosPartidos.map((partido, index) => (
-              <div key={index} className="partido-card">
-                <div className="partido-fecha">
-                  <span className="fecha">{partido.fecha}</span>
-                  <span className="hora">{partido.hora}hs</span>
-                </div>
-                <div className="partido-info">
-                  <h3>vs {partido.rival}</h3>
-                  <p className="lugar">📍 {partido.lugar}</p>
-                  <span className="tipo-badge">{partido.tipo}</span>
-                </div>
-                <div className="partido-actions">
-                  <button className="btn btn-primary">Confirmar Asistencia</button>
-                  <a
-                    href="https://wa.me/5493512345678?text=Confirmo%20para%20el%20sábado!"
-                    className="btn btn-outline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Avisar por WhatsApp
-                  </a>
-                </div>
+        {/* Tabs de navegación */}
+        <div className="calendario-tabs">
+          <button
+            className={`tab ${activeTab === 'resultados' ? 'active' : ''}`}
+            onClick={() => setActiveTab('resultados')}
+          >
+            📊 Resultados
+          </button>
+          <button
+            className={`tab ${activeTab === 'tabla' ? 'active' : ''}`}
+            onClick={() => setActiveTab('tabla')}
+          >
+            🏆 Tabla
+          </button>
+          <button
+            className={`tab ${activeTab === 'proximo' ? 'active' : ''}`}
+            onClick={() => setActiveTab('proximo')}
+          >
+            ⚽ Próximo Partido
+          </button>
+        </div>
+
+        {/* Tab de Resultados */}
+        {activeTab === 'resultados' && (
+          <section className="resultados-section">
+            <h2>Resultados de Tercer Tiempo</h2>
+            <div className="resultados-stats">
+              <div className="stat-box">
+                <span className="stat-number">3</span>
+                <span className="stat-label">Victorias</span>
               </div>
-            ))}
-          </div>
-        </section>
+              <div className="stat-box">
+                <span className="stat-number">2</span>
+                <span className="stat-label">Derrotas</span>
+              </div>
+              <div className="stat-box">
+                <span className="stat-number">26</span>
+                <span className="stat-label">Goles a favor</span>
+              </div>
+            </div>
+
+            <div className="partidos-grid">
+              {resultadosPasados.map((partido, index) => (
+                <div
+                  key={index}
+                  className={`partido-card ${partido.ganado ? 'victoria' : 'derrota'}`}
+                >
+                  <div className="partido-header">
+                    <span className="partido-fecha-small">{partido.fecha}</span>
+                    <span className={`partido-resultado ${partido.ganado ? 'win' : 'loss'}`}>
+                      {partido.ganado ? '✅ Victoria' : '❌ Derrota'}
+                    </span>
+                  </div>
+                  <div className="partido-info">
+                    <h3>Tercer Tiempo vs {partido.rival}</h3>
+                    <div className="resultado-marcador">{partido.resultado}</div>
+                    <p className="lugar">📍 {partido.cancha}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Tab de Tabla de Posiciones */}
+        {activeTab === 'tabla' && (
+          <section className="tabla-section">
+            <h2>Tabla de Posiciones - Zona Serie B</h2>
+            <div className="tabla-container">
+              <table className="tabla-posiciones">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Equipo</th>
+                    <th>Pts</th>
+                    <th>PJ</th>
+                    <th>G</th>
+                    <th>E</th>
+                    <th>P</th>
+                    <th>DG</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tablaPosiciones.map((equipo) => (
+                    <tr key={equipo.posicion} className={equipo.destacado ? 'destacado' : ''}>
+                      <td className="posicion">{equipo.posicion}</td>
+                      <td className="equipo-nombre">
+                        {equipo.destacado && <span className="badge-nuestro">⚽</span>}
+                        {equipo.equipo}
+                      </td>
+                      <td className="puntos">{equipo.puntos}</td>
+                      <td>{equipo.pj}</td>
+                      <td>{equipo.pg}</td>
+                      <td>{equipo.pe}</td>
+                      <td>{equipo.pp}</td>
+                      <td className={equipo.dg.startsWith('+') ? 'positivo' : 'negativo'}>
+                        {equipo.dg}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="tabla-info">
+              <p>
+                <strong>Tercer Tiempo está 4º</strong> con 9 puntos en 5 partidos jugados. 3
+                victorias, 2 derrotas y diferencia de gol de +13.
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Tab de Próximo Partido */}
+        {activeTab === 'proximo' && (
+          <section className="proximo-section">
+            <h2>Próximo Partido</h2>
+            <div className="proximo-partido-card">
+              <div className="proximo-header">
+                <span className="proximo-torneo">{proximoPartido.tipo}</span>
+              </div>
+              <div className="proximo-info">
+                <h3>Tercer Tiempo vs {proximoPartido.rival}</h3>
+                <div className="proximo-detalles">
+                  <div className="detalle-item">
+                    <span className="icon">📅</span>
+                    <span>{proximoPartido.fecha}</span>
+                  </div>
+                  <div className="detalle-item">
+                    <span className="icon">⏰</span>
+                    <span>{proximoPartido.hora}</span>
+                  </div>
+                  <div className="detalle-item">
+                    <span className="icon">📍</span>
+                    <span>{proximoPartido.lugar}</span>
+                  </div>
+                </div>
+                <p className="proximo-nota">
+                  ⚠️ Fecha y rival por confirmar. Seguinos en redes para enterarte cuando se
+                  programe el próximo partido.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="horarios-section">
-          <h2>Horarios de Siempre</h2>
+          <h2>Horarios Habituales</h2>
           <div className="horarios-info">
             <div className="horario-item">
               <span className="dia">Sábados</span>
               <span className="hora">20:00 - 22:00</span>
-              <span className="descripcion">Partido oficial + Tercer tiempo</span>
+              <span className="descripcion">Copa Galaxy + Tercer tiempo</span>
             </div>
             <div className="horario-item">
               <span className="dia">Miércoles (opcional)</span>
               <span className="hora">21:00 - 23:00</span>
-              <span className="descripcion">Entrenamiento liviano + Asado</span>
+              <span className="descripcion">Entrenamiento + Asado</span>
             </div>
           </div>
         </section>

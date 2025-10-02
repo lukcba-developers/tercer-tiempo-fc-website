@@ -1,0 +1,117 @@
+{
+  "sponsors": [
+    {
+      "id": 1,
+      "nombre": "D. Ledesma - Peluquería",
+      "categoria": "Servicios",
+      "eslogan": "Cortes con estilo, atención personalizada",
+      "descripcion": "D. Ledesma es la barbería y peluquería de referencia, ofreciendo cortes clásicos y modernos con una atención al detalle inigualable. Más que un corte, es una experiencia.",
+      "logo": "/logos-sponsors/logo-pelu-dl.png",
+      "tipo": "principal",
+      "contacto": {
+        "direccion": "",
+        "telefono": "",
+        "whatsapp": "",
+        "email": "",
+        "web": "",
+        "instagram": "",
+        "facebook": ""
+      },
+      "beneficios": "Descuento 15% mostrando la remera del equipo"
+    },
+    {
+      "id": 2,
+      "nombre": "Bar El Colo",
+      "categoria": "Gastronomía",
+      "eslogan": "Donde arrancó todo con el primer fernet",
+      "descripcion": "Donde arrancó todo con el primer fernet de la banda",
+      "logo": "🍻",
+      "tipo": "principal",
+      "contacto": {
+        "whatsapp": "https://wa.me/5493511234567?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC"
+      },
+      "beneficios": "Descuento 15% mostrando la remera del equipo"
+    },
+    {
+      "id": 3,
+      "nombre": "Parrilla Don Luis",
+      "categoria": "Gastronomía",
+      "eslogan": "El asado post-partido que nunca falta",
+      "descripcion": "El asado post-partido que nunca falta",
+      "logo": "🥩",
+      "tipo": "principal",
+      "contacto": {
+        "whatsapp": "https://wa.me/5493511234568?text=Hola!%20Soy%20de%20Tercer%20Tiempo%20FC"
+      },
+      "beneficios": "Choripán gratis cada 10 asados"
+    },
+    {
+      "id": 4,
+      "nombre": "Deportes Córdoba",
+      "categoria": "Deportes",
+      "eslogan": "Equipamiento deportivo de calidad",
+      "descripcion": "Nos banca con el equipamiento desde el 2019",
+      "logo": "⚽",
+      "tipo": "principal",
+      "contacto": {
+        "whatsapp": "https://wa.me/5493511234569?text=Consulta%20por%20Tercer%20Tiempo%20FC"
+      },
+      "beneficios": "Precio especial en botines y pelotas"
+    },
+    {
+      "id": 5,
+      "nombre": "Kiosco La Esquina",
+      "categoria": "Comercio",
+      "eslogan": "Siempre frescos para vos",
+      "descripcion": "Siempre con las gaseosas frías para después del partido",
+      "logo": "🥤",
+      "tipo": "colaborador",
+      "contacto": {},
+      "beneficios": "Crédito para la banda en fechas especiales"
+    },
+    {
+      "id": 6,
+      "nombre": "Ferretería El Martillo",
+      "categoria": "Servicios",
+      "eslogan": "Herramientas para todo",
+      "descripcion": "Nos ayuda con el mantenimiento de la cancha",
+      "logo": "🔨",
+      "tipo": "colaborador",
+      "contacto": {},
+      "beneficios": "Herramientas y materiales a precio de costo"
+    },
+    {
+      "id": 7,
+      "nombre": "Farmacia San Martín",
+      "categoria": "Salud",
+      "eslogan": "Tu salud es nuestra prioridad",
+      "descripcion": "Botiquín siempre completo gracias a ellos",
+      "logo": "⚕️",
+      "tipo": "colaborador",
+      "contacto": {},
+      "beneficios": "Descuentos en productos deportivos"
+    },
+    {
+      "id": 8,
+      "nombre": "Taller Mecánico El Checo",
+      "categoria": "Servicios",
+      "eslogan": "Mecánica de confianza",
+      "descripcion": "Mantiene andando las motos de la banda",
+      "logo": "🔧",
+      "tipo": "amigo",
+      "contacto": {},
+      "beneficios": "Service gratuito para miembros del equipo"
+    },
+    {
+      "id": 9,
+      "nombre": "Peluquería El Tigre",
+      "categoria": "Servicios",
+      "eslogan": "Estilo que se nota",
+      "descripcion": "Nos deja presentables para las fotos del equipo",
+      "logo": "✂️",
+      "tipo": "amigo",
+      "contacto": {},
+      "beneficios": "Corte gratis el día del partido"
+    }
+  ]
+}
