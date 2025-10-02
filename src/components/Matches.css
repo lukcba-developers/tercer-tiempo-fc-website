@@ -285,3 +285,157 @@
     gap: 20px;
   }
 }
+
+/* Nuevos estilos para resultados simplificados */
+.results-summary {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.summary-stats .stat-box {
+  background: linear-gradient(135deg, var(--verde-claro) 0%, var(--verde-medio) 100%);
+  color: var(--white);
+  padding: var(--spacing-lg);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(74, 140, 99, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.summary-stats .stat-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(74, 140, 99, 0.3);
+}
+
+.summary-stats .stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.summary-stats .stat-label {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.recent-matches {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.match-result {
+  background: var(--white);
+  border-radius: 12px;
+  padding: var(--spacing-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--verde-medio);
+  transition: all 0.3s ease;
+}
+
+.match-result.loss {
+  border-left-color: #e74c3c;
+}
+
+.match-result:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.match-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--gris-claro);
+}
+
+.match-date {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.match-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-win {
+  background: rgba(74, 140, 99, 0.1);
+  color: var(--verde-medio);
+}
+
+.badge-loss {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.match-result-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.team-name {
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.team-name.our-team {
+  color: var(--verde-oscuro);
+  font-weight: 700;
+  text-align: left;
+}
+
+.team-name.rival-team {
+  color: var(--texto-secundario);
+  text-align: right;
+}
+
+.match-score {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--dorado);
+  padding: 0 var(--spacing-md);
+  background: rgba(197, 162, 60, 0.1);
+  border-radius: 8px;
+  min-width: 80px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .summary-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .match-result-teams {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .team-name.our-team,
+  .team-name.rival-team {
+    text-align: center;
+  }
+
+  .match-score {
+    font-size: 1.2rem;
+    min-width: 60px;
+  }
+}
