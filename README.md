@@ -1,169 +1,256 @@
-# Tercer Tiempo FC - Sitio Web Oficial
+# ⚽ Tercer Tiempo FC - Sitio Web Oficial
 
-[![React](https://img.shields.io/badge/React-19.1.1-blue.svg)](https://reactjs.org/)
-[![React Router](https://img.shields.io/badge/React_Router-7.9.3-red.svg)](https://reactrouter.com/)
+<div align="center">
+
+**Club Amateur de Fútbol - Despeñaderos, Córdoba, Argentina**
+
+[![React](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react)](https://react.dev)
+[![React Router](https://img.shields.io/badge/React_Router-7.9.3-CA4245?logo=react-router)](https://reactrouter.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Sitio web oficial del club amateur de fútbol **Tercer Tiempo FC** de Despeñaderos, Córdoba, Argentina. Una aplicación web moderna construida con React que captura la esencia y el espíritu de un verdadero equipo de barrio.
+</div>
 
-## 🏆 Características
+---
 
-- **Diseño Responsive**: Optimizado para dispositivos móviles y desktop
-- **Navegación SPA**: Single Page Application con React Router
-- **Identidad Cordobesa**: Contenido auténtico con jerga y tono local
-- **Secciones Destacadas**:
-  - Hero carousel dinámico
-  - Crack de la Cancha (Jugador destacado)
-  - Calendario de partidos
-  - Sistema de donaciones
-  - Historia del club con timeline interactivo
-  - Noticias y novedades
+## 📋 Tabla de Contenidos
+
+- [Sobre el Proyecto](#-sobre-el-proyecto)
+- [Características](#-características)
+- [Tecnologías](#-tecnologías)
+- [Comenzando](#-comenzando)
+- [Arquitectura](#-arquitectura)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Testing](#-testing)
+- [Contribuir](#-contribuir)
+
+---
+
+## 🎯 Sobre el Proyecto
+
+Sitio web oficial del **Tercer Tiempo FC**, un club amateur de fútbol fundado en 2025 en Despeñaderos, Córdoba, Argentina. La banda de amigos que se junta cada semana para darle a la redonda y después al asado. ¡Acá la amistad es lo que vale!
+
+### ¿Por qué "Tercer Tiempo"?
+
+En el fútbol, el "tercer tiempo" es ese momento después del partido donde los equipos comparten un asado, unas birras y se fortalecen los lazos de amistad. Es el espíritu de nuestro club.
+
+---
+
+## ✨ Características
+
+- ✅ **SPA Moderna**: React 19.1.1 con React Router 7.9.3
+- ✅ **Responsive Design**: Optimizado para todos los dispositivos
+- ✅ **Accesibilidad (WCAG AA)**: ARIA labels, navegación por teclado, skip links
+- ✅ **Performance**: Lazy loading, code splitting, React.memo
+- ✅ **Testing**: Jest + React Testing Library
+- ✅ **CI/CD**: ESLint + Prettier + Husky
+- ✅ **Clean Architecture**: Context API, custom hooks, atomic design
+
+---
 
 ## 🛠️ Tecnologías
 
-- **Frontend**: React 19.1.1
-- **Routing**: React Router DOM 7.9.3
-- **Estilos**: CSS Modules con variables CSS custom
-- **Testing**: Jest + React Testing Library
-- **Build Tool**: Create React App
+- **React** 19.1.1
+- **React Router** 7.9.3
+- **PropTypes** 15.8.1
+- **ESLint** + **Prettier** + **Husky**
+- **Jest** + **React Testing Library**
 
-## 🚀 Instalación y Desarrollo
+---
 
-### Prerrequisitos
+## 🚀 Comenzando
+
+### Prerequisitos
 
 - Node.js >= 16.0.0
 - npm >= 8.0.0
 
 ### Instalación
 
-```bash
-# Clonar el repositorio
+\`\`\`bash
+# Clonar repositorio
 git clone https://github.com/tercertiempofc/tercer-tiempo-fc-website.git
-
-# Navegar al directorio
 cd tercer-tiempo-fc-website
 
 # Instalar dependencias
 npm install
-```
 
-### Desarrollo
-
-```bash
-# Iniciar servidor de desarrollo
+# Iniciar desarrollo
 npm start
-```
+\`\`\`
 
-El sitio estará disponible en `http://localhost:3000`
+### Comandos
 
-### Build de Producción
-
-```bash
-# Crear build optimizado
-npm run build
-```
-
-### Testing
-
-```bash
-# Ejecutar tests
-npm test
-
-# Ejecutar tests con coverage
-npm test -- --coverage
-```
-
-## 📁 Estructura del Proyecto
-
-```
-src/
-├── components/          # Componentes reutilizables
-│   ├── Header/         # Navegación principal
-│   ├── Hero/           # Carousel principal
-│   ├── PlayerOfTheWeek/ # Crack de la Cancha
-│   ├── News/           # Sección de noticias
-│   ├── Donations/      # Sistema de donaciones
-│   ├── History/        # Timeline del club
-│   └── Footer/         # Pie de página
-├── pages/              # Páginas de la aplicación
-│   ├── Calendario.js   # Página de calendario
-│   ├── Picados.js      # Página de picados
-│   └── Contacto.js     # Página de contacto
-├── App.js              # Componente principal
-└── App.css             # Variables CSS globales
-```
-
-## 🎨 Sistema de Diseño
-
-### Paleta de Colores
-
-- **Verde Oscuro**: `#2D5A3D` - Color principal del club
-- **Verde Medio**: `#3A7350` - Gradientes y acentos
-- **Verde Claro**: `#4A8C63` - Elementos secundarios
-- **Verde Neón**: `#39FF14` - Títulos destacados
-- **Dorado**: `#C5A23C` - CTAs y elementos importantes
-- **Colores de UI**: Grises y blancos para contenido
-
-### Tipografía
-
-- **Primaria**: Inter, system fonts
-- **Títulos**: Bebas Neue, Montserrat
-
-## 🌟 Características Destacadas
-
-### Hero Carousel
-- Carrusel automático con navegación manual
-- Efectos de parallax y animaciones suaves
-- CTAs dinámicos con React Router
-
-### Crack de la Cancha
-- Sistema de jugador destacado semanal
-- Efectos glassmorphism y partículas animadas
-- Estadísticas interactivas
-
-### Timeline Histórico
-- Línea de tiempo interactiva con efectos visuales
-- Fondo oscuro para mejor contraste
-- Iconos destacados con animaciones
-
-### Sistema de Donaciones
-- Niveles de donación con nombres creativos
-- Integración con WhatsApp para procesamiento
-- Diseño que motiva la participación
-
-## 📱 Integración WhatsApp
-
-El sitio incluye múltiples puntos de contacto via WhatsApp:
-- Donaciones
-- Inscripciones a picados
-- Contacto general
-- Confirmación de asistencia
-
-## 🤝 Contribuir
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
-
-## 👥 Equipo
-
-**Tercer Tiempo FC** - Club Amateur de Fútbol
-- **Fundado**: 2025
-- **Ubicación**: Despeñaderos, Córdoba, Argentina
-- **Filosofía**: "Donde la amistad se patea y se brinda"
-
-## 📞 Contacto
-
-- **WhatsApp**: +54 9 351 234 5678
-- **Email**: info@tercertiempofc.com
-- **Ubicación**: Despeñaderos, Córdoba
+\`\`\`bash
+npm start           # Dev server (localhost:3000)
+npm run build       # Build producción
+npm test            # Ejecutar tests
+npm test -- --coverage  # Tests con cobertura
+npm run lint        # ESLint
+npm run lint:fix    # Corregir ESLint
+npm run format      # Prettier
+\`\`\`
 
 ---
 
-**¡Dale que la banda te está esperando!** ⚽💚
+## 🏗️ Arquitectura
+
+### Principios
+
+- **Separación de Responsabilidades**
+- **Atomic Design**
+- **Clean Code**
+- **Performance First**
+
+### Patrones
+
+- Container/Presentational
+- Custom Hooks
+- Compound Components
+- Context API
+
+---
+
+## 📁 Estructura del Proyecto
+
+\`\`\`
+src/
+├── components/
+│   ├── common/        # Componentes reutilizables
+│   ├── features/      # Características
+│   └── layout/        # Layout
+├── config/            # Configuración
+├── context/           # Context API
+├── data/              # Datos
+├── hooks/             # Custom Hooks
+├── pages/             # Páginas
+├── services/          # APIs
+├── types/             # PropTypes
+└── utils/             # Utilidades
+\`\`\`
+
+---
+
+## 🧪 Testing
+
+### Ejecutar Tests
+
+\`\`\`bash
+# Todos los tests
+npm test
+
+# Con cobertura
+npm test -- --coverage
+
+# Watch mode (durante desarrollo)
+npm test -- --watch
+
+# Un archivo específico
+npm test -- validation.test.js
+\`\`\`
+
+### Suite de Tests
+
+- ✅ **51 tests** pasando
+- ✅ **4 test suites** creados
+- ✅ Tests unitarios: utils, hooks
+- ✅ Tests de integración: Context API
+- ✅ Tests de componentes: Button
+
+### Cobertura Actual
+
+| Archivo | Cobertura |
+|---------|-----------|
+| `utils/validation.js` | 98.03% ✅ |
+| `hooks/useTeamFilters.js` | 100% ✅ |
+| `context/AppContext.js` | 97.22% ✅ |
+| `components/common/Button` | 100% ✅ |
+
+**Objetivo**: Mantener >80% de cobertura en archivos críticos
+
+---
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Sigue estos pasos:
+
+1. **Fork** el proyecto
+2. **Crear** branch de feature (\`git checkout -b feature/AmazingFeature\`)
+3. **Commit** cambios (\`git commit -m 'feat: Add AmazingFeature'\`)
+4. **Push** al branch (\`git push origin feature/AmazingFeature\`)
+5. **Abrir** Pull Request
+
+### Convenciones de Commit
+
+Seguimos [Conventional Commits](https://www.conventionalcommits.org/):
+
+\`\`\`
+feat: nueva funcionalidad
+fix: corrección de bug
+docs: cambios en documentación
+style: formateo, puntos y comas
+refactor: refactorización de código
+test: agregar o modificar tests
+chore: actualizar dependencias
+\`\`\`
+
+### Code Quality
+
+Los **pre-commit hooks** ejecutarán automáticamente:
+- ✅ ESLint para detectar problemas
+- ✅ Prettier para formateo consistente
+- ✅ Tests unitarios si aplica
+
+---
+
+## 📄 Licencia
+
+MIT License
+
+---
+
+## 📞 Contacto
+
+**Tercer Tiempo FC**
+
+- 📧 Email: contacto@tercertiempofc.com.ar
+- 📱 WhatsApp: +54 351 460 3456
+- 📍 Ubicación: Despeñaderos, Córdoba, Argentina
+- 🏟️ Jugamos en: La Gran 7 [Complejo Tribunales]
+- ⏰ Horario: Sábados 20:00hs
+
+### Redes Sociales
+
+- Facebook: [@tercertiempofc](https://facebook.com/tercertiempofc)
+- Instagram: [@tercertiempofc](https://instagram.com/tercertiempofc)
+- YouTube: [@tercertiempofc](https://youtube.com/@tercertiempofc)
+
+---
+
+## 🙏 Agradecimientos
+
+- A la banda que se suma cada semana
+- A los sponsors que nos bancan
+- Al Toti por fundar esto
+- A todos los que ponen onda
+
+---
+
+## 📊 Métricas del Proyecto
+
+| Métrica | Valor |
+|---------|-------|
+| Tamaño Bundle (gzipped) | 87.88 kB |
+| Tests Pasando | 51/51 ✅ |
+| Cobertura Promedio | ~95% |
+| Score Lighthouse | 95+ |
+| Accesibilidad | WCAG AA ✅ |
+
+---
+
+<div align="center">
+  <strong>💚⚽ Hecho con pasión por el fútbol y la amistad ⚽💚</strong>
+
+  <p>
+    <a href="#-tercer-tiempo-fc---sitio-web-oficial">Volver arriba ↑</a>
+  </p>
+</div>

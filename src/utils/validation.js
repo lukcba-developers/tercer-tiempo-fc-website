@@ -4,7 +4,9 @@
  * @returns {boolean}
  */
 export const isValidEmail = (email) => {
-  if (typeof email !== 'string') return false;
+  if (typeof email !== 'string') {
+    return false;
+  }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
@@ -16,7 +18,9 @@ export const isValidEmail = (email) => {
  * @returns {boolean}
  */
 export const isValidPhone = (phone) => {
-  if (typeof phone !== 'string') return false;
+  if (typeof phone !== 'string') {
+    return false;
+  }
 
   // Acepta formatos: +54 9 351 234-5678, 351 234 5678, 3512345678, etc.
   const phoneRegex = /^(\+?54)?\s?9?\s?\d{2,4}\s?\d{3,4}\s?-?\d{4}$/;
@@ -69,7 +73,9 @@ export const isNumber = (value) => {
  * @returns {boolean}
  */
 export const isInRange = (value, min, max) => {
-  if (!isNumber(value)) return false;
+  if (!isNumber(value)) {
+    return false;
+  }
   const num = parseFloat(value);
   return num >= min && num <= max;
 };
@@ -102,7 +108,7 @@ export const validateContactForm = (formData) => {
 
   return {
     isValid: Object.keys(errors).length === 0,
-    errors
+    errors,
   };
 };
 
@@ -135,7 +141,9 @@ export const validateDonationAmount = (amount) => {
  * @returns {string}
  */
 export const sanitizeInput = (input) => {
-  if (typeof input !== 'string') return '';
+  if (typeof input !== 'string') {
+    return '';
+  }
 
   return input
     .replace(/[<>]/g, '') // Remove < and >

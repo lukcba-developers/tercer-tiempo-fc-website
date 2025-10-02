@@ -12,7 +12,7 @@ export const sponsors = [
     logo: '🍻',
     type: SPONSOR_CATEGORIES.PRINCIPAL,
     contact: 'https://wa.me/5493511234567?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC',
-    benefits: 'Descuento 15% mostrando la remera del equipo'
+    benefits: 'Descuento 15% mostrando la remera del equipo',
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ export const sponsors = [
     logo: '🥩',
     type: SPONSOR_CATEGORIES.PRINCIPAL,
     contact: 'https://wa.me/5493511234568?text=Hola!%20Soy%20de%20Tercer%20Tiempo%20FC',
-    benefits: 'Choripán gratis cada 10 asados'
+    benefits: 'Choripán gratis cada 10 asados',
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ export const sponsors = [
     logo: '⚽',
     type: SPONSOR_CATEGORIES.PRINCIPAL,
     contact: 'https://wa.me/5493511234569?text=Consulta%20por%20Tercer%20Tiempo%20FC',
-    benefits: 'Precio especial en botines y pelotas'
+    benefits: 'Precio especial en botines y pelotas',
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ export const sponsors = [
     logo: '🥤',
     type: SPONSOR_CATEGORIES.COLABORADOR,
     contact: null,
-    benefits: 'Crédito para la banda en fechas especiales'
+    benefits: 'Crédito para la banda en fechas especiales',
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ export const sponsors = [
     logo: '🔨',
     type: SPONSOR_CATEGORIES.COLABORADOR,
     contact: null,
-    benefits: 'Herramientas y materiales a precio de costo'
+    benefits: 'Herramientas y materiales a precio de costo',
   },
   {
     id: 6,
@@ -62,7 +62,7 @@ export const sponsors = [
     logo: '⚕️',
     type: SPONSOR_CATEGORIES.COLABORADOR,
     contact: null,
-    benefits: 'Descuentos en productos deportivos'
+    benefits: 'Descuentos en productos deportivos',
   },
   {
     id: 7,
@@ -72,7 +72,7 @@ export const sponsors = [
     logo: '🔧',
     type: SPONSOR_CATEGORIES.AMIGO,
     contact: null,
-    benefits: 'Service gratuito para miembros del equipo'
+    benefits: 'Service gratuito para miembros del equipo',
   },
   {
     id: 8,
@@ -82,8 +82,8 @@ export const sponsors = [
     logo: '✂️',
     type: SPONSOR_CATEGORIES.AMIGO,
     contact: null,
-    benefits: 'Corte gratis el día del partido'
-  }
+    benefits: 'Corte gratis el día del partido',
+  },
 ];
 
 /**
@@ -93,18 +93,18 @@ export const SPONSOR_CATEGORY_INFO = {
   [SPONSOR_CATEGORIES.PRINCIPAL]: {
     label: 'Los Grandes de Siempre',
     icon: '🏆',
-    badgeText: 'Principal'
+    badgeText: 'Principal',
   },
   [SPONSOR_CATEGORIES.COLABORADOR]: {
     label: 'Los Colaboradores de Corazón',
     icon: '🤝',
-    badgeText: 'Colaborador'
+    badgeText: 'Colaborador',
   },
   [SPONSOR_CATEGORIES.AMIGO]: {
     label: 'Amigos del Club',
     icon: '💚',
-    badgeText: 'Amigo'
-  }
+    badgeText: 'Amigo',
+  },
 };
 
 /**
@@ -113,18 +113,18 @@ export const SPONSOR_CATEGORY_INFO = {
 export const NEW_SPONSOR_BENEFITS = [
   {
     icon: '📢',
-    text: 'Publicidad en nuestras redes sociales'
+    text: 'Publicidad en nuestras redes sociales',
   },
   {
     icon: '👕',
-    text: 'Logo en nuestras camisetas de entrenamiento'
+    text: 'Logo en nuestras camisetas de entrenamiento',
   },
   {
     icon: '🎯',
-    text: 'Acceso directo a 50+ clientes potenciales'
+    text: 'Acceso directo a 50+ clientes potenciales',
   },
   {
     icon: '🤝',
-    text: 'Networking con otros comerciantes del barrio'
-  }
+    text: 'Networking con otros comerciantes del barrio',
+  },
 ];

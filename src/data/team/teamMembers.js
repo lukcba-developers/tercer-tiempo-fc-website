@@ -16,7 +16,7 @@ export const teamMembers = [
     stats: { saves: 145, cleanSheets: 8, penaltiesSaved: 12 },
     funFact: 'Nunca perdió un asado post-partido',
     avatar: '🧤',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ export const teamMembers = [
     stats: { saves: 67, cleanSheets: 3, penaltiesSaved: 4 },
     funFact: 'Estudia Veterinaria',
     avatar: '🐱',
-    status: PLAYER_STATUS.SUBSTITUTE
+    status: PLAYER_STATUS.SUBSTITUTE,
   },
 
   // Defensores
@@ -44,7 +44,7 @@ export const teamMembers = [
     stats: { tackles: 89, blocks: 34, assists: 12 },
     funFact: 'Cocinó más de 100 asados para la banda',
     avatar: '👑',
-    status: PLAYER_STATUS.CAPTAIN
+    status: PLAYER_STATUS.CAPTAIN,
   },
   {
     id: 4,
@@ -57,7 +57,7 @@ export const teamMembers = [
     stats: { tackles: 112, blocks: 67, headers: 45 },
     funFact: 'Nunca fue expulsado',
     avatar: '🗿',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 5,
@@ -70,7 +70,7 @@ export const teamMembers = [
     stats: { sprints: 156, crosses: 78, assists: 18 },
     funFact: 'Corrió una maratón',
     avatar: '💨',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 6,
@@ -83,7 +83,7 @@ export const teamMembers = [
     stats: { crosses: 92, tackles: 67, assists: 14 },
     funFact: 'Toca la guitarra en una banda',
     avatar: '🎸',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
 
   // Mediocampistas
@@ -98,7 +98,7 @@ export const teamMembers = [
     stats: { passes: 234, assists: 28, goals: 8 },
     funFact: 'Es profesor de educación física',
     avatar: '🎓',
-    status: PLAYER_STATUS.COACH
+    status: PLAYER_STATUS.COACH,
   },
   {
     id: 8,
@@ -111,7 +111,7 @@ export const teamMembers = [
     stats: { passes: 198, tackles: 87, assists: 16 },
     funFact: 'Nunca se cansó en un partido',
     avatar: '⚡',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 9,
@@ -124,7 +124,7 @@ export const teamMembers = [
     stats: { assists: 23, keyPasses: 156, goals: 12 },
     funFact: 'Trabajó en un circo de chico',
     avatar: '🎩',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
 
   // Delanteros
@@ -139,7 +139,7 @@ export const teamMembers = [
     stats: { goals: 34, shots: 89, assists: 11 },
     funFact: 'Hizo 5 goles en un partido',
     avatar: '⚽',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 11,
@@ -152,7 +152,7 @@ export const teamMembers = [
     stats: { goals: 18, dribbles: 67, assists: 19 },
     funFact: 'Juega con los dos pies igual',
     avatar: '⚡',
-    status: PLAYER_STATUS.STARTER
+    status: PLAYER_STATUS.STARTER,
   },
   {
     id: 12,
@@ -165,8 +165,8 @@ export const teamMembers = [
     stats: { goals: 15, crosses: 78, assists: 22 },
     funFact: 'Jugó en inferiores de Talleres',
     avatar: '🍍',
-    status: PLAYER_STATUS.STARTER
-  }
+    status: PLAYER_STATUS.STARTER,
+  },
 ];
 
 /**

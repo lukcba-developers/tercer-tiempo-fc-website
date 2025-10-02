@@ -20,37 +20,46 @@ export const useNavigation = () => {
    * @param {Object} item - Navigation item
    * @param {Object} options - Navigation options
    */
-  const navigateTo = useCallback((item, options = {}) => {
-    const { closeMenu, onComplete } = options;
+  const navigateTo = useCallback(
+    (item, options = {}) => {
+      const { closeMenu, onComplete } = options;
 
-    // Close mobile menu if provided
-    if (closeMenu && typeof closeMenu === 'function') {
-      closeMenu();
-    }
+      // Close mobile menu if provided
+      if (closeMenu && typeof closeMenu === 'function') {
+        closeMenu();
+      }
 
-    // Route navigation
-    if (item.isRoute) {
-      navigate(item.href);
-      // Scroll to top when navigating to routes
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (onComplete) onComplete();
-      return;
-    }
+      // Route navigation
+      if (item.isRoute) {
+        navigate(item.href);
+        // Scroll to top when navigating to routes
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (onComplete) {
+          onComplete();
+        }
+        return;
+      }
 
-    // Section navigation
-    if (!isHomePage) {
-      // If not on home page, navigate home first
-      navigate('/');
-      setTimeout(() => {
+      // Section navigation
+      if (!isHomePage) {
+        // If not on home page, navigate home first
+        navigate('/');
+        setTimeout(() => {
+          scrollToSection(item.href);
+          if (onComplete) {
+            onComplete();
+          }
+        }, ANIMATION.SCROLL_DELAY);
+      } else {
+        // Already on home page, just scroll
         scrollToSection(item.href);
-        if (onComplete) onComplete();
-      }, ANIMATION.SCROLL_DELAY);
-    } else {
-      // Already on home page, just scroll
-      scrollToSection(item.href);
-      if (onComplete) onComplete();
-    }
-  }, [navigate, isHomePage, scrollToSection]);
+        if (onComplete) {
+          onComplete();
+        }
+      }
+    },
+    [navigate, isHomePage, scrollToSection]
+  );
 
   /**
    * Navigate to home page

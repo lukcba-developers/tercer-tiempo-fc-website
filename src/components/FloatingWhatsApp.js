@@ -18,9 +18,11 @@ const FloatingWhatsApp = () => {
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
     >
-      <span className="whatsapp-icon">💬</span>
+      <span className="whatsapp-icon" aria-hidden="true">
+        💬
+      </span>
       <span className="whatsapp-text">¡Escribinos!</span>
-      <span className="whatsapp-pulse"></span>
+      <span className="whatsapp-pulse" aria-hidden="true"></span>
     </a>
   );
 };

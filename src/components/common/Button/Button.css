@@ -42,56 +42,56 @@
 
 /* Button Variants */
 .btn-primary {
-  background: var(--verde-oscuro, #2D5A3D);
+  background: var(--verde-oscuro, #2d5a3d);
   color: white;
-  border-color: var(--verde-oscuro, #2D5A3D);
+  border-color: var(--verde-oscuro, #2d5a3d);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--verde-secundario, #3A7350);
-  border-color: var(--verde-secundario, #3A7350);
+  background: var(--verde-secundario, #3a7350);
+  border-color: var(--verde-secundario, #3a7350);
   box-shadow: 0 4px 12px rgba(45, 90, 61, 0.3);
 }
 
 .btn-secondary {
-  background: var(--verde-secundario, #3A7350);
+  background: var(--verde-secundario, #3a7350);
   color: white;
-  border-color: var(--verde-secundario, #3A7350);
+  border-color: var(--verde-secundario, #3a7350);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--verde-oscuro, #2D5A3D);
-  border-color: var(--verde-oscuro, #2D5A3D);
+  background: var(--verde-oscuro, #2d5a3d);
+  border-color: var(--verde-oscuro, #2d5a3d);
   box-shadow: 0 4px 12px rgba(58, 115, 80, 0.3);
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--dorado, #C5A23C), #D4B455);
+  background: linear-gradient(135deg, var(--dorado, #c5a23c), #d4b455);
   color: var(--texto-oscuro, #1a1a1a);
-  border-color: var(--dorado, #C5A23C);
+  border-color: var(--dorado, #c5a23c);
   font-weight: 700;
 }
 
 .btn-gold:hover:not(:disabled) {
-  background: linear-gradient(135deg, #D4B455, var(--dorado, #C5A23C));
+  background: linear-gradient(135deg, #d4b455, var(--dorado, #c5a23c));
   box-shadow: 0 4px 16px rgba(197, 162, 60, 0.4);
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--verde-oscuro, #2D5A3D);
-  border-color: var(--verde-oscuro, #2D5A3D);
+  color: var(--verde-oscuro, #2d5a3d);
+  border-color: var(--verde-oscuro, #2d5a3d);
 }
 
 .btn-outline:hover:not(:disabled) {
-  background: var(--verde-oscuro, #2D5A3D);
+  background: var(--verde-oscuro, #2d5a3d);
   color: white;
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--verde-oscuro, #2D5A3D);
+  color: var(--verde-oscuro, #2d5a3d);
   border-color: transparent;
 }
 

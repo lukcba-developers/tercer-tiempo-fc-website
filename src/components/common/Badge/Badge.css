@@ -32,52 +32,52 @@
 }
 
 .badge-primary {
-  background: var(--verde-oscuro, #2D5A3D);
+  background: var(--verde-oscuro, #2d5a3d);
   color: white;
 }
 
 .badge-secondary {
-  background: var(--verde-secundario, #3A7350);
+  background: var(--verde-secundario, #3a7350);
   color: white;
 }
 
 .badge-gold {
-  background: linear-gradient(135deg, var(--dorado, #C5A23C), #D4B455);
+  background: linear-gradient(135deg, var(--dorado, #c5a23c), #d4b455);
   color: var(--texto-oscuro, #1a1a1a);
   font-weight: 700;
 }
 
 .badge-success {
-  background: var(--verde-neon, #39FF14);
+  background: var(--verde-neon, #39ff14);
   color: var(--texto-oscuro, #1a1a1a);
 }
 
 .badge-warning {
-  background: #FFA500;
+  background: #ffa500;
   color: white;
 }
 
 .badge-error {
-  background: #FF3131;
+  background: #ff3131;
   color: white;
 }
 
 /* Player Status Badges */
 .badge-captain {
-  background: linear-gradient(135deg, var(--dorado, #C5A23C), #D4B455);
+  background: linear-gradient(135deg, var(--dorado, #c5a23c), #d4b455);
   color: var(--texto-oscuro, #1a1a1a);
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(197, 162, 60, 0.3);
 }
 
 .badge-coach {
-  background: var(--verde-oscuro, #2D5A3D);
-  color: var(--verde-neon, #39FF14);
+  background: var(--verde-oscuro, #2d5a3d);
+  color: var(--verde-neon, #39ff14);
   font-weight: 700;
 }
 
 .badge-starter {
-  background: var(--verde-secundario, #3A7350);
+  background: var(--verde-secundario, #3a7350);
   color: white;
 }
 

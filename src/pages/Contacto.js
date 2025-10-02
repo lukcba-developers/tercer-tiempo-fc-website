@@ -18,10 +18,12 @@ const Contacto = () => {
               <div className="card-icon">📱</div>
               <h3>WhatsApp</h3>
               <p>La forma más rápida de contactarnos</p>
-              <a href="https://wa.me/5493512345678"
-                 className="btn btn-gold"
-                 target="_blank"
-                 rel="noopener noreferrer">
+              <a
+                href="https://wa.me/5493512345678"
+                className="btn btn-gold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 +54 9 351 234-5678
               </a>
             </div>
@@ -31,15 +33,22 @@ const Contacto = () => {
               <h3>Dónde Jugamos</h3>
               <p>La Gran 7 [Complejo Tribunales]</p>
               <address>
-                Córdoba Capital<br />
-                <a href="https://www.google.com/maps/place/La+Gran+7+%5BComplejo+Tribunales%5D/@-31.4340075,-64.1809108,15z/data=!4m6!3m5!1s0x9432a2ed17f69df1:0x4b6c077a65895199!8m2!3d-31.4340075!4d-64.1809108!16s%2Fg%2F11b8_qw629"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   style={{ color: 'var(--dorado)', textDecoration: 'none' }}>
+                Córdoba Capital
+                <br />
+                <a
+                  href="https://www.google.com/maps/place/La+Gran+7+%5BComplejo+Tribunales%5D/@-31.4340075,-64.1809108,15z/data=!4m6!3m5!1s0x9432a2ed17f69df1:0x4b6c077a65895199!8m2!3d-31.4340075!4d-64.1809108!16s%2Fg%2F11b8_qw629"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--dorado)', textDecoration: 'none' }}
+                >
                   🗺️ Ver en Google Maps
-                </a><br />
-                <strong>Sábados 20:00hs</strong><br />
-                <small style={{ color: 'var(--texto-secundario)' }}>⚽ Equipo de Despeñaderos</small>
+                </a>
+                <br />
+                <strong>Sábados 20:00hs</strong>
+                <br />
+                <small style={{ color: 'var(--texto-secundario)' }}>
+                  ⚽ Equipo de Despeñaderos
+                </small>
               </address>
             </div>
 
@@ -57,35 +66,40 @@ const Contacto = () => {
         <section className="redes-section">
           <h2>Seguinos en las Redes</h2>
           <div className="redes-grid">
-            <a href="https://instagram.com/tercertiempofc"
-               className="red-social instagram"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+              href="https://instagram.com/tercertiempofc"
+              className="red-social instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="red-icon">📷</span>
               <span className="red-name">@tercertiempofc</span>
               <span className="red-info">Las mejores fotos y videos</span>
             </a>
 
-            <a href="https://facebook.com/tercertiempofc"
-               className="red-social facebook"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+              href="https://facebook.com/tercertiempofc"
+              className="red-social facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="red-icon">📘</span>
               <span className="red-name">Tercer Tiempo FC</span>
               <span className="red-info">Eventos y noticias</span>
             </a>
 
-            <a href="https://youtube.com/@tercertiempofc"
-               className="red-social youtube"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+              href="https://youtube.com/@tercertiempofc"
+              className="red-social youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="red-icon">📺</span>
               <span className="red-name">Tercer Tiempo FC</span>
               <span className="red-info">Los goles y jugadas</span>
             </a>
           </div>
         </section>
-
 
         <section className="mapa-section">
           <h2>¿Dónde Queda La Gran 7?</h2>
@@ -110,11 +124,20 @@ const Contacto = () => {
                 <li>🚲 Bici: Hay bicicletero seguro</li>
               </ul>
               <p className="mapa-tip">
-                <strong>Tip:</strong> Llegá 15 minutos antes para cambiarte tranquilo y entrar en calor.
+                <strong>Tip:</strong> Llegá 15 minutos antes para cambiarte tranquilo y entrar en
+                calor.
               </p>
-              <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: 'rgba(57, 255, 20, 0.1)', borderRadius: '8px' }}>
+              <div
+                style={{
+                  marginTop: '1rem',
+                  padding: '1rem',
+                  backgroundColor: 'rgba(57, 255, 20, 0.1)',
+                  borderRadius: '8px',
+                }}
+              >
                 <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--verde-oscuro)' }}>
-                  💡 <strong>Somos de Despeñaderos</strong> pero jugamos el campeonato en Córdoba Capital los <strong>sábados</strong>
+                  💡 <strong>Somos de Despeñaderos</strong> pero jugamos el campeonato en Córdoba
+                  Capital los <strong>sábados</strong>
                 </p>
               </div>
             </div>
@@ -124,10 +147,12 @@ const Contacto = () => {
         <div className="contacto-cta">
           <h3>¿Qué esperás?</h3>
           <p>Dale que la banda te está esperando</p>
-          <a href="https://wa.me/5493512345678?text=Hola!%20Quiero%20info%20sobre%20el%20equipo"
-             className="btn btn-gold btn-lg"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            href="https://wa.me/5493512345678?text=Hola!%20Quiero%20info%20sobre%20el%20equipo"
+            className="btn btn-gold btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ¡Escribinos Ahora!
           </a>
         </div>

@@ -50,16 +50,16 @@ export const TYPOGRAPHY = {
     MONO: '"Fira Code", "Courier New", monospace',
   },
   FONT_SIZE: {
-    XS: '0.75rem',    // 12px
-    SM: '0.875rem',   // 14px
-    BASE: '1rem',     // 16px
-    LG: '1.125rem',   // 18px
-    XL: '1.25rem',    // 20px
-    '2XL': '1.5rem',  // 24px
-    '3XL': '1.875rem',// 30px
+    XS: '0.75rem', // 12px
+    SM: '0.875rem', // 14px
+    BASE: '1rem', // 16px
+    LG: '1.125rem', // 18px
+    XL: '1.25rem', // 20px
+    '2XL': '1.5rem', // 24px
+    '3XL': '1.875rem', // 30px
     '4XL': '2.25rem', // 36px
-    '5XL': '3rem',    // 48px
-    '6XL': '4rem',    // 64px
+    '5XL': '3rem', // 48px
+    '6XL': '4rem', // 64px
   },
   FONT_WEIGHT: {
     LIGHT: 300,
@@ -124,7 +124,7 @@ export const GRADIENTS = {
   NEON: 'linear-gradient(135deg, #39FF14 0%, #2DD60A 100%)',
 };
 
-export default {
+const theme = {
   COLORS,
   SPACING,
   TYPOGRAPHY,
@@ -134,3 +134,5 @@ export default {
   TRANSITIONS,
   GRADIENTS,
 };
+
+export default theme;

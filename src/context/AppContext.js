@@ -57,7 +57,7 @@ export const AppProvider = ({ children }) => {
     setIsMenuOpen,
     openMenu: () => setIsMenuOpen(true),
     closeMenu: () => setIsMenuOpen(false),
-    toggleMenu: () => setIsMenuOpen(prev => !prev),
+    toggleMenu: () => setIsMenuOpen((prev) => !prev),
 
     // Scroll state
     scrolled,
@@ -65,14 +65,10 @@ export const AppProvider = ({ children }) => {
     // Theme state
     theme,
     setTheme,
-    toggleTheme: () => setTheme(prev => prev === 'light' ? 'dark' : 'light'),
+    toggleTheme: () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light')),
   };
 
-  return (
-    <AppContext.Provider value={value}>
-      {children}
-    </AppContext.Provider>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
 
 AppProvider.propTypes = {

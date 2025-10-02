@@ -5,27 +5,15 @@ import './Badge.css';
 /**
  * Badge component for labels and status indicators
  */
-export const Badge = ({
-  children,
-  variant = 'default',
-  size = 'md',
-  className = '',
-}) => {
-  const classes = [
-    'badge',
-    `badge-${variant}`,
-    `badge-${size}`,
-    className,
-  ].filter(Boolean).join(' ');
+const BadgeComponent = ({ children, variant = 'default', size = 'md', className = '' }) => {
+  const classes = ['badge', `badge-${variant}`, `badge-${size}`, className]
+    .filter(Boolean)
+    .join(' ');
 
-  return (
-    <span className={classes}>
-      {children}
-    </span>
-  );
+  return <span className={classes}>{children}</span>;
 };
 
-Badge.propTypes = {
+BadgeComponent.propTypes = {
   children: PropTypes.node.isRequired,
   variant: PropTypes.oneOf([
     'default',
@@ -44,10 +32,13 @@ Badge.propTypes = {
   className: PropTypes.string,
 };
 
-Badge.defaultProps = {
+BadgeComponent.defaultProps = {
   variant: 'default',
   size: 'md',
   className: '',
 };
+
+// Memoize to prevent unnecessary re-renders
+export const Badge = React.memo(BadgeComponent);
 
 export default Badge;

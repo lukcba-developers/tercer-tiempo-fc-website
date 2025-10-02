@@ -1,5 +1,10 @@
 .team {
-  background: linear-gradient(135deg, var(--fondo-claro) 0%, var(--white) 50%, var(--fondo-claro) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--fondo-claro) 0%,
+    var(--white) 50%,
+    var(--fondo-claro) 100%
+  );
   position: relative;
   overflow: hidden;
 }
@@ -11,7 +16,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10L60 40L90 40L70 60L80 90L50 70L20 90L30 60L10 40L40 40Z" fill="%23C5A23C" opacity="0.05"/></svg>') repeat;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10L60 40L90 40L70 60L80 90L50 70L20 90L30 60L10 40L40 40Z" fill="%23C5A23C" opacity="0.05"/></svg>')
+    repeat;
   pointer-events: none;
 }
 
@@ -213,12 +219,12 @@
 /* Tipos de jugadores */
 .player-card.capitán {
   border-color: var(--dorado);
-  background: linear-gradient(135deg, var(--white) 0%, #FFF9E6 100%);
+  background: linear-gradient(135deg, var(--white) 0%, #fff9e6 100%);
 }
 
 .player-card.dt {
   border-color: var(--verde-neon);
-  background: linear-gradient(135deg, var(--white) 0%, #F0FFF0 100%);
+  background: linear-gradient(135deg, var(--white) 0%, #f0fff0 100%);
 }
 
 .player-card.titular {
@@ -262,7 +268,7 @@
 }
 
 .status-badge.captain {
-  background: linear-gradient(135deg, var(--dorado) 0%, #D4B942 100%);
+  background: linear-gradient(135deg, var(--dorado) 0%, #d4b942 100%);
   color: var(--fondo-oscuro);
 }
 
@@ -432,7 +438,7 @@
 }
 
 .join-team-btn {
-  background: linear-gradient(135deg, var(--dorado) 0%, #D4B942 100%);
+  background: linear-gradient(135deg, var(--dorado) 0%, #d4b942 100%);
   color: var(--fondo-oscuro);
   padding: var(--spacing-lg) var(--spacing-xl);
   font-size: 1.1rem;
@@ -450,7 +456,7 @@
 .join-team-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 35px rgba(197, 162, 60, 0.5);
-  background: linear-gradient(135deg, #D4B942 0%, var(--dorado) 100%);
+  background: linear-gradient(135deg, #d4b942 0%, var(--dorado) 100%);
 }
 
 /* Responsive Design */

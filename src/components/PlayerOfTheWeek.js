@@ -11,7 +11,7 @@ const PlayerOfTheWeek = () => {
     goles: 8,
     asistencias: 5,
     descripcion: '¡Metió 2 golazos y armó el asado más épico del año!',
-    foto: null // En producción vendría de una API o CMS
+    foto: null, // En producción vendría de una API o CMS
   });
 
   const [imageLoading, setImageLoading] = useState(true);
@@ -39,7 +39,11 @@ const PlayerOfTheWeek = () => {
       return apodo.slice(0, 2).toUpperCase();
     }
     const parts = nombre.split(' ');
-    return parts.map(part => part[0]).join('').slice(0, 2).toUpperCase();
+    return parts
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
   };
 
   return (
@@ -118,7 +122,10 @@ const PlayerOfTheWeek = () => {
                     <div className="stat-card stat-partidos">
                       <div className="stat-icon">🎯</div>
                       <div className="stat-content">
-                        <span className="stat-value counter" data-target={playerData.partidosJugados}>
+                        <span
+                          className="stat-value counter"
+                          data-target={playerData.partidosJugados}
+                        >
                           {playerData.partidosJugados}
                         </span>
                         <span className="stat-label">Partidos</span>
@@ -151,9 +158,7 @@ const PlayerOfTheWeek = () => {
                       <span className="highlight-icon">🔥</span>
                       <span className="highlight-title">LA ROMPIÓ POR:</span>
                     </div>
-                    <p className="highlight-description">
-                      {playerData.descripcion}
-                    </p>
+                    <p className="highlight-description">{playerData.descripcion}</p>
                   </div>
 
                   <div className="performance-bar">
@@ -178,7 +183,6 @@ const PlayerOfTheWeek = () => {
               <div className="corner-accent corner-br"></div>
             </div>
           </div>
-
         </div>
 
         {/* Sección de cracks anteriores mejorada */}

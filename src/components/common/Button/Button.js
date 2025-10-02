@@ -5,7 +5,7 @@ import './Button.css';
 /**
  * Button component with multiple variants and sizes
  */
-export const Button = ({
+const ButtonComponent = ({
   children,
   variant = 'primary',
   size = 'md',
@@ -23,22 +23,18 @@ export const Button = ({
     fullWidth && 'btn-full-width',
     disabled && 'btn-disabled',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <button
-      type={type}
-      className={classes}
-      onClick={onClick}
-      disabled={disabled}
-      {...props}
-    >
+    <button type={type} className={classes} onClick={onClick} disabled={disabled} {...props}>
       {children}
     </button>
   );
 };
 
-Button.propTypes = {
+ButtonComponent.propTypes = {
   children: PropTypes.node.isRequired,
   variant: PropTypes.oneOf(['primary', 'secondary', 'gold', 'outline', 'ghost']),
   size: PropTypes.oneOf(['sm', 'md', 'lg']),
@@ -49,7 +45,7 @@ Button.propTypes = {
   className: PropTypes.string,
 };
 
-Button.defaultProps = {
+ButtonComponent.defaultProps = {
   variant: 'primary',
   size: 'md',
   fullWidth: false,
@@ -57,5 +53,8 @@ Button.defaultProps = {
   type: 'button',
   className: '',
 };
+
+// Memoize to prevent unnecessary re-renders
+export const Button = React.memo(ButtonComponent);
 
 export default Button;

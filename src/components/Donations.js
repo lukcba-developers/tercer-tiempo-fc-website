@@ -19,7 +19,7 @@ const Donations = () => {
       name: 'El Cebador del Alma',
       description: 'Para el fernet del domingo, che',
       icon: '🧋',
-      benefits: ['Tu nombre en la web', 'Gracias en el grupo de WhatsApp']
+      benefits: ['Tu nombre en la web', 'Gracias en el grupo de WhatsApp'],
     },
     {
       amount: 2500,
@@ -27,27 +27,32 @@ const Donations = () => {
       description: 'Asegurás el carbón y un buen vacío',
       icon: '🥩',
       popular: true,
-      benefits: ['Todo lo anterior', 'Remera del equipo', 'Prioridad en los picados']
+      benefits: ['Todo lo anterior', 'Remera del equipo', 'Prioridad en los picados'],
     },
     {
       amount: 5000,
       name: 'El Corazón de la Cancha',
       description: 'Bancás la bocha nueva y el alquiler',
       icon: '⚽',
-      benefits: ['Todo lo anterior', 'Asado gratis mensual', 'Voz en las decisiones']
+      benefits: ['Todo lo anterior', 'Asado gratis mensual', 'Voz en las decisiones'],
     },
     {
       amount: 10000,
       name: 'El Padrino del Equipo',
       description: '¡Sos el 10 de la hinchada, loco!',
       icon: '🏆',
-      benefits: ['Todo lo anterior', 'Camiseta con tu nombre', 'Invitado VIP a todos los eventos', 'El respeto eterno de la banda']
-    }
+      benefits: [
+        'Todo lo anterior',
+        'Camiseta con tu nombre',
+        'Invitado VIP a todos los eventos',
+        'El respeto eterno de la banda',
+      ],
+    },
   ];
 
   const handleDonation = () => {
     const amount = isCustom ? customAmount : selectedAmount;
-    const tierName = donationLevels.find(l => l.amount === selectedAmount)?.name || '';
+    const tierName = donationLevels.find((l) => l.amount === selectedAmount)?.name || '';
 
     if (!amount || amount < 100) {
       alert('El monto mínimo es $100');
@@ -61,17 +66,23 @@ const Donations = () => {
     <section id="donations" className="donations section">
       <div className="container">
         <div className="donations-hero">
-          <img src="/apoyo_al_club_donaciones.png" alt="Apoya al Tercer Tiempo FC" className="donations-hero-image" />
+          <img
+            src="/apoyo_al_club_donaciones.png"
+            alt="Apoya al Tercer Tiempo FC"
+            className="donations-hero-image"
+          />
           <div className="donations-hero-overlay"></div>
           <div className="donations-hero-content">
-            <span className="badge-tercer-puesto">🏆 3er Puesto Torneo Relámpago Invierno 2025</span>
+            <span className="badge-tercer-puesto">
+              🏆 3er Puesto Torneo Relámpago Invierno 2025
+            </span>
             <h2 className="section-title">¡Bancá a la Banda, Che!</h2>
             <p className="section-subtitle">
-              Desde aquel asado del miércoles que nos cambió la vida. Ahora somos 50+ locos que no paran de darle a la redonda.
+              Desde aquel asado del miércoles que nos cambió la vida. Ahora somos 50+ locos que no
+              paran de darle a la redonda.
             </p>
           </div>
         </div>
-
 
         {/* Selector de cantidad */}
         <div className="donation-selector">
@@ -86,6 +97,14 @@ const Donations = () => {
                   setSelectedAmount(level.amount);
                   setIsCustom(false);
                 }}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    setSelectedAmount(level.amount);
+                    setIsCustom(false);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
               >
                 {level.popular && <span className="popular-badge">¡El favorito de la banda!</span>}
                 <div className="donation-icon">{level.icon}</div>
@@ -106,6 +125,13 @@ const Donations = () => {
             <div
               className={`donation-card custom-card ${isCustom ? 'selected' : ''}`}
               onClick={() => setIsCustom(true)}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  setIsCustom(true);
+                }
+              }}
+              role="button"
+              tabIndex={0}
             >
               <div className="donation-icon">💚</div>
               <input
@@ -151,11 +177,9 @@ const Donations = () => {
 
           {/* Botón de donación */}
           <div className="donation-action">
-            <button
-              className="btn btn-gold btn-lg donation-btn"
-              onClick={handleDonation}
-            >
-              ¡Poné ${isCustom ? (customAmount || '0') : selectedAmount.toLocaleString('es-AR')} para la banda!
+            <button className="btn btn-gold btn-lg donation-btn" onClick={handleDonation}>
+              ¡Poné ${isCustom ? customAmount || '0' : selectedAmount.toLocaleString('es-AR')} para
+              la banda!
             </button>
             <p className="donation-secure">
               <span className="secure-icon">📱</span>
@@ -169,21 +193,30 @@ const Donations = () => {
           <h3>Lo que dice la banda que banca</h3>
           <div className="testimonials-grid">
             <div className="testimonial">
-              <p>"Dale que va, loco. Pongo $2500 todos los meses porque acá encontré amigos de verdad. El fútbol es la excusa, che."</p>
+              <p>
+                "Dale que va, loco. Pongo $2500 todos los meses porque acá encontré amigos de
+                verdad. El fútbol es la excusa, che."
+              </p>
               <div className="testimonial-author">
                 <strong>El Toti Rodríguez</strong>
                 <span>Fundador · Mediocampista · Asador oficial</span>
               </div>
             </div>
             <div className="testimonial">
-              <p>"Metele que son pasteles! Desde que empecé a bancar con $5000, tengo asado gratis y la remera con mi nombre. ¡Una masa!"</p>
+              <p>
+                "Metele que son pasteles! Desde que empecé a bancar con $5000, tengo asado gratis y
+                la remera con mi nombre. ¡Una masa!"
+              </p>
               <div className="testimonial-author">
                 <strong>Fede 'La Muralla'</strong>
                 <span>Arquero · 300 penales atajados</span>
               </div>
             </div>
             <div className="testimonial">
-              <p>"Empecé poniendo $1000 y ahora soy padrino. Ver crecer esto desde aquel miércoles del asado... no tiene precio, negro."</p>
+              <p>
+                "Empecé poniendo $1000 y ahora soy padrino. Ver crecer esto desde aquel miércoles
+                del asado... no tiene precio, negro."
+              </p>
               <div className="testimonial-author">
                 <strong>Juan 'El Profe'</strong>
                 <span>DT · Motivador · 10 copas ganadas</span>
@@ -192,30 +225,15 @@ const Donations = () => {
           </div>
         </div>
 
-        {/* Contador de impacto */}
-        <div className="impact-counter">
-          <div className="counter-item">
-            <span className="counter-number">52</span>
-            <span className="counter-label">Locos en la banda</span>
-          </div>
-          <div className="counter-item">
-            <span className="counter-number">$3.6M</span>
-            <span className="counter-label">Juntado en 2024</span>
-          </div>
-          <div className="counter-item">
-            <span className="counter-number">156</span>
-            <span className="counter-label">Domingos jugados</span>
-          </div>
-          <div className="counter-item">
-            <span className="counter-number">312</span>
-            <span className="counter-label">Asados compartidos</span>
-          </div>
-        </div>
-
         {/* Call to action con WhatsApp */}
         <div className="whatsapp-cta">
           <h3>¿Tenés dudas? ¡Hablemos por WhatsApp!</h3>
-          <a href="https://wa.me/5493512345678" className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://wa.me/5493512345678"
+            className="btn btn-primary btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span>📱</span> Escribinos al +54 9 351 234-5678
           </a>
         </div>

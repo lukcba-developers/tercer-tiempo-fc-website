@@ -17,8 +17,6 @@ export const useTeamFilters = (teamMembers, selectedPosition) => {
       return teamMembers;
     }
 
-    return teamMembers.filter(
-      member => member.positionCode === selectedPosition
-    );
+    return teamMembers.filter((member) => member.positionCode === selectedPosition);
   }, [teamMembers, selectedPosition]);
 };

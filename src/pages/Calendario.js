@@ -8,22 +8,22 @@ const Calendario = () => {
       hora: '20:00',
       rival: 'Los Pibes del Barrio',
       lugar: 'La Gran 7',
-      tipo: 'Liga del Potrero'
+      tipo: 'Liga del Potrero',
     },
     {
       fecha: 'Domingo 22 Dic',
       hora: '20:00',
       rival: 'Los Changos Unidos',
       lugar: 'La Gran 7',
-      tipo: 'Copa de la Amistad'
+      tipo: 'Copa de la Amistad',
     },
     {
       fecha: 'Domingo 29 Dic',
       hora: '21:00',
       rival: 'Los del Fondo',
       lugar: 'La Gran 7',
-      tipo: 'Amistoso'
-    }
+      tipo: 'Amistoso',
+    },
   ];
 
   return (
@@ -52,10 +52,12 @@ const Calendario = () => {
                 </div>
                 <div className="partido-actions">
                   <button className="btn btn-primary">Confirmar Asistencia</button>
-                  <a href="https://wa.me/5493512345678?text=Confirmo%20para%20el%20domingo!"
-                     className="btn btn-outline"
-                     target="_blank"
-                     rel="noopener noreferrer">
+                  <a
+                    href="https://wa.me/5493512345678?text=Confirmo%20para%20el%20domingo!"
+                    className="btn btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Avisar por WhatsApp
                   </a>
                 </div>

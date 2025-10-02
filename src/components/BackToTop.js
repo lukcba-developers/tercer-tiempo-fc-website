@@ -20,7 +20,7 @@ const BackToTop = () => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   };
 
@@ -29,11 +29,7 @@ const BackToTop = () => {
   }
 
   return (
-    <button
-      className="back-to-top"
-      onClick={scrollToTop}
-      aria-label="Volver arriba"
-    >
+    <button className="back-to-top" onClick={scrollToTop} aria-label="Volver arriba">
       <span className="arrow">↑</span>
       <span className="text">Arriba</span>
     </button>

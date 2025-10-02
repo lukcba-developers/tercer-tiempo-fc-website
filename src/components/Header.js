@@ -51,17 +51,10 @@ const Header = () => {
           </div>
 
           <div className="nav-actions">
-            <button
-              className="btn btn-gold"
-              onClick={handleJoinClick}
-            >
+            <button className="btn btn-gold" onClick={handleJoinClick}>
               ¡Sumate!
             </button>
-            <button
-              className="menu-toggle"
-              onClick={toggleMenu}
-              aria-label="Toggle menu"
-            >
+            <button className="menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
               <span></span>
               <span></span>
               <span></span>

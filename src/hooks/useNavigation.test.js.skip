@@ -1,0 +1,239 @@
+import { renderHook, act } from '@testing-library/react';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
+import { useNavigation } from './useNavigation';
+
+// Mock de window.scrollTo
+const mockScrollTo = jest.fn();
+global.window.scrollTo = mockScrollTo;
+
+describe('useNavigation', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockScrollTo.mockClear();
+  });
+
+  const createWrapper = (initialPath = '/') => {
+    return ({ children }) => (
+      <MemoryRouter initialEntries={[initialPath]}>{children}</MemoryRouter>
+    );
+  };
+
+  it('debe retornar todas las funciones y propiedades de navegación', () => {
+    const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+
+    expect(result.current).toHaveProperty('navigateTo');
+    expect(result.current).toHaveProperty('navigateHome');
+    expect(result.current).toHaveProperty('navigateBack');
+    expect(result.current).toHaveProperty('isHomePage');
+    expect(result.current).toHaveProperty('currentPath');
+  });
+
+  describe('isHomePage', () => {
+    it('debe retornar true cuando está en la home', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+      expect(result.current.isHomePage).toBe(true);
+    });
+
+    it('debe retornar false cuando no está en la home', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/calendario') });
+      expect(result.current.isHomePage).toBe(false);
+    });
+  });
+
+  describe('currentPath', () => {
+    it('debe retornar el path actual', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/contacto') });
+      expect(result.current.currentPath).toBe('/contacto');
+    });
+  });
+
+  describe('navigateTo - navegación por rutas', () => {
+    it('debe hacer scroll al top cuando navega a una ruta', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+
+      const routeItem = {
+        href: '/calendario',
+        isRoute: true,
+      };
+
+      act(() => {
+        result.current.navigateTo(routeItem);
+      });
+
+      expect(mockScrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    });
+
+    it('debe ejecutar onComplete callback después de navegar', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+      const onComplete = jest.fn();
+
+      const routeItem = {
+        href: '/contacto',
+        isRoute: true,
+      };
+
+      act(() => {
+        result.current.navigateTo(routeItem, { onComplete });
+      });
+
+      expect(onComplete).toHaveBeenCalled();
+    });
+
+    it('debe cerrar el menú si se proporciona closeMenu', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+      const closeMenu = jest.fn();
+
+      const routeItem = {
+        href: '/calendario',
+        isRoute: true,
+      };
+
+      act(() => {
+        result.current.navigateTo(routeItem, { closeMenu });
+      });
+
+      expect(closeMenu).toHaveBeenCalled();
+    });
+  });
+
+  describe('navigateTo - navegación por secciones', () => {
+    it('debe ejecutar navigateTo sin errores para secciones', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+
+      const sectionItem = {
+        href: '#team',
+        isRoute: false,
+      };
+
+      expect(() => {
+        act(() => {
+          result.current.navigateTo(sectionItem);
+        });
+      }).not.toThrow();
+    });
+
+    it('debe ejecutar onComplete después de navegación a sección', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+      const onComplete = jest.fn();
+
+      const sectionItem = {
+        href: '#donations',
+        isRoute: false,
+      };
+
+      act(() => {
+        result.current.navigateTo(sectionItem, { onComplete });
+      });
+
+      expect(onComplete).toHaveBeenCalled();
+    });
+  });
+
+  describe('navegación desde otras páginas', () => {
+    it('debe manejar navegación desde página que no es home', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/calendario') });
+
+      expect(result.current.isHomePage).toBe(false);
+
+      const sectionItem = {
+        href: '#team',
+        isRoute: false,
+      };
+
+      expect(() => {
+        act(() => {
+          result.current.navigateTo(sectionItem);
+        });
+      }).not.toThrow();
+    });
+  });
+
+  describe('navigateHome y navigateBack', () => {
+    it('debe ejecutar navigateHome sin errores', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/calendario') });
+
+      expect(() => {
+        act(() => {
+          result.current.navigateHome();
+        });
+      }).not.toThrow();
+    });
+
+    it('debe ejecutar navigateBack sin errores', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/contacto') });
+
+      expect(() => {
+        act(() => {
+          result.current.navigateBack();
+        });
+      }).not.toThrow();
+    });
+
+    it('navigateHome debe ser una función estable (memoizada)', () => {
+      const { result, rerender } = renderHook(() => useNavigation(), {
+        wrapper: createWrapper('/'),
+      });
+      const firstFunction = result.current.navigateHome;
+
+      rerender();
+
+      expect(result.current.navigateHome).toBe(firstFunction);
+    });
+
+    it('navigateBack debe ser una función estable (memoizada)', () => {
+      const { result, rerender } = renderHook(() => useNavigation(), {
+        wrapper: createWrapper('/'),
+      });
+      const firstFunction = result.current.navigateBack;
+
+      rerender();
+
+      expect(result.current.navigateBack).toBe(firstFunction);
+    });
+  });
+
+  describe('memoización', () => {
+    it('navigateTo debe ser estable cuando no cambian dependencias', () => {
+      const { result, rerender } = renderHook(() => useNavigation(), {
+        wrapper: createWrapper('/'),
+      });
+      const firstNavigateTo = result.current.navigateTo;
+
+      rerender();
+
+      expect(result.current.navigateTo).toBe(firstNavigateTo);
+    });
+  });
+
+  describe('opciones de navegación', () => {
+    it('debe manejar closeMenu que no es función sin errores', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+
+      const routeItem = {
+        href: '/calendario',
+        isRoute: true,
+      };
+
+      expect(() => {
+        act(() => {
+          result.current.navigateTo(routeItem, { closeMenu: 'not a function' });
+        });
+      }).not.toThrow();
+    });
+
+    it('debe funcionar sin opciones', () => {
+      const { result } = renderHook(() => useNavigation(), { wrapper: createWrapper('/') });
+
+      const routeItem = {
+        href: '/calendario',
+        isRoute: true,
+      };
+
+      expect(() => {
+        act(() => {
+          result.current.navigateTo(routeItem);
+        });
+      }).not.toThrow();
+    });
+  });
+});

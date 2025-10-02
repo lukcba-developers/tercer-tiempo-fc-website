@@ -5,7 +5,7 @@ import './ErrorFallback.css';
 /**
  * Error Fallback UI Component
  */
-export const ErrorFallback = ({ error, errorInfo, resetError }) => {
+const ErrorFallbackComponent = ({ error, errorInfo, resetError }) => {
   return (
     <div className="error-fallback">
       <div className="error-fallback-content">
@@ -35,10 +35,7 @@ export const ErrorFallback = ({ error, errorInfo, resetError }) => {
           <button onClick={resetError} className="btn btn-primary">
             Volver a intentar
           </button>
-          <button
-            onClick={() => window.location.href = '/'}
-            className="btn btn-outline"
-          >
+          <button onClick={() => (window.location.href = '/')} className="btn btn-outline">
             Volver al inicio
           </button>
         </div>
@@ -59,10 +56,13 @@ export const ErrorFallback = ({ error, errorInfo, resetError }) => {
   );
 };
 
-ErrorFallback.propTypes = {
+ErrorFallbackComponent.propTypes = {
   error: PropTypes.object,
   errorInfo: PropTypes.object,
   resetError: PropTypes.func.isRequired,
 };
+
+// Memoize to prevent unnecessary re-renders
+export const ErrorFallback = React.memo(ErrorFallbackComponent);
 
 export default ErrorFallback;

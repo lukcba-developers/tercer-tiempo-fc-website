@@ -49,11 +49,7 @@ export const DONATION_TIERS = [
     name: 'Hincha de Corazón',
     amount: 500,
     icon: '💚',
-    benefits: [
-      'Sticker del club',
-      'Shoutout en redes',
-      'Nuestro agradecimiento eterno'
-    ],
+    benefits: ['Sticker del club', 'Shoutout en redes', 'Nuestro agradecimiento eterno'],
   },
   {
     id: 2,
@@ -64,7 +60,7 @@ export const DONATION_TIERS = [
       'Todo lo anterior',
       'Remera oficial del club',
       'Invitación a partidos amistosos',
-      'Acceso al grupo de WhatsApp'
+      'Acceso al grupo de WhatsApp',
     ],
     featured: true,
   },
@@ -78,7 +74,7 @@ export const DONATION_TIERS = [
       'Tu nombre en la camiseta oficial',
       'Asado post-partido garantizado',
       'Voz y voto en decisiones del club',
-      'Copa personalizada con tu nombre'
+      'Copa personalizada con tu nombre',
     ],
   },
 ];

@@ -13,11 +13,11 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import BackToTop from './components/BackToTop';
+import SkipLink from './components/SkipLink';
 
 // Home Page Components (not lazy-loaded for better initial load)
 import Hero from './components/Hero';
 import PlayerOfTheWeek from './components/PlayerOfTheWeek';
-import Stats from './components/Stats';
 import Team from './components/Team';
 import Matches from './components/Matches';
 import Donations from './components/Donations';
@@ -33,28 +33,29 @@ const Contacto = lazy(() => import('./pages/Contacto'));
  * Loading component for Suspense fallback
  */
 const LoadingFallback = () => (
-  <div className="loading-fallback" style={{
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: '60vh',
-    fontSize: '1.5rem',
-    color: 'var(--verde-oscuro, #2D5A3D)'
-  }}>
+  <div
+    className="loading-fallback"
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '60vh',
+      fontSize: '1.5rem',
+      color: 'var(--verde-oscuro, #2D5A3D)',
+    }}
+  >
     Cargando... ⚽
   </div>
 );
 
 /**
  * Home Page Component
- * Reorganizado para mejor UX: Stats arriba para impacto inmediato,
- * History antes de News para mejor storytelling
+ * Reorganizado para mejor UX: History antes de News para mejor storytelling
  */
 function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
       <PlayerOfTheWeek />
       <Team />
       <Matches />
@@ -75,9 +76,10 @@ function App() {
     <ErrorBoundary>
       <Router>
         <AppProvider>
+          <SkipLink />
           <div className="App">
             <Header />
-            <main>
+            <main id="main-content" tabIndex="-1">
               <Suspense fallback={<LoadingFallback />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />

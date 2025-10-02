@@ -2,7 +2,6 @@ import React from 'react';
 import './Pages.css';
 
 const Picados = () => {
-
   return (
     <div className="page-container">
       <div className="container">

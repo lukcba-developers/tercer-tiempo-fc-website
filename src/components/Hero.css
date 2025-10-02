@@ -20,7 +20,9 @@
   height: 100%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 1s ease, visibility 1s ease;
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
   background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
   background-size: cover;
   display: flex;
@@ -40,7 +42,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+  background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
 }
 
 .hero-content {
@@ -66,7 +68,7 @@
   text-shadow:
     0 0 20px rgba(57, 255, 20, 0.5),
     0 0 40px rgba(57, 255, 20, 0.3),
-    2px 4px 8px rgba(0,0,0,0.5);
+    2px 4px 8px rgba(0, 0, 0, 0.5);
   line-height: 1.1;
   letter-spacing: -0.02em;
   animation: glow-text 2s ease-in-out infinite alternate;
@@ -77,13 +79,13 @@
     text-shadow:
       0 0 20px rgba(57, 255, 20, 0.5),
       0 0 40px rgba(57, 255, 20, 0.3),
-      2px 4px 8px rgba(0,0,0,0.5);
+      2px 4px 8px rgba(0, 0, 0, 0.5);
   }
   to {
     text-shadow:
       0 0 30px rgba(57, 255, 20, 0.7),
       0 0 50px rgba(57, 255, 20, 0.4),
-      2px 4px 8px rgba(0,0,0,0.5);
+      2px 4px 8px rgba(0, 0, 0, 0.5);
   }
 }
 
@@ -93,7 +95,7 @@
   color: var(--blanco);
   opacity: 0.95;
   font-weight: 400;
-  text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
@@ -144,7 +146,7 @@
   gap: 40px;
   margin-top: 80px;
   padding: 40px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 20px;
 }
@@ -159,7 +161,7 @@
   font-size: 2.5rem;
   font-weight: 900;
   color: var(--gold);
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .stat-label {
@@ -184,7 +186,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.3);
   border: 2px solid white;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -194,7 +196,7 @@
 }
 
 .dot:hover {
-  background: rgba(255,255,255,0.6);
+  background: rgba(255, 255, 255, 0.6);
   transform: scale(1.3);
 }
 
@@ -232,7 +234,8 @@
 }
 
 @keyframes bounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {

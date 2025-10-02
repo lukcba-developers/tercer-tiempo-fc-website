@@ -16,7 +16,7 @@ export const formatDate = (date) => {
   const options = {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
   };
 
   return dateObj.toLocaleDateString('es-AR', options);
@@ -37,7 +37,7 @@ export const formatDateShort = (date) => {
   return dateObj.toLocaleDateString('es-AR', {
     year: 'numeric',
     month: '2-digit',
-    day: '2-digit'
+    day: '2-digit',
   });
 };
 
@@ -112,9 +112,11 @@ export const isToday = (date) => {
   }
 
   const today = new Date();
-  return dateObj.getDate() === today.getDate() &&
-         dateObj.getMonth() === today.getMonth() &&
-         dateObj.getFullYear() === today.getFullYear();
+  return (
+    dateObj.getDate() === today.getDate() &&
+    dateObj.getMonth() === today.getMonth() &&
+    dateObj.getFullYear() === today.getFullYear()
+  );
 };
 
 /**

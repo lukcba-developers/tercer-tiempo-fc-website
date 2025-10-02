@@ -5,53 +5,47 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
-    club: [
-      { label: 'Cómo arrancó todo', href: '#history' },
-      { label: 'Lo que nos mueve', href: '#values' },
-      { label: 'El potrero', href: '#facilities' },
-      { label: 'La banda', href: '#team' }
+    laBanda: [
+      { label: 'La Banda', href: '#team' },
+      { label: 'Historia', href: '#history' },
+      { label: 'Noticias', href: '#news' },
+      { label: 'Donaciones', href: '#donations' },
+      { label: 'Sponsors', href: '#sponsors' },
     ],
-    socios: [
-      { label: '¡Vení a jugar!', href: '#join' },
-      { label: 'Los beneficios', href: '#benefits' },
-      { label: 'El grupo de WhatsApp', href: '#members' },
-      { label: 'Bancá al equipo', href: '#support' }
-    ],
-    info: [
-      { label: 'Vení a alentar', href: '#attend' },
-      { label: 'La remera', href: '#merchandise' },
-      { label: 'Las novedades', href: '#news' }
-    ],
-    contacto: [
-      { label: 'Escribinos', href: '#contact' },
-      { label: 'Para la prensa', href: '#press' },
-      { label: 'Sumate al grupo', href: '#join-us' },
-      { label: 'Dudas', href: '#faq' }
-    ]
   };
+
+  const sponsors = [
+    { icon: '🍻', name: 'Bar El Colo' },
+    { icon: '🥩', name: 'Parrilla Don Luis' },
+    { icon: '⚽', name: 'Deportes Córdoba' },
+    { icon: '🥤', name: 'Kiosco La Esquina' },
+    { icon: '🔨', name: 'Ferretería El Martillo' },
+  ];
 
   const socialLinks = [
     { icon: '📘', label: 'Facebook', href: 'https://facebook.com/tercertiempofc' },
     { icon: '📷', label: 'Instagram', href: 'https://instagram.com/tercertiempofc' },
     { icon: '💬', label: 'WhatsApp', href: 'https://wa.me/5493511234567' },
-    { icon: '📺', label: 'YouTube', href: 'https://youtube.com/@tercertiempofc' }
+    { icon: '📺', label: 'YouTube', href: 'https://youtube.com/@tercertiempofc' },
   ];
 
   return (
-    <footer id="contact" className="footer">
+    <footer id="contact" className="footer" role="contentinfo">
       <div className="footer-top">
         <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
+          <div className="footer-grid-4">
+            {/* Columna 1: Logo e Info */}
+            <div className="footer-column footer-brand">
               <div className="footer-logo">
                 <img src="/escudo-v2.png" alt="Tercer Tiempo FC" className="footer-escudo" />
                 <div className="logo-text">
                   <span className="logo-title">Tercer Tiempo FC</span>
-                  <span className="logo-subtitle">Desde 2025</span>
+                  <span className="logo-subtitle">Despeñaderos, Córdoba</span>
                 </div>
               </div>
               <p className="footer-description">
-                Somos la banda que se junta cada semana para darle a la redonda y después al asado. ¡Acá la amistad es lo que vale!
+                Pasión, amistad y fútbol en Despeñaderos.
+                <strong> ¡Dale que va!</strong>
               </p>
               <div className="footer-social">
                 {socialLinks.map((social, index) => (
@@ -60,97 +54,93 @@ const Footer = () => {
                     href={social.href}
                     className="social-link"
                     aria-label={social.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    {social.icon}
+                    <span aria-hidden="true">{social.icon}</span>
                   </a>
                 ))}
               </div>
             </div>
 
-            <div className="footer-links">
-              <h4 className="footer-title">El Club</h4>
-              <ul>
-                {footerLinks.club.map((link, index) => (
-                  <li key={index}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
+            {/* Columna 2: La Banda (Navegación) */}
+            <div className="footer-column">
+              <h4 className="footer-title">La Banda</h4>
+              <nav aria-label="Enlaces del sitio">
+                <ul className="footer-links-list">
+                  {footerLinks.laBanda.map((link, index) => (
+                    <li key={index}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
-            <div className="footer-links">
-              <h4 className="footer-title">Para los Pibes</h4>
-              <ul>
-                {footerLinks.socios.map((link, index) => (
-                  <li key={index}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="footer-links">
-              <h4 className="footer-title">Info que te sirve</h4>
-              <ul>
-                {footerLinks.info.map((link, index) => (
-                  <li key={index}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="footer-contact">
-              <h4 className="footer-title">¿Dónde nos encontrás?</h4>
+            {/* Columna 3: Contacto */}
+            <div className="footer-column">
+              <h4 className="footer-title">Contacto</h4>
               <div className="contact-info">
-                <p>⚽ <strong>Equipo de:</strong> Despeñaderos, Córdoba</p>
-                <p>📍 <strong>Jugamos en:</strong> La Gran 7 [Complejo Tribunales]</p>
-                <p>Córdoba Capital - Sábados 20:00hs</p>
-                <a
-                  href="https://www.google.com/maps/place/La+Gran+7+%5BComplejo+Tribunales%5D/@-31.4340075,-64.1809108,15z/data=!4m6!3m5!1s0x9432a2ed17f69df1:0x4b6c077a65895199!8m2!3d-31.4340075!4d-64.1809108!16s%2Fg%2F11b8_qw629"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--dorado)', textDecoration: 'none', fontSize: '0.9rem' }}
-                >
-                  🗺️ Ver en Google Maps
-                </a>
-                <p>📞 +54 351 460 3456</p>
-                <p>📱 WhatsApp: +54 9 351 234 5678</p>
+                <p className="contact-item">
+                  <span className="contact-icon">📍</span>
+                  <span>Despeñaderos, Córdoba</span>
+                </p>
+                <p className="contact-item">
+                  <span className="contact-icon">⚽</span>
+                  <span>Jugamos en La Gran 7 [Complejo Tribunales]</span>
+                </p>
+                <p className="contact-item">
+                  <span className="contact-icon">🕐</span>
+                  <span>Sábados 20:00hs</span>
+                </p>
+                <p className="contact-item">
+                  <span className="contact-icon">📞</span>
+                  <span>+54 351 460 3456</span>
+                </p>
               </div>
               <a
                 href="https://wa.me/5493512345678?text=Hola!%20Quiero%20info%20sobre%20el%20equipo"
-                className="btn btn-whatsapp"
+                className="btn-footer-whatsapp"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>📱</span>
+                <span className="whatsapp-icon">📱</span>
                 ¡ESCRIBINOS POR WHATSAPP!
+              </a>
+            </div>
+
+            {/* Columna 4: Nos Bancan (Sponsors) */}
+            <div className="footer-column">
+              <h4 className="footer-title">Los que nos bancan</h4>
+              <div className="footer-sponsors-grid">
+                {sponsors.map((sponsor, index) => (
+                  <div key={index} className="footer-sponsor-item">
+                    <span className="sponsor-icon">{sponsor.icon}</span>
+                    <span className="sponsor-name">{sponsor.name}</span>
+                  </div>
+                ))}
+              </div>
+              <a href="#sponsors" className="sponsors-link">
+                Ver todos los sponsors →
               </a>
             </div>
           </div>
         </div>
       </div>
 
+      {/* Footer Bottom: Copyright y Legales */}
       <div className="footer-bottom">
         <div className="container">
           <div className="footer-bottom-content">
-            <div className="footer-legal">
-              <p>© {currentYear} Tercer Tiempo FC - La banda de amigos que no para de crecer 💚</p>
-              <div className="legal-links">
-                <a href="#privacy">Privacidad</a>
-                <span>|</span>
-                <a href="#terms">Términos</a>
-                <span>|</span>
-                <a href="#cookies">Cookies</a>
-              </div>
-            </div>
-            <div className="footer-sponsors">
-              <span>Nos bancan:</span>
-              <div className="sponsor-logos">
-                <span className="sponsor">🍻 Bar El Colo</span>
-                <span className="sponsor">🥩 Parrilla Don Luis</span>
-                <span className="sponsor">⚽ Deportes Córdoba</span>
-              </div>
+            <p className="footer-copyright">
+              © {currentYear} Tercer Tiempo FC · Despeñaderos, Córdoba 💚⚽
+            </p>
+            <div className="footer-legal-links">
+              <a href="#privacy">Privacidad</a>
+              <span className="separator">·</span>
+              <a href="#terms">Términos</a>
+              <span className="separator">·</span>
+              <a href="#cookies">Cookies</a>
             </div>
           </div>
         </div>

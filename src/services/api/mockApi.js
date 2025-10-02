@@ -7,7 +7,7 @@ import { news } from '../../data/news';
  * @param {number} ms - Milliseconds to delay
  * @returns {Promise}
  */
-const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms));
+const delay = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Mock API for data fetching
@@ -27,12 +27,12 @@ class MockAPI {
 
       // Filter by position
       if (filters.position && filters.position !== 'all') {
-        members = members.filter(m => m.positionCode === filters.position);
+        members = members.filter((m) => m.positionCode === filters.position);
       }
 
       // Filter by status
       if (filters.status) {
-        members = members.filter(m => m.status === filters.status);
+        members = members.filter((m) => m.status === filters.status);
       }
 
       // Sort
@@ -73,7 +73,7 @@ class MockAPI {
   async getPlayerById(id) {
     await delay(200);
 
-    const player = teamMembers.find(m => m.id === id);
+    const player = teamMembers.find((m) => m.id === id);
 
     if (!player) {
       return {
@@ -103,12 +103,12 @@ class MockAPI {
 
       // Filter by category
       if (filters.category) {
-        articles = articles.filter(a => a.category === filters.category);
+        articles = articles.filter((a) => a.category === filters.category);
       }
 
       // Filter featured only
       if (filters.featured) {
-        articles = articles.filter(a => a.featured);
+        articles = articles.filter((a) => a.featured);
       }
 
       // Limit results
@@ -139,7 +139,7 @@ class MockAPI {
   async getNewsById(id) {
     await delay(200);
 
-    const article = news.find(n => n.id === id);
+    const article = news.find((n) => n.id === id);
 
     if (!article) {
       return {
@@ -169,12 +169,12 @@ class MockAPI {
 
       // Filter by type
       if (filters.type) {
-        filteredSponsors = filteredSponsors.filter(s => s.type === filters.type);
+        filteredSponsors = filteredSponsors.filter((s) => s.type === filters.type);
       }
 
       // Filter by category
       if (filters.category) {
-        filteredSponsors = filteredSponsors.filter(s => s.category === filters.category);
+        filteredSponsors = filteredSponsors.filter((s) => s.category === filters.category);
       }
 
       return {

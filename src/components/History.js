@@ -4,89 +4,102 @@ import './History.css';
 const History = () => {
   const milestones = [
     {
-      year: "Enero 2025",
-      title: "El Asado del Miércoles",
-      description: "Todo arrancó en un asado random un miércoles en Despeñaderos. Entre el vino y el chori, alguien tiró: '¿Y si armamos un equipo?'. Y acá estamos, che.",
-      icon: "🥩"
+      year: 'Enero 2025',
+      title: 'El Asado del Miércoles',
+      description:
+        "Todo arrancó en un asado random un miércoles en Despeñaderos. Entre el vino y el chori, alguien tiró: '¿Y si armamos un equipo?'. Y acá estamos, che.",
+      icon: '🥩',
     },
     {
-      year: "Febrero 2025",
-      title: "El Grupo de WhatsApp",
-      description: "Se armó el grupo 'Los Pibes FC' (después lo cambiamos como 10 veces). De 8 pasamos a 20 en dos semanas. La cosa se puso seria.",
-      icon: "📱"
+      year: 'Febrero 2025',
+      title: 'El Grupo de WhatsApp',
+      description:
+        "Se armó el grupo 'Los Pibes FC' (después lo cambiamos como 10 veces). De 8 pasamos a 20 en dos semanas. La cosa se puso seria.",
+      icon: '📱',
     },
     {
-      year: "Marzo 2025",
-      title: "La Primera Cancha",
-      description: "Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados.",
-      icon: "🏟️"
+      year: 'Marzo 2025',
+      title: 'La Primera Cancha',
+      description:
+        'Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados.',
+      icon: '🏟️',
     },
     {
-      year: "Junio 2025",
-      title: "Crece la Banda",
-      description: "Ya somos más de 15 locos. El asado post-partido se volvió tradición y cada vez viene más gente a bancarnos.",
-      icon: "👥"
+      year: 'Junio 2025',
+      title: 'Crece la Banda',
+      description:
+        'Ya somos más de 15 locos. El asado post-partido se volvió tradición y cada vez viene más gente a bancarnos.',
+      icon: '👥',
     },
     {
-      year: "Agosto 2025",
-      title: "3er Puesto en el Relámpago",
-      description: "¡Salimos terceros en el Torneo Relámpago de Invierno! Perdimos en semis por penales, pero la fiesta fue como si hubiéramos salido campeones.",
-      icon: "🏆"
-    }
+      year: 'Agosto 2025',
+      title: '3er Puesto en el Relámpago',
+      description:
+        '¡Salimos terceros en el Torneo Relámpago de Invierno! Perdimos en semis por penales, pero la fiesta fue como si hubiéramos salido campeones.',
+      icon: '🏆',
+    },
   ];
 
   const legends = [
     {
-      name: "El Toti Rodríguez",
-      role: "Fundador y Asador Oficial",
-      stats: "El del asado del miércoles. Sin él no existiríamos.",
-      years: "Desde enero 2025",
-      achievements: ["Mejor asado 2025", "Nunca faltó un domingo", "Record: 3 goles de chilena"]
+      name: 'El Toti Rodríguez',
+      role: 'Fundador y Asador Oficial',
+      stats: 'El del asado del miércoles. Sin él no existiríamos.',
+      years: 'Desde enero 2025',
+      achievements: ['Mejor asado 2025', 'Nunca faltó un domingo', 'Record: 3 goles de chilena'],
     },
     {
       name: "Fede 'La Muralla'",
-      role: "Arquero Legendario",
-      stats: "30+ penales atajados (contando los picados)",
-      years: "2025-presente",
-      achievements: ["Valla menos vencida 2023", "Atajó 3 penales seguidos borracho", "Nunca se lesionó"]
+      role: 'Arquero Legendario',
+      stats: '30+ penales atajados (contando los picados)',
+      years: '2025-presente',
+      achievements: [
+        'Valla menos vencida 2023',
+        'Atajó 3 penales seguidos borracho',
+        'Nunca se lesionó',
+      ],
     },
     {
       name: "Juan 'El Profe'",
-      role: "DT y Alma del Equipo",
-      stats: "1 copa ganada, 0 expulsiones, 100 puteadas",
-      years: "2025-presente",
-      achievements: ["Mejor DT 2025", "Inventó la formación 2-3-5", "Motivador oficial"]
+      role: 'DT y Alma del Equipo',
+      stats: '1 copa ganada, 0 expulsiones, 100 puteadas',
+      years: '2025-presente',
+      achievements: ['Mejor DT 2025', 'Inventó la formación 2-3-5', 'Motivador oficial'],
     },
     {
       name: "Pablo 'El Negro'",
-      role: "Goleador y Cebador",
-      stats: "15+ goles, 50+ fernets preparados",
-      years: "2025-presente",
-      achievements: ["Goleador 2025", "Mejor fernet de Despeñaderos", "Hat-trick en una final"]
-    }
+      role: 'Goleador y Cebador',
+      stats: '15+ goles, 50+ fernets preparados',
+      years: '2025-presente',
+      achievements: ['Goleador 2025', 'Mejor fernet de Despeñaderos', 'Hat-trick en una final'],
+    },
   ];
 
   const values = [
     {
-      icon: "🤝",
-      title: "La Amistad Primero",
-      description: "Acá no importa si ganás o perdés. Lo que vale es la juntada, el abrazo del gol y bancarse entre todos."
+      icon: '🤝',
+      title: 'La Amistad Primero',
+      description:
+        'Acá no importa si ganás o perdés. Lo que vale es la juntada, el abrazo del gol y bancarse entre todos.',
     },
     {
-      icon: "⚽",
-      title: "Pasión por la Redonda",
-      description: "Jugamos porque nos gusta, che. No por la plata ni la fama. Por el amor a la pelota nomás."
+      icon: '⚽',
+      title: 'Pasión por la Redonda',
+      description:
+        'Jugamos porque nos gusta, che. No por la plata ni la fama. Por el amor a la pelota nomás.',
     },
     {
-      icon: "🍖",
-      title: "El Sagrado Tercer Tiempo",
-      description: "El partido dura 90 minutos, pero el asado es eterno. Sin tercer tiempo, no hay equipo."
+      icon: '🍖',
+      title: 'El Sagrado Tercer Tiempo',
+      description:
+        'El partido dura 90 minutos, pero el asado es eterno. Sin tercer tiempo, no hay equipo.',
     },
     {
-      icon: "💪",
-      title: "Aguante y Códigos",
-      description: "El que puede, banca. El que no, avisa. Pero todos ponen el hombro cuando hace falta."
-    }
+      icon: '💪',
+      title: 'Aguante y Códigos',
+      description:
+        'El que puede, banca. El que no, avisa. Pero todos ponen el hombro cuando hace falta.',
+    },
   ];
 
   return (
@@ -98,51 +111,16 @@ const History = () => {
         </p>
 
         <div className="history-hero">
-          <img src="/historia.png" alt="Historia del Tercer Tiempo FC" className="history-hero-image" />
+          <img
+            src="/historia.png"
+            alt="Historia del Tercer Tiempo FC"
+            className="history-hero-image"
+          />
           <div className="history-hero-overlay"></div>
           <div className="history-hero-content">
             <span className="badge-tercer-puesto">🏆 3er Puesto Torneo Relámpago 2025</span>
             <span className="history-hero-year">2025 - Presente</span>
             <h3 className="history-hero-title">Primer Año de Amistad y Fútbol</h3>
-          </div>
-        </div>
-
-        <div className="history-intro">
-          <div className="intro-content">
-            <h3>¿Cómo arrancó todo esto?</h3>
-            <p>
-              Mirá, te la hacemos corta: Un miércoles cualquiera de enero 2025, nos juntamos a comer un asado
-              en lo del Toti en Despeñaderos. Entre el vino y las risas, alguien tiró la idea loca: "¿Y si armamos un
-              equipito para jugar los domingos?". Al principio éramos 8 gatos locos que ni botines teníamos.
-            </p>
-            <p>
-              Lo que empezó como una excusa para juntarse y patear una pelota, se transformó en algo más
-              grande. En estos pocos meses ya somos más de 15 amigos que cada domingo nos encontramos en la cancha
-              para darle a la redonda. Ganamos, perdemos, nos puteamos, nos abrazamos, pero sobre todo: la pasamos bien.
-            </p>
-            <p>
-              <strong>El secreto está en el tercer tiempo:</strong> ese momento sagrado donde el fernet corre,
-              el asado humea y las anécdotas del partido se vuelven leyenda. Porque acá, che, el fútbol
-              es importante, pero la amistad es lo que nos mantiene unidos.
-            </p>
-            <div className="history-stats">
-              <div className="history-stat">
-                <span className="stat-number">32</span>
-                <span className="stat-label">Domingos jugados</span>
-              </div>
-              <div className="history-stat">
-                <span className="stat-number">15+</span>
-                <span className="stat-label">Amigos en la banda</span>
-              </div>
-              <div className="history-stat">
-                <span className="stat-number">∞</span>
-                <span className="stat-label">Risas y anécdotas</span>
-              </div>
-              <div className="history-stat">
-                <span className="stat-number">1</span>
-                <span className="stat-label">Copa de Invierno</span>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -190,7 +168,9 @@ const History = () => {
                 {legend.achievements && (
                   <div className="legend-achievements">
                     {legend.achievements.map((achievement, idx) => (
-                      <span key={idx} className="achievement-badge">{achievement}</span>
+                      <span key={idx} className="achievement-badge">
+                        {achievement}
+                      </span>
                     ))}
                   </div>
                 )}
@@ -204,10 +184,12 @@ const History = () => {
             <h3>¿Querés ser parte de la historia?</h3>
             <p>Dale que va, siempre hay lugar para uno más en la banda</p>
           </div>
-          <a href="https://wa.me/5493512345678?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
-             className="btn btn-gold btn-lg"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            href="https://wa.me/5493512345678?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
+            className="btn btn-gold btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ¡Escribinos por WhatsApp!
           </a>
         </div>

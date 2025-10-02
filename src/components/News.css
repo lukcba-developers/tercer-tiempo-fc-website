@@ -67,7 +67,7 @@
   position: absolute;
   bottom: 15px;
   right: 15px;
-  background: rgba(255,255,255,0.95);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--verde-oscuro);
   padding: 5px 15px;
   border-radius: var(--radius-full);
@@ -165,7 +165,7 @@
 
 .newsletter-input:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(212,175,55,0.3);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
 }
 
 .newsletter-privacy {

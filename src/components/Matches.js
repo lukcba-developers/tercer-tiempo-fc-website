@@ -13,7 +13,7 @@ const Matches = () => {
       time: '20:00',
       competition: 'Liga del Potrero',
       stadium: 'Nuestro Potrero',
-      isHome: true
+      isHome: true,
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ const Matches = () => {
       time: '18:00',
       competition: 'Copa de la Amistad',
       stadium: 'La Canchita del Club',
-      isHome: false
+      isHome: false,
     },
     {
       id: 3,
@@ -33,8 +33,8 @@ const Matches = () => {
       time: '21:00',
       competition: 'Liga del Potrero',
       stadium: 'Nuestro Potrero',
-      isHome: true
-    }
+      isHome: true,
+    },
   ];
 
   const recentResults = [
@@ -45,7 +45,7 @@ const Matches = () => {
       homeScore: 3,
       awayScore: 1,
       date: '8 Dic',
-      competition: 'Liga Nacional'
+      competition: 'Liga Nacional',
     },
     {
       id: 2,
@@ -54,8 +54,8 @@ const Matches = () => {
       homeScore: 2,
       awayScore: 2,
       date: '1 Dic',
-      competition: 'Liga Nacional'
-    }
+      competition: 'Liga Nacional',
+    },
   ];
 
   return (

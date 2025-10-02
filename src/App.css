@@ -1,31 +1,31 @@
 :root {
   /* Colores oficiales Tercer Tiempo FC */
-  --verde-oscuro: #2D5A3D;
-  --verde-medio: #3A7350;
-  --verde-claro: #4A8C63;
-  --verde-neon: #39FF14;
-  --dorado: #C5A23C;
-  --dorado-hover: #D4B44C;
-  --dorado-light: #E5C55C;
+  --verde-oscuro: #2d5a3d;
+  --verde-medio: #3a7350;
+  --verde-claro: #4a8c63;
+  --verde-neon: #39ff14;
+  --dorado: #c5a23c;
+  --dorado-hover: #d4b44c;
+  --dorado-light: #e5c55c;
 
   /* Colores de UI */
-  --fondo-oscuro: #0A1410;
-  --fondo-cancha: #1A2F23;
-  --blanco: #FFFFFF;
+  --fondo-oscuro: #0a1410;
+  --fondo-cancha: #1a2f23;
+  --blanco: #ffffff;
   --blanco-90: rgba(255, 255, 255, 0.9);
-  --gris-claro: #F5F5F5;
-  --gris-medio: #B0B0B0;
+  --gris-claro: #f5f5f5;
+  --gris-medio: #b0b0b0;
   --gris-oscuro: #333333;
   --negro: #000000;
 
   /* Spacing sistema 8px */
-  --spacing-xs: 0.5rem;   /* 8px */
-  --spacing-sm: 1rem;     /* 16px */
-  --spacing-md: 1.5rem;   /* 24px */
-  --spacing-lg: 2rem;     /* 32px */
-  --spacing-xl: 3rem;     /* 48px */
-  --spacing-xxl: 4rem;    /* 64px */
-  --gap-menu: 16px;       /* Gap específico del menú (reducido para mejor spacing) */
+  --spacing-xs: 0.5rem; /* 8px */
+  --spacing-sm: 1rem; /* 16px */
+  --spacing-md: 1.5rem; /* 24px */
+  --spacing-lg: 2rem; /* 32px */
+  --spacing-xl: 3rem; /* 48px */
+  --spacing-xxl: 4rem; /* 64px */
+  --gap-menu: 16px; /* Gap específico del menú (reducido para mejor spacing) */
 
   /* Typography */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -65,7 +65,9 @@
 }
 
 /* Reset mejorado */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -119,7 +121,12 @@ body {
 }
 
 /* Typography mejorada */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   line-height: 1.2;
   font-weight: 700;
@@ -215,9 +222,11 @@ h1, h2, h3, h4, h5, h6 {
   left: 50%;
   width: 0;
   height: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
   transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
+  transition:
+    width 0.6s,
+    height 0.6s;
 }
 
 .btn-gold:hover::after {
@@ -274,8 +283,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes pulse-gold {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 /* Badge estándar */
@@ -309,14 +323,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .bg-cancha {
   background-color: var(--fondo-cancha);
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 100px,
-      rgba(255, 255, 255, 0.02) 100px,
-      rgba(255, 255, 255, 0.02) 200px
-    );
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 100px,
+    rgba(255, 255, 255, 0.02) 100px,
+    rgba(255, 255, 255, 0.02) 200px
+  );
 }
 
 /* Listas personalizadas */
@@ -359,8 +372,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Animaciones */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeInUp {
@@ -423,8 +440,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Grid system */

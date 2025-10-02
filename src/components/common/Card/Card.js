@@ -5,7 +5,7 @@ import './Card.css';
 /**
  * Card component for content containers
  */
-export const Card = ({
+const CardComponent = ({
   children,
   variant = 'default',
   hoverable = false,
@@ -20,16 +20,32 @@ export const Card = ({
     hoverable && 'card-hoverable',
     onClick && 'card-clickable',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={classes} onClick={onClick}>
+    <div
+      className={classes}
+      onClick={onClick}
+      onKeyPress={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                onClick(e);
+              }
+            }
+          : undefined
+      }
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+    >
       {children}
     </div>
   );
 };
 
-Card.propTypes = {
+CardComponent.propTypes = {
   children: PropTypes.node.isRequired,
   variant: PropTypes.oneOf(['default', 'bordered', 'elevated', 'glass']),
   hoverable: PropTypes.bool,
@@ -38,11 +54,14 @@ Card.propTypes = {
   onClick: PropTypes.func,
 };
 
-Card.defaultProps = {
+CardComponent.defaultProps = {
   variant: 'default',
   hoverable: false,
   padding: 'md',
   className: '',
 };
+
+// Memoize to prevent unnecessary re-renders
+export const Card = React.memo(CardComponent);
 
 export default Card;

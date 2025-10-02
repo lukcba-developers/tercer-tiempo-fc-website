@@ -8,32 +8,32 @@ const Hero = () => {
 
   const slides = [
     {
-      title: "¡Acá se patea la bocha y se cultiva la amistad!",
-      subtitle: "Desde aquel picado, ¡formamos una familia que no se achica con nada!",
-      cta: "¡Sumate a la barra!",
+      title: '¡Acá se patea la bocha y se cultiva la amistad!',
+      subtitle: 'Desde aquel picado, ¡formamos una familia que no se achica con nada!',
+      cta: '¡Sumate a la barra!',
       ctaAction: () => navigate('/contacto'),
-      secondaryCta: "¿Cuándo jugamos?",
+      secondaryCta: '¿Cuándo jugamos?',
       secondaryAction: () => navigate('/calendario'),
-      image: "stadium"
+      image: 'stadium',
     },
     {
-      title: "La banda que no para de crecer",
-      subtitle: "Más amigos, más risas, más fútbol",
-      cta: "¡Vení a conocernos!",
+      title: 'La banda que no para de crecer',
+      subtitle: 'Más amigos, más risas, más fútbol',
+      cta: '¡Vení a conocernos!',
       ctaAction: () => navigate('/contacto'),
-      secondaryCta: "¿Cuándo pinta un picado?",
+      secondaryCta: '¿Cuándo pinta un picado?',
       secondaryAction: () => navigate('/picados'),
-      image: "fans"
+      image: 'fans',
     },
     {
-      title: "El verdadero Tercer Tiempo",
-      subtitle: "Donde el chori y el fernet son tan importantes como el gol",
-      cta: "¿Cuándo pinta un picado?",
+      title: 'El verdadero Tercer Tiempo',
+      subtitle: 'Donde el chori y el fernet son tan importantes como el gol',
+      cta: '¿Cuándo pinta un picado?',
       ctaAction: () => navigate('/picados'),
-      secondaryCta: "¿Cuándo jugamos?",
+      secondaryCta: '¿Cuándo jugamos?',
       secondaryAction: () => navigate('/calendario'),
-      image: "celebration"
-    }
+      image: 'celebration',
+    },
   ];
 
   // Auto-avance del carrusel
@@ -61,19 +61,12 @@ const Hero = () => {
     <section id="home" className="hero">
       <div className="hero-slider">
         {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
-          >
+          <div key={index} className={`hero-slide ${index === currentSlide ? 'active' : ''}`}>
             <div className="hero-overlay"></div>
             <div className="container">
               <div className="hero-content">
-                <h1 className="hero-title animate-fadeInUp">
-                  {slide.title}
-                </h1>
-                <p className="hero-subtitle animate-fadeInUp">
-                  {slide.subtitle}
-                </p>
+                <h1 className="hero-title animate-fadeInUp">{slide.title}</h1>
+                <p className="hero-subtitle animate-fadeInUp">{slide.subtitle}</p>
                 <div className="hero-actions animate-fadeInUp">
                   <button
                     className="btn btn-gold btn-lg hero-btn-primary"
@@ -87,13 +80,13 @@ const Hero = () => {
                     onClick={slide.secondaryAction || scrollToMatches}
                     type="button"
                   >
-                    {slide.secondaryCta || "¿Cuándo jugamos?"}
+                    {slide.secondaryCta || '¿Cuándo jugamos?'}
                   </button>
                 </div>
 
                 <div className="hero-stats">
                   <div className="stat-item">
-                    <span className="stat-number">2018</span>
+                    <span className="stat-number">2025</span>
                     <span className="stat-label">Desde que la bocha nos unió</span>
                   </div>
                   <div className="stat-item">
