@@ -19,10 +19,10 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--spacing-md);
-  background: transparent;
+  background: var(--verde-oscuro);
   border: 2px solid var(--verde-medio);
   border-radius: 12px;
-  color: var(--blanco);
+  color: var(--white);
   font-size: var(--font-size-lg);
   font-weight: 600;
   cursor: pointer;
