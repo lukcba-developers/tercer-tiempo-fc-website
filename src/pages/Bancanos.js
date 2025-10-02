@@ -51,7 +51,7 @@ const SPONSOR_PACKAGES = [
 const TESTIMONIALS = [
   {
     id: 1,
-    text: 'Desde que bancamos al Tercer Tiempo, vienen más clientes los domingos al bar. La gente del barrio valora que apoyemos al fútbol local.',
+    text: 'Desde que bancamos al Tercer Tiempo, vienen más clientes los sábados al bar. La gente del barrio valora que apoyemos al fútbol local.',
     author: 'Jorge',
     business: 'Bar El Colo',
   },
@@ -122,7 +122,7 @@ const Bancanos = () => {
           <p className="hero-description">
             Visibilidad real con familias de Despeñaderos.
             <br />
-            15+ jugadores cada domingo. Eventos mensuales.
+            15+ jugadores cada sábado. Eventos mensuales.
             <br />
             Tu logo en remeras, redes y cancha.
           </p>
@@ -210,7 +210,7 @@ const Bancanos = () => {
           </div>
 
           <ul className="reach-details">
-            <li>⚽ Cada domingo hay partido</li>
+            <li>⚽ Cada sábado hay partido</li>
             <li>📱 Compartimos en Instagram, Facebook, YouTube</li>
             <li>🎉 Eventos especiales: asados, torneos</li>
             <li>🏘️ Comunidad de Despeñaderos y alrededores</li>

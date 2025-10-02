@@ -21,7 +21,7 @@ const History = () => {
       year: 'Marzo 2025',
       title: 'La Primera Cancha',
       description:
-        'Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados. El fútbol de los domingos es innegociable.',
+        'Conseguimos turno los sábados en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados. El fútbol de los sábados es innegociable.',
       icon: '⚽',
     },
     {
@@ -46,7 +46,7 @@ const History = () => {
       role: 'Fundador y Asador Oficial',
       stats: 'El del asado del miércoles. Sin él no existiríamos.',
       years: 'Desde enero 2025',
-      achievements: ['Mejor asado 2025', 'Nunca faltó un domingo', 'Record: 3 goles de chilena'],
+      achievements: ['Mejor asado 2025', 'Nunca faltó un sábado', 'Record: 3 goles de chilena'],
     },
     {
       name: "Fede 'La Muralla'",

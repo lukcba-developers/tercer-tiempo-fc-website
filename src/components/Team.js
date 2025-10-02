@@ -39,7 +39,7 @@ const Team = () => {
           <span className="section-badge">⚽ La Banda</span>
           <h2 className="section-title">Formación Actual</h2>
           <p className="section-subtitle">
-            Acá están los locos que se ponen la camiseta cada domingo. Desde el Toti que fundó esto
+            Acá están los locos que se ponen la camiseta cada sábado. Desde el Toti que fundó esto
             hasta el pibe nuevo que recién se sumó.
           </p>
         </div>

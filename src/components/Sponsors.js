@@ -189,8 +189,8 @@ const Sponsors = () => {
           <div className="become-sponsor-content">
             <h3>Sumá tu Negocio a la Banda</h3>
             <p className="sponsor-intro">
-              <strong>Acá no vendemos humo, che.</strong> Somos 50+ familias que se juntan cada
-              domingo. Bancarnos te da <strong>visibilidad real</strong> y conexión directa con la
+              <strong>Acá no vendemos humo, che.</strong> Somos 15+ jugadores que se juntan cada
+              sábado. Bancarnos te da <strong>visibilidad real</strong> y conexión directa con la
               gente de Despeñaderos. Win-win para tu negocio y para la banda.
             </p>
 
@@ -298,7 +298,7 @@ const Sponsors = () => {
         <div className="sponsors-thanks">
           <h3>¡Gracias a todos los que bancan!</h3>
           <p>
-            Sin ustedes, los domingos no serían lo mismo. Cada sponsor, cada colaborador, cada amigo
+            Sin ustedes, los sábados no serían lo mismo. Cada sponsor, cada colaborador, cada amigo
             que nos tira una mano hace que esta banda siga creciendo.
             <strong>¡Dale que va, loco!</strong> 💚⚽
           </p>

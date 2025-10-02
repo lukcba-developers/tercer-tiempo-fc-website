@@ -4,21 +4,21 @@ import './Pages.css';
 const Calendario = () => {
   const proximosPartidos = [
     {
-      fecha: 'Domingo 15 Dic',
+      fecha: 'Sábado 14 Dic',
       hora: '20:00',
       rival: 'Los Pibes del Barrio',
       lugar: 'La Gran 7',
       tipo: 'Liga del Potrero',
     },
     {
-      fecha: 'Domingo 22 Dic',
+      fecha: 'Sábado 21 Dic',
       hora: '20:00',
       rival: 'Los Changos Unidos',
       lugar: 'La Gran 7',
       tipo: 'Copa de la Amistad',
     },
     {
-      fecha: 'Domingo 29 Dic',
+      fecha: 'Sábado 28 Dic',
       hora: '21:00',
       rival: 'Los del Fondo',
       lugar: 'La Gran 7',
@@ -31,7 +31,7 @@ const Calendario = () => {
       <div className="page-hero">
         <h1 className="page-title">¿Cuándo Jugamos?</h1>
         <p className="page-subtitle">
-          Todos los domingos a las 20hs en La Gran 7. Llueva, truene o haga 40 grados.
+          Todos los sábados a las 20hs en La Gran 7. Llueva, truene o haga 40 grados.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ const Calendario = () => {
                 <div className="partido-actions">
                   <button className="btn btn-primary">Confirmar Asistencia</button>
                   <a
-                    href="https://wa.me/5493512345678?text=Confirmo%20para%20el%20domingo!"
+                    href="https://wa.me/5493512345678?text=Confirmo%20para%20el%20sábado!"
                     className="btn btn-outline"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -70,7 +70,7 @@ const Calendario = () => {
           <h2>Horarios de Siempre</h2>
           <div className="horarios-info">
             <div className="horario-item">
-              <span className="dia">Domingos</span>
+              <span className="dia">Sábados</span>
               <span className="hora">20:00 - 22:00</span>
               <span className="descripcion">Partido oficial + Tercer tiempo</span>
             </div>
