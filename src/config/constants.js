@@ -20,6 +20,7 @@ export const ROUTES = {
   CALENDARIO: '/calendario',
   CONTACTO: '/contacto',
   PICADOS: '/picados',
+  BANCANOS: '/bancanos', // Nueva ruta para sponsors
 };
 
 // Stadium Information
@@ -34,12 +35,10 @@ export const STADIUM_INFO = {
 // Navigation Items
 export const NAV_ITEMS = [
   { id: 1, label: 'Inicio', href: '/', isRoute: true },
-  { id: 2, label: 'La Banda', href: '#team', isRoute: false },
-  { id: 3, label: 'Calendario', href: '/calendario', isRoute: true },
-  { id: 4, label: 'Dale una Mano', href: '#donations', isRoute: false, special: true },
-  { id: 5, label: 'Los que Bancan', href: '#sponsors', isRoute: false },
-  { id: 6, label: 'Novedades', href: '#news', isRoute: false },
-  { id: 7, label: 'Hablemos', href: '/contacto', isRoute: true },
+  { id: 2, label: 'El Club', href: '#team', isRoute: false },
+  { id: 3, label: 'Partidos', href: '/calendario', isRoute: true },
+  { id: 4, label: '🤝 Bancanos', href: '/bancanos', isRoute: true, special: true },
+  { id: 5, label: 'Contacto', href: '/contacto', isRoute: true },
 ];
 
 // Donation Tiers

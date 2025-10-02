@@ -1,36 +1,48 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import useAnalytics from '../hooks/useAnalytics';
 import './Hero.css';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const navigate = useNavigate();
+  const { trackSponsorCTA } = useAnalytics();
+
+  const handleSponsorClick = () => {
+    trackSponsorCTA('hero_cta');
+    navigate('/bancanos');
+  };
 
   const slides = [
     {
+      title: 'La banda que no para de crecer',
+      subtitle: '50+ locos, ∞ risas, puro fútbol amateur',
+      cta: '🤝 Bancá al Club',
+      ctaAction: handleSponsorClick,
+      secondaryCta: 'Conocé más',
+      secondaryAction: () => {
+        const teamSection = document.getElementById('team');
+        if (teamSection) {
+          teamSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      },
+      image: 'fans',
+    },
+    {
       title: '¡Acá se patea la bocha y se cultiva la amistad!',
       subtitle: 'Desde aquel picado, ¡formamos una familia que no se achica con nada!',
-      cta: '¡Sumate a la barra!',
-      ctaAction: () => navigate('/contacto'),
+      cta: '🤝 Bancá al Club',
+      ctaAction: handleSponsorClick,
       secondaryCta: '¿Cuándo jugamos?',
       secondaryAction: () => navigate('/calendario'),
       image: 'stadium',
     },
     {
-      title: 'La banda que no para de crecer',
-      subtitle: 'Más amigos, más risas, más fútbol',
-      cta: '¡Vení a conocernos!',
-      ctaAction: () => navigate('/contacto'),
-      secondaryCta: '¿Cuándo pinta un picado?',
-      secondaryAction: () => navigate('/picados'),
-      image: 'fans',
-    },
-    {
       title: 'El verdadero Tercer Tiempo',
       subtitle: 'Donde el chori y el fernet son tan importantes como el gol',
-      cta: '¿Cuándo pinta un picado?',
-      ctaAction: () => navigate('/picados'),
-      secondaryCta: '¿Cuándo jugamos?',
+      cta: '🤝 Bancá al Club',
+      ctaAction: handleSponsorClick,
+      secondaryCta: 'Ver Partidos',
       secondaryAction: () => navigate('/calendario'),
       image: 'celebration',
     },

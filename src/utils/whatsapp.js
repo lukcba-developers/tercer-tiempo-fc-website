@@ -29,16 +29,62 @@ export const openWhatsApp = (message) => {
 };
 
 /**
- * Crea mensaje de donación formateado
+ * Crea mensaje de donación formateado (deprecated - usar createSponsorMessage)
  * @param {number|string} amount - Monto de la donación
  * @param {string} tierName - Nombre del tier de donación
  * @returns {string} Mensaje formateado
+ * @deprecated Use createSponsorMessage instead
  */
 export const createDonationMessage = (amount, tierName = '') => {
   if (tierName) {
     return `Hola! Quiero bancar al equipo con el plan "${tierName}" de $${amount}`;
   }
   return `Hola! Quiero bancar al equipo con $${amount}`;
+};
+
+/**
+ * NUEVAS FUNCIONES PARA SPONSORS
+ */
+
+/**
+ * Crea mensaje para sponsor general
+ * @returns {string} Mensaje formateado
+ */
+export const createSponsorGeneralMessage = () => {
+  return 'Hola! Me interesa ser sponsor de Tercer Tiempo FC. ¿Me pueden dar más info sobre los paquetes?';
+};
+
+/**
+ * Crea mensaje para paquete de sponsor específico
+ * @param {string} packageName - Nombre del paquete (Colaborador, Oficial, Principal)
+ * @param {string} price - Precio del paquete
+ * @returns {string} Mensaje formateado
+ */
+export const createSponsorPackageMessage = (packageName, price = '') => {
+  if (price) {
+    return `Hola! Me interesa el paquete "${packageName}" (${price}/año) para sponsor. ¿Hablamos?`;
+  }
+  return `Hola! Me interesa el paquete "${packageName}". ¿Me dan más detalles?`;
+};
+
+/**
+ * Crea mensaje para sponsor custom
+ * @returns {string} Mensaje formateado
+ */
+export const createSponsorCustomMessage = () => {
+  return 'Hola! Quiero armar un paquete personalizado de sponsor. ¿Podemos hablar?';
+};
+
+/**
+ * Crea mensaje desde página de sponsors
+ * @param {string} businessName - Nombre del negocio (opcional)
+ * @returns {string} Mensaje formateado
+ */
+export const createSponsorContactMessage = (businessName = '') => {
+  if (businessName) {
+    return `Hola! Soy de ${businessName}. Quiero info sobre ser sponsor de Tercer Tiempo FC.`;
+  }
+  return 'Hola! Mi negocio quiere ser sponsor. ¿Me dan más información?';
 };
 
 /**

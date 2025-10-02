@@ -1,7 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Sponsors.css';
 
 const Sponsors = () => {
+  const navigate = useNavigate();
+
   const sponsors = [
     {
       id: 1,
@@ -278,15 +281,14 @@ const Sponsors = () => {
                 <strong>Dale que va.</strong> Hablemos sin compromiso y armamos un plan a medida.
                 Win-win para todos.
               </p>
-              <a
-                href="https://wa.me/5493512345678?text=Hola!%20Quiero%20info%20para%20ser%20sponsor%20de%20Tercer%20Tiempo%20FC.%20Tengo%20un%20negocio%20y%20me%20interesa%20bancarlos."
+              <button
                 className="btn btn-gold btn-lg become-sponsor-btn"
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => navigate('/bancanos')}
+                type="button"
               >
-                <span>📱</span>
-                ¡Hablemos por WhatsApp!
-              </a>
+                <span>🤝</span>
+                Ver Paquetes y Precios
+              </button>
               <p className="cta-subtext">Respuesta en menos de 24 horas · Sin letra chica</p>
             </div>
           </div>

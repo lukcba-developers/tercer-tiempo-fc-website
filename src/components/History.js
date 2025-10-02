@@ -5,37 +5,37 @@ const History = () => {
   const milestones = [
     {
       year: 'Enero 2025',
-      title: 'El Asado del Miércoles',
+      title: 'El Asado Que Cambió Todo',
       description:
-        "Todo arrancó en un asado random un miércoles en Despeñaderos. Entre el vino y el chori, alguien tiró: '¿Y si armamos un equipo?'. Y acá estamos, che.",
-      icon: '🥩',
+        "El Toti armó un asado random con 5 pibes. Entre el vino y el chori, nació la idea: '¿Y si armamos un equipo de verdad, che?'. Nadie imaginaba que 8 meses después seríamos más de 50.",
+      icon: '🔥',
     },
     {
       year: 'Febrero 2025',
-      title: 'El Grupo de WhatsApp',
+      title: 'Nace "Los Pibes FC"',
       description:
-        "Se armó el grupo 'Los Pibes FC' (después lo cambiamos como 10 veces). De 8 pasamos a 20 en dos semanas. La cosa se puso seria.",
-      icon: '📱',
+        'Se armó el grupo de WhatsApp. De 8 pasamos a 20 en dos semanas. La cosa se puso seria: había que conseguir cancha, remeras y un nombre definitivo (lo cambiamos 10 veces).',
+      icon: '💪',
     },
     {
       year: 'Marzo 2025',
       title: 'La Primera Cancha',
       description:
-        'Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados.',
-      icon: '🏟️',
+        'Conseguimos turno los domingos en una cancha de Despeñaderos. Desde entonces, es sagrado: llueva, truene o haga 40 grados. El fútbol de los domingos es innegociable.',
+      icon: '⚽',
     },
     {
       year: 'Junio 2025',
-      title: 'Crece la Banda',
+      title: '¡Somos Más de 15!',
       description:
-        'Ya somos más de 15 locos. El asado post-partido se volvió tradición y cada vez viene más gente a bancarnos.',
-      icon: '👥',
+        'La banda crece sin parar. El asado post-partido se vuelve tradición. Empiezan a llegar los primeros sponsors locales. Ya no somos solo un grupo, somos un club de verdad.',
+      icon: '🎯',
     },
     {
       year: 'Agosto 2025',
-      title: '3er Puesto en el Relámpago',
+      title: '3er Puesto en el Torneo',
       description:
-        '¡Salimos terceros en el Torneo Relámpago de Invierno! Perdimos en semis por penales, pero la fiesta fue como si hubiéramos salido campeones.',
+        '¡Salimos terceros en el Torneo Relámpago de Invierno! Perdimos en semis por penales, pero la fiesta duró 3 días. El fernet se acabó a las 6 AM. Inolvidable.',
       icon: '🏆',
     },
   ];
@@ -105,10 +105,20 @@ const History = () => {
   return (
     <section id="history" className="history section">
       <div className="container">
-        <h2 className="section-title">La Historia de los Pibes</h2>
-        <p className="section-subtitle">
-          Desde aquel miércoles del asado hasta hoy: la banda que no para de crecer
-        </p>
+        <h2 className="section-title">De 5 pibes con una pelota a 50+ locos que no paran</h2>
+
+        {/* Hook emocional - Intro storytelling */}
+        <div className="history-intro">
+          <p className="intro-text">
+            Un miércoles cualquiera de enero 2025, el Toti juntó 5 pibes en un asado random. Entre
+            el vino y el chorizo, alguien dijo:{' '}
+            <strong>"¿Y si armamos un equipo de verdad, che?"</strong>
+          </p>
+          <p className="intro-highlight">
+            Hoy somos más de 50. Ganamos una copa. Y no paramos de crecer.
+          </p>
+          <p className="intro-tagline">Esta es nuestra historia.</p>
+        </div>
 
         <div className="history-hero">
           <img
@@ -179,18 +189,25 @@ const History = () => {
           </div>
         </div>
 
-        <div className="history-cta">
-          <div className="cta-content">
-            <h3>¿Querés ser parte de la historia?</h3>
-            <p>Dale que va, siempre hay lugar para uno más en la banda</p>
+        {/* Cierre con proyección - Lo que viene */}
+        <div className="history-future">
+          <div className="future-content">
+            <h3 className="future-title">¿Lo Próximo?</h3>
+            <p className="future-description">
+              Un cuadro propio. Más fechas. Más risas. Más fernet.
+            </p>
+            <p className="future-question">¿Querés ser parte de lo que viene?</p>
           </div>
+        </div>
+
+        <div className="history-cta">
           <a
             href="https://wa.me/5493512345678?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
             className="btn btn-gold btn-lg"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ¡Escribinos por WhatsApp!
+            Unite a la Banda
           </a>
         </div>
       </div>

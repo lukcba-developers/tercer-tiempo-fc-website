@@ -2,9 +2,11 @@ import React, { useState, useCallback } from 'react';
 import { teamMembers, STATUS_BADGES, STAT_LABELS, teamStats } from '../data/team';
 import { useTeamFilters } from '../hooks';
 import PlayerCard from './Team/PlayerCard';
+import AccordionTeam from './Team/AccordionTeam';
 import './Team.css';
 
 const Team = () => {
+  const [viewMode, setViewMode] = useState('accordion'); // 'accordion' o 'grid'
   const [selectedPosition, setSelectedPosition] = useState('all');
 
   const positions = [
@@ -42,20 +44,42 @@ const Team = () => {
           </p>
         </div>
 
-        {/* Filtros por posición */}
-        <div className="position-filters">
-          {positions.map((position) => (
-            <button
-              key={position.code}
-              className={`filter-btn ${selectedPosition === position.code ? 'active' : ''}`}
-              onClick={() => handlePositionChange(position.code)}
-              aria-pressed={selectedPosition === position.code}
-              aria-label={`Filtrar por ${position.name}`}
-            >
-              {position.name}
-            </button>
-          ))}
+        {/* Toggle de vista */}
+        <div className="view-toggle">
+          <button
+            onClick={() => setViewMode('accordion')}
+            className={`toggle-btn ${viewMode === 'accordion' ? 'active' : ''}`}
+            aria-pressed={viewMode === 'accordion'}
+            aria-label="Vista por posición"
+          >
+            Por Posición
+          </button>
+          <button
+            onClick={() => setViewMode('grid')}
+            className={`toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
+            aria-pressed={viewMode === 'grid'}
+            aria-label="Vista en grilla"
+          >
+            Ver Todos
+          </button>
         </div>
+
+        {/* Filtros por posición - solo en modo grid */}
+        {viewMode === 'grid' && (
+          <div className="position-filters">
+            {positions.map((position) => (
+              <button
+                key={position.code}
+                className={`filter-btn ${selectedPosition === position.code ? 'active' : ''}`}
+                onClick={() => handlePositionChange(position.code)}
+                aria-pressed={selectedPosition === position.code}
+                aria-label={`Filtrar por ${position.name}`}
+              >
+                {position.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Estadísticas del plantel */}
         <div className="team-stats">
@@ -77,17 +101,25 @@ const Team = () => {
           </div>
         </div>
 
-        {/* Grilla de jugadores */}
-        <div className="team-grid">
-          {filteredMembers.map((member) => (
-            <PlayerCard
-              key={member.id}
-              member={member}
-              getStatusBadge={getStatusBadge}
-              getStatLabel={getStatLabel}
-            />
-          ))}
-        </div>
+        {/* Renderizado condicional según modo de vista */}
+        {viewMode === 'accordion' ? (
+          <AccordionTeam
+            members={teamMembers}
+            getStatusBadge={getStatusBadge}
+            getStatLabel={getStatLabel}
+          />
+        ) : (
+          <div className="team-grid">
+            {filteredMembers.map((member) => (
+              <PlayerCard
+                key={member.id}
+                member={member}
+                getStatusBadge={getStatusBadge}
+                getStatLabel={getStatLabel}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

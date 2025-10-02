@@ -1,0 +1,2437 @@
+# Análisis y Mejoras UI/UX - Tercer Tiempo FC
+
+## 📋 Índice
+1. [Resumen Ejecutivo](#resumen-ejecutivo)
+2. [Arquitectura de Información](#arquitectura-de-información)
+3. [Diseño Visual](#diseño-visual)
+4. [Experiencia de Usuario](#experiencia-de-usuario)
+5. [Contenido y Copy](#contenido-y-copy)
+6. [Conversión y CTAs](#conversión-y-ctas)
+7. [Performance y Accesibilidad](#performance-y-accesibilidad)
+8. [Implementación Técnica](#implementación-técnica)
+9. [Recomendaciones Prioritarias](#recomendaciones-prioritarias)
+
+---
+
+## 🎯 Resumen Ejecutivo
+
+### Objetivo Principal del Sitio
+**CAPTAR SPONSORS** - El sitio debe optimizarse para convertir visitantes en sponsors/colaboradores del club.
+
+**Fortalezas detectadas:**
+- Identidad visual fuerte y consistente (verde #2D5A3D, dorado #C5A23C)
+- Tono cordobés auténtico que conecta con la comunidad local
+- Stack técnico sólido (React 19.1.1, 95+ Lighthouse score)
+- Buen uso de elementos de gamificación (estadísticas, rankings)
+- Storytelling emocional ("la banda que no para de crecer")
+
+**Áreas críticas de mejora:**
+- **Prioridad 1**: CTAs dispersos - no hay un funnel claro hacia sponsors
+- **Prioridad 2**: Sección de jugadores muy extensa (scrolling excesivo)
+- **Prioridad 3**: Beneficios para sponsors poco visibles
+- Jerarquía de información poco clara
+- Contenido extenso que requiere escaneo más eficiente
+
+---
+
+## 🗺️ Arquitectura de Información
+
+### Problema 1: Navegación sin enfoque en sponsors
+
+**Estado actual:**
+```
+Inicio | La Banda | Calendario | Dale una Mano | Los que Bancan | Novedades | Hablemos | ¡SUMATE!
+```
+
+**Análisis del problema:**
+- El CTA "¡SUMATE!" puede confundirse con "unirse a jugar"
+- "Los que Bancan" está enterrado en el menú
+- No hay un path claro hacia sponsors
+
+**Recomendación:**
+```
+Inicio | El Club | Partidos | 🤝 Bancanos | Contacto
+```
+
+**Justificación:**
+- Reducir de 8 a 5 opciones (ley de Hick)
+- "🤝 Bancanos" con emoji hace evidente el objetivo de sponsors
+- "El Club" consolida: La Banda + Historia + Noticias
+- Priorizar visibilidad de sponsors en navegación principal
+- "Contacto" más claro que "Hablemos"
+
+### Problema 2: Sección "La Banda" demasiado extensa
+
+**Problema actual:**
+- 15+ jugadores listados uno debajo del otro
+- Scrolling excesivo (especialmente en mobile)
+- Usuario se cansa antes de llegar a sección de sponsors
+- Información de jugadores no es prioritaria para el objetivo principal
+
+**Solución: Sistema de Acordeón/Desplegable**
+
+**Implementación sugerida:**
+
+```jsx
+// Estructura visual propuesta
+┌─────────────────────────────────────────────┐
+│  ⚽ LA FORMACIÓN TITULAR                     │
+│  ─────────────────────────────────────────  │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  👤 Arqueros (1) ▼                  │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🛡️ Defensores (4) ▼                │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ⚡ Mediocampistas (6) ▼             │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🎯 Delanteros (4) ▼                 │   │
+│  └─────────────────────────────────────┘   │
+└─────────────────────────────────────────────┘
+
+// Al expandir "Arqueros"
+┌─────────────────────────────────────────────┐
+│  ┌─────────────────────────────────────┐   │
+│  │  👤 Arqueros (1) ▲                  │   │
+│  │  ───────────────────────────────────│   │
+│  │                                     │   │
+│  │  [Avatar] Fede "La Muralla"        │   │
+│  │           Arquero · 28 años         │   │
+│  │           145 atajadas | 8 vallas   │   │
+│  │           [Ver perfil]              │   │
+│  └─────────────────────────────────────┘   │
+└─────────────────────────────────────────────┘
+```
+
+**Beneficios:**
+- ✅ Reduce scroll de ~800vh a ~200vh
+- ✅ Mantiene toda la información accesible
+- ✅ Usuario llega más rápido a sección sponsors
+- ✅ Mejor UX en mobile (menos thumb fatigue)
+- ✅ Permite ver la estructura del equipo de un vistazo
+
+**Código de implementación (compatible con tu stack):**
+
+```jsx
+// components/Team/AccordionTeam.js
+import { useState } from 'react';
+import PropTypes from 'prop-types';
+import PlayerCard from './PlayerCard';
+import './AccordionTeam.css';
+
+const POSITION_EMOJIS = {
+  'Arquero': '👤',
+  'Defensor': '🛡️',
+  'Mediocampista': '⚡',
+  'Delantero': '🎯'
+};
+
+const AccordionTeam = ({ members }) => {
+  const [expandedPosition, setExpandedPosition] = useState(null);
+
+  // Agrupar por posición
+  const groupedMembers = members.reduce((acc, member) => {
+    const position = member.position;
+    if (!acc[position]) acc[position] = [];
+    acc[position].push(member);
+    return acc;
+  }, {});
+
+  const togglePosition = (position) => {
+    setExpandedPosition(expandedPosition === position ? null : position);
+  };
+
+  return (
+    <div className="accordion-team">
+      {Object.entries(groupedMembers).map(([position, players]) => (
+        <div 
+          key={position} 
+          className="accordion-section"
+        >
+          <button
+            className={`accordion-header ${expandedPosition === position ? 'active' : ''}`}
+            onClick={() => togglePosition(position)}
+            aria-expanded={expandedPosition === position}
+          >
+            <span className="position-label">
+              {POSITION_EMOJIS[position]} {position}s ({players.length})
+            </span>
+            <span className="accordion-icon">
+              {expandedPosition === position ? '▲' : '▼'}
+            </span>
+          </button>
+
+          {expandedPosition === position && (
+            <div className="accordion-content">
+              <div className="players-grid">
+                {players.map(player => (
+                  <PlayerCard key={player.id} member={player} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+AccordionTeam.propTypes = {
+  members: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number.isRequired,
+      position: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+};
+
+export default AccordionTeam;
+```
+
+```css
+/* AccordionTeam.css */
+.accordion-team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.accordion-section {
+  background: var(--fondo-cancha);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: transparent;
+  border: 2px solid var(--verde-medio);
+  border-radius: 12px;
+  color: var(--blanco);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accordion-header:hover {
+  background: var(--verde-medio);
+  border-color: var(--verde-claro);
+  transform: translateX(4px);
+}
+
+.accordion-header.active {
+  background: var(--verde-oscuro);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.position-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.accordion-icon {
+  font-size: var(--font-size-md);
+  transition: transform 0.2s ease;
+}
+
+.accordion-content {
+  padding: var(--spacing-md);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  .accordion-header {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-md);
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+**Integración en el componente Team existente:**
+
+```jsx
+// components/Team/Team.js - ACTUALIZADO
+import { useState } from 'react';
+import { teamMembers } from '../../data/team/teamMembers';
+import AccordionTeam from './AccordionTeam'; // NUEVO
+import useTeamFilters from '../../hooks/useTeamFilters';
+import './Team.css';
+
+const Team = () => {
+  const [viewMode, setViewMode] = useState('accordion'); // NUEVO: 'accordion' o 'grid'
+  const { filteredMembers, activeFilter, setActiveFilter } = useTeamFilters(teamMembers);
+
+  return (
+    <section id="equipo" className="team-section">
+      <h2>La Banda</h2>
+      
+      {/* Toggle de vista - OPCIONAL */}
+      <div className="view-toggle">
+        <button 
+          onClick={() => setViewMode('accordion')}
+          className={viewMode === 'accordion' ? 'active' : ''}
+        >
+          Por Posición
+        </button>
+        <button 
+          onClick={() => setViewMode('grid')}
+          className={viewMode === 'grid' ? 'active' : ''}
+        >
+          Ver Todos
+        </button>
+      </div>
+
+      {/* Renderizado condicional */}
+      {viewMode === 'accordion' ? (
+        <AccordionTeam members={filteredMembers} />
+      ) : (
+        // Tu componente de grid actual
+        <div className="team-grid">
+          {filteredMembers.map(member => (
+            <PlayerCard key={member.id} member={member} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default Team;
+```
+
+---
+
+## 🎨 Diseño Visual
+
+### Color y Contraste
+
+**Problema:** Verde neón (#CCFF00) sobre fondos oscuros causa fatiga visual
+
+**Soluciones:**
+
+1. **Jerarquía cromática:**
+```css
+/* Primario - Usar solo para CTAs y elementos clave */
+--primary: #CCFF00;
+
+/* Secundario - Para textos destacados */
+--primary-soft: #E5FF66;
+
+/* Terciario - Para backgrounds y áreas grandes */
+--primary-dim: rgba(204, 255, 0, 0.1);
+
+/* Fondos */
+--bg-dark: #1A2F1A;
+--bg-medium: #2D4A2D;
+```
+
+2. **Aplicación estratégica:**
+   - Verde brillante: Solo botones primarios y elementos interactivos
+   - Títulos principales: Verde atenuado (#E5FF66)
+   - Backgrounds: Verde muy tenue con opacidad
+
+**Ejemplo de tarjeta mejorada:**
+```
+┌─────────────────────────┐
+│  [Ícono en blanco]      │
+│                         │
+│  JUAN "EL PROFE"        │ ← Blanco
+│  Mediocampista          │ ← Verde suave
+│                         │
+│  Stats en gris claro    │
+│  [CTA en verde neón]    │ ← Único elemento brillante
+└─────────────────────────┘
+```
+
+### Tipografía
+
+**Problema:** Mezcla de estilos inconsistente
+
+**Sistema tipográfico propuesto:**
+
+```css
+/* Display (títulos principales) */
+font-family: 'Bebas Neue', sans-serif;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+
+/* Headings (subtítulos) */
+font-family: 'Montserrat', sans-serif;
+font-weight: 600;
+
+/* Body (textos) */
+font-family: 'Inter', sans-serif;
+font-weight: 400;
+line-height: 1.6;
+
+/* Escala modular */
+H1: 48px / 56px (mobile / desktop)
+H2: 36px / 40px
+H3: 24px / 28px
+Body: 16px / 18px
+Small: 14px
+```
+
+**Aplicación:**
+- Títulos grandes: Bebas Neue (impacto deportivo)
+- Subtítulos: Montserrat (legibilidad mejorada)
+- Cuerpo de texto: Inter (óptima para lectura)
+
+### Espaciado y Ritmo Visual
+
+**Problema:** Elementos muy pegados, sensación de claustrofobia
+
+**Sistema de espaciado:**
+```css
+--space-xs: 8px;   /* Entre elementos inline */
+--space-sm: 16px;  /* Padding interno */
+--space-md: 24px;  /* Entre componentes */
+--space-lg: 48px;  /* Entre secciones */
+--space-xl: 80px;  /* Secciones principales */
+```
+
+**Aplicar:**
+- Margen vertical entre secciones: mínimo 48px
+- Padding interno de cards: 24px
+- Espacio entre líneas de texto: 1.6-1.8
+
+### Componentes Visuales
+
+**Tarjetas de Jugadores - Rediseño:**
+
+**Antes:**
+- Borde verde neón saturado
+- Mucha información junta
+- Badge de estado poco legible
+
+**Después:**
+```
+┌─────────────────────────────────┐
+│                                 │ ← Más aire
+│        [Foto circular]          │
+│                                 │
+│    JUAN "EL PROFE" 🎓          │ ← Emoji significativo
+│    Mediocampista · 42 años     │ ← Info en línea
+│                                 │
+│    ┌─────────────────────┐    │
+│    │  Stats en grid 3x3  │    │ ← Organización clara
+│    └─────────────────────┘    │
+│                                 │
+│    "Motivador del equipo,      │ ← Quote destacada
+│     10 copas ganadas"          │
+│                                 │
+│    [VER PERFIL COMPLETO]       │ ← Un solo CTA
+│                                 │
+└─────────────────────────────────┘
+```
+
+---
+
+## 👤 Experiencia de Usuario
+
+### Homepage - Jerarquía de Contenido ACTUALIZADA
+
+**Objetivo principal:** Convertir visitantes en sponsors/colaboradores
+
+**Propuesta de secciones en orden de prioridad:**
+
+```
+1. HERO - Storytelling + CTA Sponsors
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Headline: "La banda que no para de crecer"
+   Subhead: "50+ locos, ∞ risas, puro fútbol amateur"
+   
+   ⚠️ CAMBIO IMPORTANTE:
+   CTA primario: "🤝 BANCÁ AL CLUB"
+   CTA secundario: "Conocenos mejor"
+   
+   [Eliminar cualquier CTA de "Unite a jugar"]
+
+2. PRUEBA SOCIAL INMEDIATA
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   "Ya nos bancan 12 sponsors locales"
+   [Logos de sponsors principales]
+   
+   Beneficio: Validación social inmediata
+
+3. ¿POR QUÉ BANCARNOS?
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [3 cards con beneficios para sponsors]
+   
+   🎯 Visibilidad Real
+   "Tu logo en nuestras remeras.
+   50+ personas lo ven cada domingo
+   + Redes sociales (1000+ seguidores)"
+   
+   🤝 Networking Local
+   "Conectá con otros comercios y
+   familias de Despeñaderos.
+   Eventos exclusivos para sponsors."
+   
+   💚 Impacto Comunitario
+   "Ayudás a mantener vivo el fútbol
+   amateur en el barrio. Los pibes
+   te lo van a agradecer."
+
+4. CIFRAS DE IMPACTO
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [Animación al scrollear]
+   
+   2025          50+           15
+   Desde que     Jugadores     Partidos
+   empezamos     activos       por mes
+
+5. PRÓXIMOS PARTIDOS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [Timeline horizontal scrolleable]
+   15 DIC | 22 DIC | 29 DIC
+   
+   Beneficio para sponsors:
+   "Tu marca presente en cada fecha"
+   
+   [Ver calendario completo]
+
+6. CRACK DE LA SEMANA
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [Card destacada con animación]
+   "Cada domingo destacamos a un jugador"
+   
+   🎯 Para sponsors:
+   "Tu logo aparece en estas publicaciones
+   que compartimos en redes"
+
+7. LA BANDA (COMPACTA)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   "Conocé a los 15 locos que se ponen 
+   la remera (con tu logo) cada domingo"
+   
+   [Acordeón por posición] ← NUEVO
+   
+   [Ver toda la formación]
+
+8. SPONSORS QUE NOS BANCAN
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [Grid de logos con testimonios]
+   
+   📣 Testimonio destacado:
+   "Desde que bancamos al Tercer Tiempo,
+   vienen más clientes los domingos al bar"
+   - Bar El Colo, Sponsor desde 2025
+
+9. CALL TO ACTION SPONSORS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   [Sección destacada con fondo verde]
+   
+   "¿Querés que tu negocio sea parte
+   de esta historia?"
+   
+   [VER PAQUETES DE SPONSOR] ← CTA principal
+   [HABLEMOS POR WHATSAPP] ← CTA secundario
+
+10. FOOTER
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    [Links, redes, ubicación]
+```
+
+**Cambios principales respecto a versión anterior:**
+- ✅ Hero enfocado en sponsors (no en "Unite a jugar")
+- ✅ Sección "Por qué bancarnos" nueva
+- ✅ Prueba social de sponsors al principio
+- ✅ La Banda en formato compacto (acordeón)
+- ✅ Doble CTA para sponsors (paquetes + WhatsApp)
+- ✅ Eliminar cualquier CTA de captación de jugadores
+
+### Sección "Los que Bancan" - Sponsors Showcase REDISEÑADA
+
+**Problema actual:**
+- Sponsors tienen poca visibilidad
+- No hay información de beneficios
+- Falta call-to-action claro
+- No hay prueba social (testimonios)
+
+**Mejora: Hub de Sponsors con 3 subsecciones**
+
+**1. SPONSORS PRINCIPALES (arriba de la página)**
+
+```
+┌────────────────────────────────────────────────┐
+│  🏆 LOS GRANDES DE SIEMPRE                     │
+│  ────────────────────────────────────────────  │
+│                                                │
+│  Estos son los sponsors que hacen posible      │
+│  el asado, la cancha y las remeras cada        │
+│  domingo. Sin ellos, esto no sería lo mismo.  │
+│                                                │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐    │
+│  │ [LOGO    │  │ [LOGO    │  │ [LOGO    │    │
+│  │  BAR EL  │  │ PARRILLA │  │ DEPORTES │    │
+│  │  COLO]   │  │ DON LUIS]│  │ CÓRDOBA] │    │
+│  │          │  │          │  │          │    │
+│  │ "Donde   │  │ "El asado│  │ "Nos banca│   │
+│  │ arrancó  │  │ post-    │  │ con equi- │   │
+│  │ todo"    │  │ partido" │  │ pamiento" │   │
+│  └──────────┘  └──────────┘  └──────────┘    │
+│                                                │
+│  [+ 9 sponsors más]                            │
+│                                                │
+│  💬 "Desde que bancamos al Tercer Tiempo,     │
+│      vienen más clientes los domingos"        │
+│      - Jorge, dueño de Bar El Colo            │
+└────────────────────────────────────────────────┘
+```
+
+**2. COLABORADORES DE CORAZÓN (medio)**
+
+```
+┌────────────────────────────────────────────────┐
+│  🤝 LOS COLABORADORES DE CORAZÓN               │
+│  ────────────────────────────────────────────  │
+│                                                │
+│  No les interesa la visibilidad, che. Estos   │
+│  bancan porque les gusta ver a los pibes      │
+│  jugando cada domingo.                         │
+│                                                │
+│  [Grid de 6 logos más pequeños]               │
+│  • Ferretería El Martillo                     │
+│  • Farmacia San Martín                        │
+│  • Kiosco La Esquina                          │
+│  • Taller Mecánico "El Checo"                 │
+│  • Peluquería "El Tigre"                      │
+│  • [+ 1 más]                                  │
+└────────────────────────────────────────────────┘
+```
+
+**3. ¿QUERÉS SER SPONSOR? (CTA section)**
+
+```
+┌────────────────────────────────────────────────┐
+│                                                │
+│  [Fondo verde #2D5A3D con textura de cancha] │
+│                                                │
+│  ¿QUERÉS QUE TU NEGOCIO SEA PARTE             │
+│  DE ESTA HISTORIA?                             │
+│                                                │
+│  No vendemos humo, che. Te ofrecemos          │
+│  visibilidad REAL con la comunidad de         │
+│  Despeñaderos. 50+ familias cada domingo.     │
+│                                                │
+│  ┌─────────────────┬─────────────────┐        │
+│  │ ✅ Tu logo en    │ ✅ Menciones en │        │
+│  │    remeras       │    redes        │        │
+│  ├─────────────────┼─────────────────┤        │
+│  │ ✅ Presencia en  │ ✅ Networking   │        │
+│  │    eventos       │    local        │        │
+│  └─────────────────┴─────────────────┘        │
+│                                                │
+│  [VER PAQUETES Y PRECIOS] ← Dorado #C5A23C    │
+│                                                │
+│  [HABLEMOS POR WHATSAPP] ← Verde outline      │
+│                                                │
+└────────────────────────────────────────────────┘
+```
+
+**Código de implementación:**
+
+```jsx
+// components/Sponsors/SponsorsShowcase.js
+import { sponsors } from '../../data/sponsors/sponsors';
+import SponsorCard from './SponsorCard';
+import SponsorTestimonial from './SponsorTestimonial';
+import Button from '../common/Button/Button';
+import { generateWhatsAppLink } from '../../utils/whatsapp';
+import './SponsorsShowcase.css';
+
+const SponsorsShowcase = () => {
+  // Separar sponsors por tipo
+  const mainSponsors = sponsors.filter(s => s.type === 'principal');
+  const colaboradores = sponsors.filter(s => s.type === 'colaborador');
+  const destacadoTestimonio = sponsors.find(s => s.testimonial);
+
+  const handleContactClick = () => {
+    const message = "Hola! Me interesa ser sponsor de Tercer Tiempo FC. ¿Me pueden dar más info?";
+    const whatsappLink = generateWhatsAppLink('+5493514603456', message);
+    window.open(whatsappLink, '_blank');
+  };
+
+  return (
+    <section id="sponsors" className="sponsors-showcase">
+      
+      {/* Sección 1: Sponsors Principales */}
+      <div className="main-sponsors">
+        <div className="section-header">
+          <span className="emoji">🏆</span>
+          <h2>Los Grandes de Siempre</h2>
+        </div>
+        
+        <p className="sponsors-intro">
+          Estos son los sponsors que hacen posible el asado, la cancha 
+          y las remeras cada domingo. Sin ellos, esto no sería lo mismo, che.
+        </p>
+
+        <div className="sponsors-grid-main">
+          {mainSponsors.map(sponsor => (
+            <SponsorCard key={sponsor.id} sponsor={sponsor} featured={true} />
+          ))}
+        </div>
+
+        {destacadoTestimonio && (
+          <SponsorTestimonial sponsor={destacadoTestimonio} />
+        )}
+      </div>
+
+      {/* Sección 2: Colaboradores */}
+      <div className="colaboradores">
+        <div className="section-header">
+          <span className="emoji">🤝</span>
+          <h2>Los Colaboradores de Corazón</h2>
+        </div>
+        
+        <p className="colaboradores-intro">
+          No les interesa la visibilidad, che. Estos bancan porque 
+          les gusta ver a los pibes jugando cada domingo.
+        </p>
+
+        <div className="sponsors-grid-small">
+          {colaboradores.map(sponsor => (
+            <SponsorCard key={sponsor.id} sponsor={sponsor} compact={true} />
+          ))}
+        </div>
+      </div>
+
+      {/* Sección 3: CTA Sponsors */}
+      <div className="sponsors-cta-section">
+        <div className="cta-content">
+          <h2>¿Querés que tu negocio sea parte de esta historia?</h2>
+          
+          <p className="cta-description">
+            No vendemos humo, che. Te ofrecemos visibilidad REAL 
+            con la comunidad de Despeñaderos. 50+ familias cada domingo.
+          </p>
+
+          <div className="benefits-grid">
+            <div className="benefit-item">
+              <span>✅</span>
+              <p>Tu logo en remeras</p>
+            </div>
+            <div className="benefit-item">
+              <span>✅</span>
+              <p>Menciones en redes</p>
+            </div>
+            <div className="benefit-item">
+              <span>✅</span>
+              <p>Presencia en eventos</p>
+            </div>
+            <div className="benefit-item">
+              <span>✅</span>
+              <p>Networking local</p>
+            </div>
+          </div>
+
+          <div className="cta-buttons">
+            <Button 
+              variant="gold" 
+              onClick={() => window.location.hash = '#paquetes'}
+            >
+              Ver Paquetes y Precios
+            </Button>
+            
+            <Button 
+              variant="outline" 
+              onClick={handleContactClick}
+            >
+              Hablemos por WhatsApp
+            </Button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  );
+};
+
+export default SponsorsShowcase;
+```
+
+```css
+/* SponsorsShowcase.css */
+.sponsors-showcase {
+  padding: var(--spacing-xl) var(--spacing-md);
+  background: var(--gris-claro);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.section-header .emoji {
+  font-size: 2.5rem;
+}
+
+.sponsors-intro,
+.colaboradores-intro {
+  font-size: var(--font-size-md);
+  color: var(--gris-oscuro);
+  max-width: 800px;
+  margin: 0 auto var(--spacing-xl) auto;
+  text-align: center;
+}
+
+/* Grid de sponsors principales */
+.sponsors-grid-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Grid de colaboradores (más compacto) */
+.sponsors-grid-small {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* CTA Section para sponsors */
+.sponsors-cta-section {
+  background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  border-radius: 16px;
+  margin-top: var(--spacing-xxl);
+  text-align: center;
+  color: var(--blanco);
+}
+
+.cta-content h2 {
+  font-size: var(--font-size-xxl);
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+.cta-description {
+  font-size: var(--font-size-lg);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xl) auto;
+  opacity: 0.95;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  max-width: 900px;
+  margin: 0 auto var(--spacing-xl) auto;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.benefit-item span {
+  font-size: 1.5rem;
+}
+
+.benefit-item p {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sponsors-grid-main {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsors-grid-small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+}
+```
+
+### Calendario de Partidos
+
+**Problema:**
+- Vista confusa entre "los que vienen" y "cómo nos fue"
+- Tabs poco visibles
+
+**Mejora:**
+
+**Toggle prominente:**
+```
+┌─────────────────────────────────┐
+│  [PRÓXIMOS]     [RESULTADOS]    │ ← Toggle grande
+└─────────────────────────────────┘
+
+Estado: Próximos (default)
+
+┌───────────────────────────────────────────┐
+│  ⏰ EN 5 DÍAS                             │
+│                                           │
+│  📅 Domingo 15 Diciembre · 20:00         │
+│                                           │
+│  🏟️ Liga del Potrero                     │
+│  📍 Nuestro Potrero, Despeñaderos        │
+│                                           │
+│  TERCER TIEMPO FC  vs  Los Pibes del Barrio
+│                                           │
+│  [COMPRAR ENTRADA] [VER DETALLES]        │
+└───────────────────────────────────────────┘
+
+[2 partidos más...]
+
+[VER TODO EL CALENDARIO]
+```
+
+**Detalle de partido:**
+```
+[Breadcrumb: Inicio > Calendario > 15 DIC vs Los Pibes]
+
+┌─────────────────────────────────────┐
+│  DOMINGO 15 DICIEMBRE 2024          │
+│  Cancha: Nuestro Potrero            │
+│  Hora: 20:00hs                      │
+│                                     │
+│  ┌─────────────┬─────────────┐     │
+│  │  TERCER     │     LOS     │     │
+│  │  TIEMPO     │    PIBES    │     │
+│  │             │             │     │
+│  │   [Logo]    │   [Logo]    │     │
+│  └─────────────┴─────────────┘     │
+│                                     │
+│  💰 ENTRADAS                        │
+│  General: $2.500                    │
+│  Socios: GRATIS                     │
+│                                     │
+│  [COMPRAR ENTRADA]                  │
+│                                     │
+│  📋 FORMACIÓN CONFIRMADA            │
+│  [11 jugadores con nombres]         │
+│                                     │
+│  🗺️ CÓMO LLEGAR                     │
+│  [Mapa embebido]                    │
+└─────────────────────────────────────┘
+```
+
+### Página "Bancanos" - Paquetes de Sponsors REDISEÑADO
+
+**Problema de la versión "Dale una Mano":**
+- Enfocado en membresías individuales
+- No comunica beneficios comerciales
+- Falta información de ROI para negocios
+- Pricing confuso
+
+**Nueva estructura: "🤝 Bancá al Club"**
+
+```
+┌─────────────────────────────────────────────────┐
+│  [Hero Section]                                 │
+│                                                 │
+│  SUMÁ TU NEGOCIO A LA BANDA                     │
+│                                                 │
+│  Visibilidad real con familias de Despeñaderos. │
+│  50+ personas cada domingo. Eventos mensuales.  │
+│  Tu logo en remeras, redes y cancha.            │
+│                                                 │
+│  📞 Llamá o escribinos: +54 351 460 3456        │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  ELEGÍ TU PAQUETE                               │
+│  ─────────────────────────────────────────────  │
+│                                                 │
+│  ┌─────────────┬─────────────┬─────────────┐   │
+│  │ COLABORADOR │ SPONSOR     │ SPONSOR     │   │
+│  │             │ OFICIAL     │ PRINCIPAL   │   │
+│  │             │             │   🔥 POPULAR│   │
+│  ├─────────────┼─────────────┼─────────────┤   │
+│  │ $10.000     │ $25.000     │ $50.000     │   │
+│  │ por año     │ por año     │ por año     │   │
+│  ├─────────────┼─────────────┼─────────────┤   │
+│  │             │             │             │   │
+│  │ ✅ Logo en   │ ✅ Todo lo   │ ✅ Todo lo   │   │
+│  │    sitio web│    anterior │    anterior │   │
+│  │             │             │             │   │
+│  │ ✅ Mención   │ ✅ Logo en   │ ✅ Logo GRANDE│  │
+│  │    en redes │    remeras  │    remeras  │   │
+│  │             │    (pequeño)│    (pecho)  │   │
+│  │             │             │             │   │
+│  │             │ ✅ Menciones │ ✅ Placa en  │   │
+│  │             │    posts    │    cancha   │   │
+│  │             │             │             │   │
+│  │             │ ✅ Invitación│ ✅ Stand en  │   │
+│  │             │    eventos  │    eventos  │   │
+│  │             │             │             │   │
+│  │             │             │ ✅ Banner en │   │
+│  │             │             │    cancha   │   │
+│  │             │             │             │   │
+│  │             │             │ ✅ Promoción │   │
+│  │             │             │    exclusiva│   │
+│  │             │             │    redes    │   │
+│  │             │             │             │   │
+│  ├─────────────┼─────────────┼─────────────┤   │
+│  │[CONTACTAR]  │[CONTACTAR]  │[CONTACTAR]  │   │
+│  └─────────────┴─────────────┴─────────────┘   │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  💬 TESTIMONIOS DE SPONSORS                     │
+│  ─────────────────────────────────────────────  │
+│                                                 │
+│  "Desde que bancamos al Tercer Tiempo,          │
+│   vienen más clientes los domingos al bar.      │
+│   La gente del barrio valora que apoyemos       │
+│   al fútbol local."                             │
+│   - Jorge, Bar El Colo                          │
+│                                                 │
+│  "Nos recomendó un amigo del club y la verdad   │
+│   que vale la pena. Conseguimos varios clientes │
+│   nuevos de Despeñaderos."                      │
+│   - Martín, Deportes Córdoba                    │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  📊 LO QUE OFRECEMOS (ALCANCE REAL)             │
+│  ─────────────────────────────────────────────  │
+│                                                 │
+│  50+                15                1,000+    │
+│  Personas cada      Partidos         Seguidores │
+│  domingo            por mes          en redes   │
+│                                                 │
+│  ⚽ Cada domingo hay partido                     │
+│  📱 Compartimos en Instagram, Facebook, YouTube │
+│  🎉 Eventos especiales: asados, torneos         │
+│  🏘️  Comunidad de Despeñaderos y alrededores    │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  🤔 PREGUNTAS FRECUENTES                        │
+│  ─────────────────────────────────────────────  │
+│                                                 │
+│  ¿Cuánto dura el sponsoreo?                     │
+│  └─ 1 año renovable. Podés cancelar cuando      │
+│     quieras, te devolvemos la parte proporcional│
+│                                                 │
+│  ¿Cómo aparece mi logo?                         │
+│  └─ Dependiendo del paquete: sitio web, remeras,│
+│     banners en cancha, redes sociales           │
+│                                                 │
+│  ¿Puedo ser sponsor si no soy de Despeñaderos? │
+│  └─ ¡Obvio! Mientras te cope bancarnos, sos     │
+│     bienvenido, che                             │
+│                                                 │
+│  ¿Hay contrato?                                 │
+│  └─ Sí, hacemos un acuerdo simple para que      │
+│     quede todo claro                            │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  📞 ¿LISTO PARA SUMAR TU NEGOCIO?               │
+│  ─────────────────────────────────────────────  │
+│                                                 │
+│  Hablemos sin compromiso. Te explicamos todo    │
+│  y armamos algo que le sirva a tu negocio.      │
+│                                                 │
+│  [HABLEMOS POR WHATSAPP] ← Verde grande         │
+│                                                 │
+│  [MANDAR EMAIL] ← Outline                       │
+│                                                 │
+│  +54 351 460 3456                               │
+│  contacto@tercertiempofc.com.ar                 │
+└─────────────────────────────────────────────────┘
+```
+
+**Implementación código:**
+
+```jsx
+// pages/Bancanos.js
+import { useState } from 'react';
+import Button from '../components/common/Button/Button';
+import Card from '../components/common/Card/Card';
+import { generateWhatsAppLink } from '../utils/whatsapp';
+import { CONTACT_INFO } from '../config/constants';
+import './Bancanos.css';
+
+const SPONSOR_PACKAGES = [
+  {
+    id: 'colaborador',
+    name: 'Colaborador',
+    price: '$10.000',
+    period: 'por año',
+    benefits: [
+      'Logo en sitio web',
+      'Mención en redes sociales',
+    ],
+    popular: false,
+  },
+  {
+    id: 'oficial',
+    name: 'Sponsor Oficial',
+    price: '$25.000',
+    period: 'por año',
+    benefits: [
+      'Todo lo anterior',
+      'Logo en remeras (pequeño)',
+      'Menciones en posts',
+      'Invitación a eventos',
+    ],
+    popular: false,
+  },
+  {
+    id: 'principal',
+    name: 'Sponsor Principal',
+    price: '$50.000',
+    period: 'por año',
+    benefits: [
+      'Todo lo anterior',
+      'Logo GRANDE en remeras (pecho)',
+      'Placa en cancha',
+      'Stand en eventos',
+      'Banner en cancha',
+      'Promoción exclusiva en redes',
+    ],
+    popular: true,
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    id: 1,
+    text: 'Desde que bancamos al Tercer Tiempo, vienen más clientes los domingos al bar. La gente del barrio valora que apoyemos al fútbol local.',
+    author: 'Jorge',
+    business: 'Bar El Colo',
+  },
+  {
+    id: 2,
+    text: 'Nos recomendó un amigo del club y la verdad que vale la pena. Conseguimos varios clientes nuevos de Despeñaderos.',
+    author: 'Martín',
+    business: 'Deportes Córdoba',
+  },
+];
+
+const FAQS = [
+  {
+    question: '¿Cuánto dura el sponsoreo?',
+    answer: '1 año renovable. Podés cancelar cuando quieras, te devolvemos la parte proporcional.',
+  },
+  {
+    question: '¿Cómo aparece mi logo?',
+    answer: 'Dependiendo del paquete: sitio web, remeras, banners en cancha, redes sociales.',
+  },
+  {
+    question: '¿Puedo ser sponsor si no soy de Despeñaderos?',
+    answer: '¡Obvio! Mientras te cope bancarnos, sos bienvenido, che.',
+  },
+  {
+    question: '¿Hay contrato?',
+    answer: 'Sí, hacemos un acuerdo simple para que quede todo claro.',
+  },
+];
+
+const Bancanos = () => {
+  const [expandedFaq, setExpandedFaq] = useState(null);
+
+  const handleWhatsAppClick = (packageName) => {
+    const message = `Hola! Me interesa el paquete "${packageName}" para ser sponsor de Tercer Tiempo FC. ¿Me pueden dar más info?`;
+    const link = generateWhatsAppLink(CONTACT_INFO.WHATSAPP, message);
+    window.open(link, '_blank');
+  };
+
+  const toggleFaq = (index) => {
+    setExpandedFaq(expandedFaq === index ? null : index);
+  };
+
+  return (
+    <div className="bancanos-page">
+      
+      {/* Hero */}
+      <section className="bancanos-hero">
+        <h1>Sumá tu Negocio a la Banda</h1>
+        <p className="hero-description">
+          Visibilidad real con familias de Despeñaderos.
+          50+ personas cada domingo. Eventos mensuales.
+          Tu logo en remeras, redes y cancha.
+        </p>
+        <div className="hero-contact">
+          📞 Llamá o escribinos: <strong>{CONTACT_INFO.PHONE}</strong>
+        </div>
+      </section>
+
+      {/* Paquetes */}
+      <section className="sponsor-packages">
+        <h2>Elegí tu Paquete</h2>
+        
+        <div className="packages-grid">
+          {SPONSOR_PACKAGES.map(pkg => (
+            <Card key={pkg.id} className={`package-card ${pkg.popular ? 'popular' : ''}`}>
+              {pkg.popular && <div className="popular-badge">🔥 Popular</div>}
+              
+              <h3>{pkg.name}</h3>
+              
+              <div className="package-price">
+                <span className="price">{pkg.price}</span>
+                <span className="period">{pkg.period}</span>
+              </div>
+
+              <ul className="benefits-list">
+                {pkg.benefits.map((benefit, idx) => (
+                  <li key={idx}>
+                    <span className="check">✅</span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+
+              <Button 
+                variant={pkg.popular ? 'gold' : 'primary'}
+                onClick={() => handleWhatsAppClick(pkg.name)}
+                fullWidth
+              >
+                Contactar
+              </Button>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonios */}
+      <section className="testimonials-section">
+        <h2>💬 Testimonios de Sponsors</h2>
+        
+        <div className="testimonials-grid">
+          {TESTIMONIALS.map(testimonial => (
+            <Card key={testimonial.id} className="testimonial-card">
+              <p className="testimonial-text">"{testimonial.text}"</p>
+              <p className="testimonial-author">
+                - {testimonial.author}, <strong>{testimonial.business}</strong>
+              </p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Alcance */}
+      <section className="reach-section">
+        <h2>📊 Lo que Ofrecemos (Alcance Real)</h2>
+        
+        <div className="stats-grid">
+          <div className="stat-item">
+            <span className="stat-number">50+</span>
+            <span className="stat-label">Personas cada domingo</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">15</span>
+            <span className="stat-label">Partidos por mes</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">1,000+</span>
+            <span className="stat-label">Seguidores en redes</span>
+          </div>
+        </div>
+
+        <ul className="reach-details">
+          <li>⚽ Cada domingo hay partido</li>
+          <li>📱 Compartimos en Instagram, Facebook, YouTube</li>
+          <li>🎉 Eventos especiales: asados, torneos</li>
+          <li>🏘️ Comunidad de Despeñaderos y alrededores</li>
+        </ul>
+      </section>
+
+      {/* FAQs */}
+      <section className="faqs-section">
+        <h2>🤔 Preguntas Frecuentes</h2>
+        
+        <div className="faqs-list">
+          {FAQS.map((faq, index) => (
+            <div key={index} className="faq-item">
+              <button 
+                className="faq-question"
+                onClick={() => toggleFaq(index)}
+              >
+                {faq.question}
+                <span>{expandedFaq === index ? '▲' : '▼'}</span>
+              </button>
+              
+              {expandedFaq === index && (
+                <div className="faq-answer">
+                  {faq.answer}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Final */}
+      <section className="final-cta">
+        <h2>📞 ¿Listo para Sumar tu Negocio?</h2>
+        <p>
+          Hablemos sin compromiso. Te explicamos todo
+          y armamos algo que le sirva a tu negocio.
+        </p>
+
+        <div className="cta-buttons">
+          <Button 
+            variant="primary"
+            size="large"
+            onClick={() => handleWhatsAppClick('Paquete Personalizado')}
+          >
+            Hablemos por WhatsApp
+          </Button>
+
+          <Button 
+            variant="outline"
+            size="large"
+            onClick={() => window.location.href = `mailto:${CONTACT_INFO.EMAIL}`}
+          >
+            Mandar Email
+          </Button>
+        </div>
+
+        <div className="contact-info">
+          <p>📞 {CONTACT_INFO.PHONE}</p>
+          <p>✉️ {CONTACT_INFO.EMAIL}</p>
+        </div>
+      </section>
+
+    </div>
+  );
+};
+
+export default Bancanos;
+```
+
+### Formularios
+
+**Problema:** Forms largos sin indicación de progreso
+
+**Mejora para form de contacto:**
+```
+┌─────────────────────────────────────┐
+│  📩 HABLEMOS                        │
+│                                     │
+│  Paso 1 de 3                        │
+│  ▓▓▓▓▓▓▓░░░░░░░░░░░░                │
+│                                     │
+│  ¿De qué querés hablar?             │
+│  ◯ Quiero sumarme al equipo         │
+│  ◯ Quiero sponsor/colaborar         │
+│  ◯ Consulta general                 │
+│  ◯ Propuesta comercial              │
+│                                     │
+│  [SIGUIENTE]                        │
+│                                     │
+│  O si preferís algo rápido:         │
+│  [WHATSAPP] [INSTAGRAM]             │
+└─────────────────────────────────────┘
+```
+
+---
+
+## ✍️ Contenido y Copy
+
+### Tono de Voz - Guía de Estilo
+
+**✅ HACER:**
+- Usar "che", "loco", "pibe" con moderación
+- Tutear siempre, nunca ustedear
+- Ser directo: "Unite" en vez de "Te invitamos a unirte"
+- Celebrar sin exagerar: "Metió 2 goles" > "¡IMPRESIONANTE! ¡INCREÍBLE!"
+- Incluir anécdotas reales y específicas
+
+**❌ EVITAR:**
+- Sobrecarga de jerga: "bancamos un monton", "re contra zarpado"
+- Cursilerías corporativas: "liderar el camino hacia la excelencia"
+- Emojis excesivos: "🔥⚽💪🏆✨" en cada frase
+- Promesas vacías: "la mejor experiencia futbolística"
+
+**Ejemplos de reescritura:**
+
+| ❌ Antes | ✅ Después |
+|---------|-----------|
+| "¡Súmate a esta increíble aventura deportiva!" | "Vení a jugar con nosotros los domingos" |
+| "Sponsoreá nuestro proyecto y sé parte del cambio" | "Ayudanos a pagar la cancha. A cambio, ponemos tu logo en las remeras" |
+| "El crack de la semana dio todo en el campo de juego" | "Matías metió 2 goles y salvó el partido" |
+| "Acá no importa si ganás o perdés" | "Jugamos para reírnos, pero obvio que queremos ganar" |
+
+### Headlines - Fórmula Mejorada
+
+**Principio:** CLARA + ESPECÍFICA + EMOTIVA
+
+**Ejemplos aplicados:**
+
+```
+❌ "Nuestra Historia"
+✅ "De 5 pibes con una pelota a 50+ locos que no paran"
+
+❌ "Los que nos bancan"
+✅ "Los sponsors que hacen posible el asado del domingo"
+
+❌ "Formación Actual"
+✅ "Los 15 que se ponen la remera cada fecha"
+
+❌ "¿Querés ser parte?"
+✅ "Unite: jugamos domingos a las 20hs en Despeñaderos"
+```
+
+### Sección "Nuestra Historia" - Storytelling
+
+**Problema:** Timeline lineal sin gancho emocional
+
+**Estructura narrativa mejorada:**
+
+```
+[INTRO - Hook emocional]
+━━━━━━━━━━━━━━━━━━━━━━━
+"Un miércoles cualquiera de enero 2025, 
+el Toti juntó 5 pibes en un asado random. 
+Entre el vino y el chorizo, alguien dijo: 
+'¿Y si armamos un equipo de verdad, che?'
+
+Hoy somos más de 50. Ganamos una copa. 
+Y no paramos de crecer.
+
+Esta es nuestra historia."
+
+[CUERPO - Momentos clave]
+━━━━━━━━━━━━━━━━━━━━━━━
+
+🔥 ENERO 2025 | EL ASADO QUE CAMBIÓ TODO
+[Mini-story + foto]
+
+💪 FEBRERO 2025 | NACE "LOS PIBES FC"
+[Mini-story + foto]
+
+⚽ MARZO 2025 | LA PRIMERA CANCHA
+[Mini-story + foto]
+
+🏆 JUNIO 2025 | ¡SOMOS MÁS DE 15!
+[Mini-story + foto]
+
+🎯 HOY | 3ER PUESTO EN EL TORNEO
+[Mini-story + foto]
+
+[CIERRE - Proyección]
+━━━━━━━━━━━━━━━━━━━━━━━
+"¿Lo próximo? Un cuadro propio. 
+Más fechas. Más risas. Más fernet.
+
+¿Querés ser parte de lo que viene?"
+
+[UNITE A LA BANDA]
+```
+
+### Perfiles de Jugadores - Copy Mejorado
+
+**Antes:**
+> "Juan es un gran jugador con mucha experiencia."
+
+**Después:**
+> "El Profe tiene 42, enseña educación física de día y da clases de táctica gratis después de cada partido. 1 copa ganada, 0 expulsiones, 100 puteadas."
+
+**Fórmula:**
+```
+[Apodo + contexto real] + [Dato curioso] + [Stats en tono casual] + [Fun fact inesperado]
+```
+
+**Más ejemplos:**
+
+```
+Fede "La Muralla"
+Arquero · 28 años
+
+Ataja todo lo que viene. En serio, TODO. 
+Atajó 30+ penales (contando los del picado). 
+Récord personal: 3 atajadas con el culo en un mismo partido.
+
+📊 145 atajadas | 8 vallas invictas | 12 penales
+⚡ Jugó en interiores de Talleres
+```
+
+```
+Pablo "El Negro"
+Goleador · 25 años
+
+Si la pelota entra al área, entra al arco. Simple.
+15 goles en 12 partidos. Celebra cada uno como si fuera 
+final del mundo (porque para él, lo es).
+
+📊 15 goles | 50+ festejos | 1 hat-trick final
+⚡ El único que desayuna ravioles antes de jugar
+```
+
+### Microcopy - Detalles que Importan
+
+**Botones:**
+```
+❌ "Enviar"          ✅ "Mandar mensaje"
+❌ "Registrarse"     ✅ "Unite a la banda"
+❌ "Más información" ✅ "Contame más"
+❌ "Descargar"       ✅ "Bajá el fixture"
+```
+
+**Estados vacíos:**
+```
+❌ "No hay resultados"
+✅ "Todavía no jugamos ningún partido este mes. 
+    El próximo es el domingo 15."
+```
+
+**Mensajes de error:**
+```
+❌ "Error 404"
+✅ "Esta página se fue de offside 🤷
+    [Volvé al inicio]"
+```
+
+**Loading states:**
+```
+❌ [spinner genérico]
+✅ "Cargando la formación..." ⚽
+```
+
+---
+
+## 🎯 Conversión y CTAs
+
+### Jerarquía de CTAs - ACTUALIZADA PARA SPONSORS
+
+**Problema:** CTAs actuales apuntan a "unirse a jugar"
+
+**Nueva priorización:**
+
+**CTA Primario (máximo 1 por viewport):**
+- **Objetivo**: Captar sponsors
+- Color: Dorado #C5A23C (premium feeling)
+- Tamaño: Grande (48-56px altura)
+- Ubicación: Centro de atención
+- **Texto**: "🤝 Bancá al Club" / "Quiero Sponsor" / "Ver Paquetes"
+
+**CTA Secundario (máximo 2 por viewport):**
+- **Objetivo**: WhatsApp directo (conversación)
+- Color: Verde outline #2D5A3D con hover sólido
+- Tamaño: Mediano (40-48px altura)
+- **Texto**: "Hablemos por WhatsApp" / "Consultar por WA"
+
+**CTA Terciario (sin límite):**
+- **Objetivo**: Navegación interna
+- Color: Link con underline
+- Tamaño: Small
+- Ejemplo: "Ver todos los sponsors →" / "Conocé más del club"
+
+**Aplicación en homepage (ACTUALIZADA):**
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[🤝 BANCÁ AL CLUB] ← Primario (dorado)
+[Conocé más]       ← Secundario (verde outline)
+
+⚠️ ELIMINAR: "Unite a jugar" / "Sumate"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN "POR QUÉ BANCARNOS"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[VER BENEFICIOS SPONSORS] ← Primario (dorado)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN PRÓXIMOS PARTIDOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+"Tu logo puede estar aquí cada fecha"
+Ver calendario completo → ← Terciario
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN SPONSORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[SER SPONSOR] ← Primario (dorado)
+[CONTACTAR]   ← Secundario (verde)
+```
+
+### WhatsApp - Integración OPTIMIZADA para Sponsors
+
+**Problema:** WhatsApp genérico sin contexto
+
+**Mejora:** Mensajes pre-cargados específicos para sponsors
+
+**Implementación actualizada:**
+
+```javascript
+// utils/whatsapp.js - ACTUALIZADO
+export const WHATSAPP_TEMPLATES = {
+  // ✅ PRIORIDAD 1: Sponsors
+  SPONSOR_GENERAL: "Hola! Me interesa ser sponsor de Tercer Tiempo FC. ¿Me pueden dar más info sobre los paquetes?",
+  
+  SPONSOR_COLABORADOR: "Hola! Me interesa el paquete Colaborador ($10k/año) para sponsor. ¿Hablamos?",
+  
+  SPONSOR_OFICIAL: "Hola! Me interesa el paquete Sponsor Oficial ($25k/año). ¿Me dan más detalles?",
+  
+  SPONSOR_PRINCIPAL: "Hola! Me interesa el paquete Sponsor Principal ($50k/año). Cuéntenme más!",
+  
+  SPONSOR_CUSTOM: "Hola! Quiero armar un paquete personalizado de sponsor. ¿Podemos hablar?",
+  
+  // ❌ ELIMINAR o bajar prioridad: Jugadores
+  // JUGADOR_NUEVO: "..." (ya no es objetivo)
+  
+  // ✅ Mantener: Consultas generales
+  CONTACTO_GENERAL: "Hola! Tengo una consulta sobre Tercer Tiempo FC",
+  
+  CONSULTA_PARTIDOS: "Hola! Consulta sobre los partidos y calendario",
+};
+
+// Mapeo por contexto de página
+export const getWhatsAppByPage = (page, extra = {}) => {
+  const baseNumber = '+5493514603456';
+  
+  const messageMap = {
+    '/bancanos': WHATSAPP_TEMPLATES.SPONSOR_GENERAL,
+    '/bancanos#colaborador': WHATSAPP_TEMPLATES.SPONSOR_COLABORADOR,
+    '/bancanos#oficial': WHATSAPP_TEMPLATES.SPONSOR_OFICIAL,
+    '/bancanos#principal': WHATSAPP_TEMPLATES.SPONSOR_PRINCIPAL,
+    '/sponsors': WHATSAPP_TEMPLATES.SPONSOR_GENERAL,
+    '/contacto': WHATSAPP_TEMPLATES.CONTACTO_GENERAL,
+    '/calendario': WHATSAPP_TEMPLATES.CONSULTA_PARTIDOS,
+    default: WHATSAPP_TEMPLATES.SPONSOR_GENERAL, // ← Default a sponsors!
+  };
+
+  const message = messageMap[page] || messageMap.default;
+  return generateWhatsAppLink(baseNumber, message);
+};
+```
+
+**Botón flotante actualizado:**
+
+```jsx
+// components/layout/FloatingWhatsApp.js
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getWhatsAppByPage } from '../../utils/whatsapp';
+import './FloatingWhatsApp.css';
+
+const FloatingWhatsApp = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    // Mostrar después de 3 segundos
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+      // Auto-mostrar tooltip la primera vez
+      setTimeout(() => setShowTooltip(true), 500);
+      setTimeout(() => setShowTooltip(false), 5000);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleClick = () => {
+    const whatsappLink = getWhatsAppByPage(location.pathname);
+    window.open(whatsappLink, '_blank');
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="floating-whatsapp">
+      <button
+        className="whatsapp-button"
+        onClick={handleClick}
+        onMouseEnter={() => setShowTooltip(true)}
+        onMouseLeave={() => setShowTooltip(false)}
+        aria-label="Contactar por WhatsApp"
+      >
+        <svg /* WhatsApp icon SVG */ />
+      </button>
+
+      {showTooltip && (
+        <div className="whatsapp-tooltip">
+          💬 ¿Querés ser sponsor?
+          <br />
+          ¡Hablemos!
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default FloatingWhatsApp;
+```
+
+### Funnel de Conversión - ACTUALIZADO
+
+**Funnel anterior (incorrecto):**
+```
+Homepage → Unite a jugar → Form → Conversión jugador ❌
+```
+
+**Nuevo funnel (correcto):**
+```
+AWARENESS
+↓
+Homepage → "Bancá al Club" CTA
+↓
+CONSIDERATION
+↓
+Página Bancanos (paquetes detallados)
+↓
+DECISION
+↓
+WhatsApp / Email → Conversación
+↓
+CONVERSION
+↓
+Sponsor confirmado ✅
+```
+
+**Micro-conversiones a trackear:**
+```javascript
+// Eventos de analytics
+const CONVERSION_EVENTS = {
+  // Alta prioridad
+  'cta_banca_club_click': 'Click en CTA principal sponsors',
+  'whatsapp_sponsor_click': 'Click WhatsApp desde Bancanos',
+  'paquete_view': 'Visualización de paquetes',
+  'paquete_contactar_click': 'Click en botón de paquete específico',
+  
+  // Media prioridad
+  'sponsor_section_scroll': 'Scroll hasta sección sponsors',
+  'testimonial_view': 'Visualización de testimonios',
+  'faq_sponsor_expand': 'Expansión de FAQ de sponsors',
+  
+  // Baja prioridad (navegación)
+  'team_view': 'Visualización de equipo',
+  'calendar_view': 'Visualización de calendario',
+};
+```
+
+### Reducción de Fricción - Sponsors
+
+**Problema:** Forms genéricos sin contexto
+
+**Solución: Pre-calificación simple**
+
+```jsx
+// Página Bancanos - CTA simple
+┌─────────────────────────────────────┐
+│  ¿LISTO PARA SER SPONSOR?           │
+│                                     │
+│  No forms complicados, che.         │
+│  Hablemos directamente.             │
+│                                     │
+│  [WHATSAPP] [EMAIL]                 │
+│                                     │
+│  O si preferís, dejanos tu contacto:│
+│                                     │
+│  Nombre del negocio: [______]       │
+│  WhatsApp: [______]                 │
+│  [ENVIAR]                           │
+│                                     │
+│  Te contactamos en menos de 24hs    │
+└─────────────────────────────────────┘
+```
+
+**Código:**
+
+```jsx
+// components/Sponsors/SponsorContactForm.js
+import { useState } from 'react';
+import Button from '../common/Button/Button';
+import { generateWhatsAppLink } from '../../utils/whatsapp';
+
+const SponsorContactForm = () => {
+  const [formData, setFormData] = useState({
+    businessName: '',
+    whatsapp: '',
+  });
+
+  const handleWhatsAppDirect = () => {
+    const message = "Hola! Quiero ser sponsor de Tercer Tiempo FC";
+    const link = generateWhatsAppLink('+5493514603456', message);
+    window.open(link, '_blank');
+  };
+
+  const handleEmailDirect = () => {
+    window.location.href = 'mailto:contacto@tercertiempofc.com.ar?subject=Consulta Sponsor';
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Aquí iría la lógica de envío
+    // Por ahora, redirigir a WhatsApp con info
+    const message = `Hola! Soy ${formData.businessName}. Quiero info sobre sponsors. Mi WhatsApp: ${formData.whatsapp}`;
+    const link = generateWhatsAppLink('+5493514603456', message);
+    window.open(link, '_blank');
+  };
+
+  return (
+    <div className="sponsor-contact-form">
+      <h3>¿Listo para Ser Sponsor?</h3>
+      <p className="form-intro">
+        No forms complicados, che. Hablemos directamente.
+      </p>
+
+      <div className="direct-contact-buttons">
+        <Button variant="primary" onClick={handleWhatsAppDirect}>
+          WhatsApp
+        </Button>
+        <Button variant="outline" onClick={handleEmailDirect}>
+          Email
+        </Button>
+      </div>
+
+      <div className="form-divider">
+        <span>O si preferís, dejanos tu contacto:</span>
+      </div>
+
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="businessName">Nombre del negocio</label>
+          <input
+            type="text"
+            id="businessName"
+            value={formData.businessName}
+            onChange={(e) => setFormData({...formData, businessName: e.target.value})}
+            placeholder="Ej: Bar El Colo"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="whatsapp">WhatsApp</label>
+          <input
+            type="tel"
+            id="whatsapp"
+            value={formData.whatsapp}
+            onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
+            placeholder="351 123 4567"
+            required
+          />
+        </div>
+
+        <Button type="submit" variant="gold" fullWidth>
+          Enviar
+        </Button>
+
+        <p className="form-footer">
+          Te contactamos en menos de 24hs
+        </p>
+      </form>
+    </div>
+  );
+};
+
+export default SponsorContactForm;
+```
+
+---
+
+## 📊 Implementación Técnica
+
+### Integración con Stack Actual
+
+Basado en `ESPECIFICACIONES_TECNICAS.md`, el proyecto usa:
+- **React 19.1.1** con React Router 7.9.3
+- **CSS Modules** + Custom Properties
+- **Context API** para estado global
+- **Custom Hooks** para lógica reutilizable
+
+### Componentes Nuevos a Crear
+
+```
+src/
+├── components/
+│   ├── Team/
+│   │   └── AccordionTeam.js          ← NUEVO
+│   │       └── AccordionTeam.css
+│   │
+│   ├── Sponsors/
+│   │   ├── SponsorsShowcase.js       ← NUEVO
+│   │   ├── SponsorCard.js            ← NUEVO
+│   │   ├── SponsorTestimonial.js     ← NUEVO
+│   │   └── SponsorContactForm.js     ← NUEVO
+│   │
+│   └── layout/
+│       └── FloatingWhatsApp.js       ← ACTUALIZAR
+│
+├── pages/
+│   └── Bancanos.js                   ← REEMPLAZA "Dale una Mano"
+│
+├── hooks/
+│   └── useAccordion.js               ← NUEVO (opcional)
+│
+└── utils/
+    └── whatsapp.js                   ← ACTUALIZAR templates
+```
+
+### Changes to Existing Files
+
+**1. App.js - Rutas actualizadas**
+
+```jsx
+// src/App.js
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+const Bancanos = lazy(() => import('./pages/Bancanos')); // ← NUEVO nombre
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/bancanos" element={<Bancanos />} /> {/* Actualizado */}
+        <Route path="/equipo" element={<Team />} />
+        {/* ... otras rutas */}
+      </Routes>
+    </BrowserRouter>
+  );
+}
+```
+
+**2. config/constants.js - Actualizar CTAs**
+
+```javascript
+// src/config/constants.js
+export const CONTACT_INFO = {
+  PHONE: '+54 351 460 3456',
+  WHATSAPP: '+5493514603456',
+  EMAIL: 'contacto@tercertiempofc.com.ar',
+  LOCATION: 'Despeñaderos, Córdoba',
+};
+
+export const CTA_TEXTS = {
+  PRIMARY_SPONSOR: '🤝 Bancá al Club',
+  SECONDARY_WHATSAPP: 'Hablemos por WhatsApp',
+  VIEW_PACKAGES: 'Ver Paquetes',
+  CONTACT_US: 'Contactanos',
+};
+
+// ❌ ELIMINAR O DEPRECAR
+// export const CTA_JOIN_TEAM = 'Unite a la Banda'; 
+```
+
+**3. Team.js - Integrar acordeón**
+
+```jsx
+// src/components/Team/Team.js
+import { useState } from 'react';
+import { teamMembers } from '../../data/team/teamMembers';
+import AccordionTeam from './AccordionTeam'; // ← NUEVO import
+import useTeamFilters from '../../hooks/useTeamFilters';
+
+const Team = () => {
+  const { filteredMembers } = useTeamFilters(teamMembers);
+
+  return (
+    <section id="equipo" className="team-section">
+      <h2>La Banda</h2>
+      <p className="team-intro">
+        Los 15 locos que se ponen la remera cada domingo
+      </p>
+      
+      {/* NUEVO: Usar acordeón en lugar de grid */}
+      <AccordionTeam members={filteredMembers} />
+    </section>
+  );
+};
+```
+
+### Custom Hook para Acordeón (opcional)
+
+```jsx
+// src/hooks/useAccordion.js
+import { useState, useCallback } from 'react';
+
+const useAccordion = (defaultOpen = null) => {
+  const [expandedSection, setExpandedSection] = useState(defaultOpen);
+
+  const toggle = useCallback((section) => {
+    setExpandedSection(prev => prev === section ? null : section);
+  }, []);
+
+  const expand = useCallback((section) => {
+    setExpandedSection(section);
+  }, []);
+
+  const collapse = useCallback(() => {
+    setExpandedSection(null);
+  }, []);
+
+  const isExpanded = useCallback((section) => {
+    return expandedSection === section;
+  }, [expandedSection]);
+
+  return {
+    expandedSection,
+    toggle,
+    expand,
+    collapse,
+    isExpanded,
+  };
+};
+
+export default useAccordion;
+```
+
+### Testing de Nuevos Componentes
+
+```javascript
+// src/components/Team/AccordionTeam.test.js
+import { render, screen, fireEvent } from '@testing-library/react';
+import AccordionTeam from './AccordionTeam';
+
+const mockMembers = [
+  { id: 1, position: 'Arquero', name: 'Fede', nickname: 'La Muralla' },
+  { id: 2, position: 'Defensor', name: 'Maxi', nickname: 'La Roca' },
+];
+
+describe('AccordionTeam', () => {
+  it('should render all position headers', () => {
+    render(<AccordionTeam members={mockMembers} />);
+    
+    expect(screen.getByText(/Arqueros/)).toBeInTheDocument();
+    expect(screen.getByText(/Defensores/)).toBeInTheDocument();
+  });
+
+  it('should expand section on click', () => {
+    render(<AccordionTeam members={mockMembers} />);
+    
+    const arquerosButton = screen.getByText(/Arqueros/);
+    fireEvent.click(arquerosButton);
+    
+    expect(screen.getByText('Fede "La Muralla"')).toBeVisible();
+  });
+
+  it('should collapse when clicking expanded section', () => {
+    render(<AccordionTeam members={mockMembers} />);
+    
+    const button = screen.getByText(/Arqueros/);
+    
+    // Expand
+    fireEvent.click(button);
+    expect(screen.getByText('Fede "La Muralla"')).toBeVisible();
+    
+    // Collapse
+    fireEvent.click(button);
+    expect(screen.queryByText('Fede "La Muralla"')).not.toBeInTheDocument();
+  });
+});
+```
+
+### Analytics Events
+
+```javascript
+// src/utils/analytics.js - NUEVO
+export const trackEvent = (eventName, eventData = {}) => {
+  // Google Analytics 4
+  if (window.gtag) {
+    window.gtag('event', eventName, eventData);
+  }
+  
+  // Console log en desarrollo
+  if (process.env.NODE_ENV === 'development') {
+    console.log('📊 Analytics Event:', eventName, eventData);
+  }
+};
+
+// Eventos específicos de sponsors
+export const SPONSOR_EVENTS = {
+  VIEW_PACKAGES: 'sponsor_view_packages',
+  CLICK_CTA_PRIMARY: 'sponsor_cta_primary_click',
+  CLICK_WHATSAPP: 'sponsor_whatsapp_click',
+  VIEW_TESTIMONIAL: 'sponsor_testimonial_view',
+  SUBMIT_CONTACT: 'sponsor_contact_submit',
+  EXPAND_FAQ: 'sponsor_faq_expand',
+};
+
+// Uso en componentes
+import { trackEvent, SPONSOR_EVENTS } from '../../utils/analytics';
+
+const handleSponsorClick = () => {
+  trackEvent(SPONSOR_EVENTS.CLICK_CTA_PRIMARY, {
+    location: 'homepage_hero',
+    package: 'principal',
+  });
+  
+  // ... resto de la lógica
+};
+```
+
+### Migration Path
+
+```markdown
+FASE 1: Setup (Semana 1)
+─────────────────────────
+✅ Crear rama feature/sponsor-focus
+✅ Crear componentes nuevos (AccordionTeam, SponsorsShowcase)
+✅ Actualizar whatsapp.js con nuevos templates
+✅ Actualizar constants.js
+
+FASE 2: Pages (Semana 2)
+─────────────────────────
+✅ Crear página Bancanos.js
+✅ Actualizar Team.js para usar acordeón
+✅ Actualizar HomePage con nuevos CTAs
+✅ Actualizar rutas en App.js
+
+FASE 3: Testing (Semana 3)
+─────────────────────────
+✅ Tests unitarios de componentes nuevos
+✅ Tests de integración de flujo sponsors
+✅ Testing manual en mobile/desktop
+✅ Lighthouse audit
+
+FASE 4: Deploy (Semana 4)
+─────────────────────────
+✅ Merge a main
+✅ Deploy a producción
+✅ Configurar analytics
+✅ Monitorear métricas
+```
+
+---
+
+## 🚀 Recomendaciones Prioritarias ACTUALIZADO
+
+### FASE 1 - Quick Wins (1-2 semanas) ⚡
+
+**1. Actualizar todos los CTAs principales**
+- Cambiar "Unite a la banda" → "🤝 Bancá al Club"
+- Usar color dorado #C5A23C para CTAs de sponsors
+- Effort: **Muy bajo** | Impact: **Alto**
+
+**2. Implementar acordeón en sección La Banda**
+- Reducir scroll de ~800vh a ~200vh
+- Mejor experiencia en mobile
+- Effort: **Bajo** | Impact: **Alto**
+
+**3. Actualizar WhatsApp templates**
+- Mensaje default enfocado en sponsors
+- Pre-cargar según página/contexto
+- Effort: **Muy bajo** | Impact: **Medio**
+
+**4. Optimizar homepage para sponsors**
+- Reordenar secciones (sponsors más arriba)
+- Agregar sección "Por qué bancarnos"
+- Effort: **Medio** | Impact: **Alto**
+
+**5. Actualizar navegación**
+- "Dale una Mano" → "🤝 Bancanos"
+- Reordenar prioridad en menú
+- Effort: **Muy bajo** | Impact: **Medio**
+
+### FASE 2 - Estratégicas (3-4 semanas) 🎯
+
+**6. Crear página Bancanos completa**
+- Paquetes detallados
+- Testimonios de sponsors
+- FAQs
+- CTAs claros
+- Effort: **Alto** | Impact: **Muy Alto** ⭐
+
+**7. Rediseñar sección Sponsors**
+- Tres subsecciones (Principales, Colaboradores, CTA)
+- Agregar testimonios
+- Grid mejorado
+- Effort: **Medio** | Impact: **Alto**
+
+**8. Implementar analytics de sponsors**
+- Trackear todos los eventos de conversión
+- Funnel de sponsors
+- Heatmaps
+- Effort: **Medio** | Impact: **Alto**
+
+**9. Optimizar mobile para sponsors**
+- Touch targets grandes en CTAs
+- Acordeón optimizado
+- WhatsApp prominente
+- Effort: **Medio** | Impact: **Medio**
+
+### FASE 3 - Refinamiento (5-8 semanas) 🔧
+
+**10. A/B Testing**
+- Headlines diferentes en hero
+- Precios de paquetes
+- Copy de CTAs
+- Effort: **Medio** | Impact: **Alto**
+
+**11. Social proof avanzado**
+- Contador de sponsors en tiempo real
+- Logos animados
+- Video testimonials
+- Effort: **Alto** | Impact: **Medio**
+
+**12. Backend para leads**
+- Capturar leads de sponsors
+- CRM simple
+- Email automatizado
+- Effort: **Alto** | Impact: **Alto**
+
+---
+
+## 📊 Métricas de Éxito ACTUALIZADO
+
+**KPIs Primarios (Sponsors):**
+
+```
+🎯 CONVERSIÓN
+────────────────────────────────────
+Meta 3 meses:
+- Leads sponsors / mes: 5-10
+- Conversión WhatsApp sponsor: 25%+
+- Tiempo en página Bancanos: >2 min
+- Clicks en paquetes: 100+/mes
+
+Meta 6 meses:
+- Sponsors nuevos confirmados: 3-5
+- ROI de sponsors: 300%+
+- Renovación sponsors: 80%+
+```
+
+**KPIs Secundarios (Engagement):**
+
+```
+📈 TRÁFICO Y ENGAGEMENT
+────────────────────────────────────
+- Visitas/mes: 1,000+
+- Bounce rate homepage: <40%
+- Tiempo promedio en sitio: >2 min
+- Páginas por sesión: 3+
+- Mobile traffic: 60%+
+
+📱 INTERACCIONES
+────────────────────────────────────
+- Clicks en WhatsApp flotante: 150+/mes
+- Expansiones de acordeón Team: 200+/mes
+- Visualizaciones de calendario: 300+/mes
+- Shares en redes: 50+/mes
+```
+
+**Herramientas de medición:**
+
+```javascript
+// Google Analytics 4
+gtag('config', 'G-XXXXXXXXX', {
+  custom_map: {
+    'dimension1': 'sponsor_package',
+    'dimension2': 'traffic_source',
+    'dimension3': 'user_location',
+  }
+});
+
+// Microsoft Clarity (heatmaps gratis)
+https://clarity.microsoft.com
+
+// Eventos personalizados
+- sponsor_cta_click
+- package_view
+- whatsapp_click
+- testimonial_view
+- faq_expand
+```
+
+---
+
+## ✅ Checklist de Implementación
+
+```
+CONTENIDO
+─────────────────────────────────────
+□ Reescribir copy de homepage (enfoque sponsors)
+□ Crear copy de página Bancanos
+□ Escribir 3+ testimonios de sponsors
+□ Preparar FAQs de sponsors
+□ Actualizar meta descriptions SEO
+
+DISEÑO
+─────────────────────────────────────
+□ Diseñar acordeón de jugadores en Figma
+□ Diseñar página Bancanos completa
+□ Actualizar paleta (dorado para sponsors)
+□ Crear iconografía de beneficios sponsors
+□ Diseñar badges de paquetes
+
+DESARROLLO
+─────────────────────────────────────
+□ Crear componente AccordionTeam
+□ Crear página Bancanos
+□ Actualizar whatsapp.js
+□ Actualizar constants.js
+□ Implementar FloatingWhatsApp mejorado
+□ Crear SponsorsShowcase
+□ Integrar analytics events
+□ Tests unitarios (95% coverage)
+
+CONTENIDO/DATOS
+─────────────────────────────────────
+□ Actualizar sponsors.js con categorías
+□ Agregar testimonios de sponsors reales
+□ Preparar assets de logos sponsors
+□ Crear paquetes en JSON/constantes
+
+QA
+─────────────────────────────────────
+□ Testing manual desktop (Chrome, Firefox, Safari)
+□ Testing manual mobile (iOS, Android)
+□ Lighthouse audit (95+ en todo)
+□ Accesibilidad WCAG AA
+□ Links de WhatsApp funcionan
+□ Acordeón funciona en todos los browsers
+
+DEPLOY
+─────────────────────────────────────
+□ Deploy a staging
+□ Review con stakeholders
+□ Configurar Google Analytics
+□ Configurar Microsoft Clarity
+□ Deploy a producción
+□ Monitorear errores 24hs
+
+POST-LAUNCH
+─────────────────────────────────────
+□ Crear dashboard de métricas
+□ Configurar alertas de conversión
+□ Plan de contenido para sponsors
+□ Calendario de A/B tests
+□ Documentar aprendizajes
+```
+
+---
+
+## 🎨 Assets y Recursos
+
+**Colores finales (del sistema actual):**
+```css
+/* Ya definidos en el proyecto */
+--verde-oscuro: #2D5A3D;    /* Backgrounds, headers */
+--verde-medio: #3A7350;     /* Secondary */
+--verde-claro: #4A8C63;     /* Accents */
+--dorado: #C5A23C;          /* ⭐ USAR PARA SPONSORS */
+--verde-neon: #39FF14;      /* Highlights sutiles */
+```
+
+**Tipografía (del sistema actual):**
+```css
+--font-primary: 'Inter', sans-serif;         /* Body text */
+--font-heading: 'Bebas Neue', sans-serif;    /* Títulos grandes */
+```
+
+**Espaciado (del sistema actual - base 8px):**
+```css
+--spacing-xs: 0.5rem;    /* 8px */
+--spacing-sm: 1rem;      /* 16px */
+--spacing-md: 1.5rem;    /* 24px */
+--spacing-lg: 2rem;      /* 32px */
+--spacing-xl: 3rem;      /* 48px */
+--spacing-xxl: 4rem;     /* 64px */
+```
+
+---
+
+## 📞 Próximos Pasos Inmediatos
+
+**Semana 1:**
+1. ✅ Revisar y aprobar este documento
+2. ✅ Priorizar features (marcar las top 5)
+3. ✅ Crear rama `feature/sponsor-focus`
+4. ✅ Actualizar CTAs principales
+5. ✅ Implementar acordeón Team
+
+**Semana 2:**
+1. ✅ Crear página Bancanos completa
+2. ✅ Actualizar templates WhatsApp
+3. ✅ Testing de componentes nuevos
+4. ✅ Review de copy con equipo
+
+**Semana 3:**
+1. ✅ Integración completa
+2. ✅ QA exhaustivo
+3. ✅ Deploy a staging
+4. ✅ Setup analytics
+
+**Semana 4:**
+1. ✅ Deploy a producción
+2. ✅ Monitoreo de métricas
+3. ✅ Iteraciones rápidas
+4. ✅ Planning de Fase 2
+
+---
+
+<div align="center">
+
+**¿Listo para arrancar? 🚀**
+
+Este documento es tu guía completa para transformar
+el sitio en una máquina de captar sponsors.
+
+**Siguiente acción:**
+Revisar Fase 1 y marcar las 5 mejoras más importantes para empezar.
+
+---
+
+💚⚽ **Tercer Tiempo FC** - Bancá al club que no para de crecer ⚽💚
+
+</div>
