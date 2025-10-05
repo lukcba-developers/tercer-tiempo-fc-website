@@ -20,9 +20,10 @@ const getInitials = (name) => {
  * PlayerCard Component - Memoized for performance
  * Individual player card with stats and info
  */
-const PlayerCard = memo(({ member, getStatusBadge, getStatLabel }) => {
+const PlayerCard = memo(({ member, getStatusBadge }) => {
   return (
     <div className={`player-card ${member.status}`}>
+      {/* Left side - Avatar y badge */}
       <div className="player-header">
         <div className="player-avatar-wrapper" aria-hidden="true">
           {member.photo ? (
@@ -46,32 +47,25 @@ const PlayerCard = memo(({ member, getStatusBadge, getStatLabel }) => {
         </div>
       </div>
 
-      <div className="player-info">
-        <h3 className="player-name">{member.name}</h3>
-        {member.nickname && <span className="player-nickname">"{member.nickname}"</span>}
-        <span className="player-position">{member.positionName || member.position}</span>
-        {member.number && <span className="player-number">#{member.number}</span>}
-      </div>
-
-      {member.description && (
-        <div
-          className="player-description"
-          dangerouslySetInnerHTML={{
-            __html: member.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
-          }}
-        />
-      )}
-
-      <div className="player-stats">
-        <h4>Números de la Temporada:</h4>
-        <div className="stats-grid">
-          {Object.entries(member.stats || {}).map(([key, value]) => (
-            <div key={key} className="stat-item">
-              <span className="stat-value">{value}</span>
-              <span className="stat-name">{getStatLabel(key)}</span>
-            </div>
-          ))}
+      {/* Right side - Toda la info */}
+      <div className="player-content">
+        <div className="player-info">
+          <h3 className="player-name">
+            {member.name}
+            {member.number && <span className="player-number">#{member.number}</span>}
+          </h3>
+          {member.nickname && <span className="player-nickname">"{member.nickname}"</span>}
+          <span className="player-position">{member.positionName || member.position}</span>
         </div>
+
+        {member.description && (
+          <div
+            className="player-description"
+            dangerouslySetInnerHTML={{
+              __html: member.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
+            }}
+          />
+        )}
       </div>
     </div>
   );
@@ -94,7 +88,6 @@ PlayerCard.propTypes = {
     stats: PropTypes.object,
   }).isRequired,
   getStatusBadge: PropTypes.func.isRequired,
-  getStatLabel: PropTypes.func.isRequired,
 };
 
 export default PlayerCard;

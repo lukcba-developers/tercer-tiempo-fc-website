@@ -203,16 +203,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100px;
+  min-height: 120px;
+  /* Fondo oscuro para logos blancos */
+  background: linear-gradient(135deg, var(--fondo-oscuro) 0%, var(--verde-oscuro) 100%);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
 }
 
 .sponsor-logo-img {
-  max-width: 120px;
-  max-height: 100px;
+  max-width: 140px;
+  max-height: 120px;
   width: auto;
   height: auto;
   object-fit: contain;
   transition: all var(--transition-base);
+  filter: brightness(1.1);
 }
 
 .sponsor-card:hover .sponsor-logo {

@@ -198,7 +198,6 @@ export const validateJugadorPlantel = (jugador) => {
     'posicion',
     'descripcion',
     'descripcionCorta',
-    'estadisticas',
     'activo',
   ];
 

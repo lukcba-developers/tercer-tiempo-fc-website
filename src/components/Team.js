@@ -44,13 +44,8 @@ const Team = () => {
           photo: jugador.foto,
           description: jugador.descripcion,
           descriptionShort: jugador.descripcionCorta,
-          stats: {
-            matches: jugador.estadisticas.partidosJugados,
-            goals: jugador.estadisticas.goles,
-            assists: jugador.estadisticas.asistencias,
-            yellowCards: jugador.estadisticas.tarjetasAmarillas,
-            redCards: jugador.estadisticas.tarjetasRojas,
-          },
+          // Stats eliminadas del JSON - ya no se muestran en las tarjetas
+          stats: {},
           status: jugador.activo ? 'active' : 'inactive',
         }));
 

@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import './Sponsors.css';
 import SafeImage from './common/SafeImage';
 import './common/SafeImage.css';
 import { loadAndValidateJSON, validateSponsorsJSON } from '../utils/jsonValidation';
 
 const Sponsors = () => {
-  const navigate = useNavigate();
   const [sponsors, setSponsors] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -179,116 +177,6 @@ const Sponsors = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Call to Action para nuevos sponsors */}
-        <div className="become-sponsor">
-          <div className="become-sponsor-content">
-            <h3>Sumá tu Negocio a la Banda</h3>
-            <p className="sponsor-intro">
-              <strong>Acá no vendemos humo, che.</strong> Somos 15+ jugadores que se juntan cada
-              sábado. Bancarnos te da <strong>visibilidad real</strong> y conexión directa con la
-              gente de Despeñaderos. Win-win para tu negocio y para la banda.
-            </p>
-
-            <h4 className="benefits-title">💼 ¿Qué ganás siendo sponsor?</h4>
-            <div className="sponsor-benefits-list">
-              <div className="benefit-item">
-                <span className="benefit-icon">📱</span>
-                <div className="benefit-text">
-                  <strong>Exposición en Redes Sociales</strong>
-                  <p>Posts semanales e historias en vivo que llegan a cientos de personas</p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="benefit-icon">👕</span>
-                <div className="benefit-text">
-                  <strong>Logo en Camisetas y Materiales</strong>
-                  <p>Tu marca caminando por todo Despeñaderos</p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="benefit-icon">🎯</span>
-                <div className="benefit-text">
-                  <strong>Acceso Directo a tu Público</strong>
-                  <p>Jóvenes 18-45 años con poder de compra local</p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="benefit-icon">🤝</span>
-                <div className="benefit-text">
-                  <strong>Networking Real</strong>
-                  <p>Conectá con otros negocios y emprendedores de la zona</p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="benefit-icon">📍</span>
-                <div className="benefit-text">
-                  <strong>Presencia en Nuestro Sitio Web</strong>
-                  <p>Página propia con logo, contacto y beneficios exclusivos</p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="benefit-icon">💚</span>
-                <div className="benefit-text">
-                  <strong>Conexión con la Comunidad</strong>
-                  <p>Tu marca asociada a amistad, deporte y familia. Eso no tiene precio</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="sponsor-packages">
-              <h4 className="packages-title">📦 Paquetes de Sponsoreo</h4>
-              <div className="packages-grid">
-                <div className="package-card">
-                  <div className="package-badge">🏆 PRINCIPAL</div>
-                  <div className="package-name">El Grande de Siempre</div>
-                  <ul className="package-features">
-                    <li>Logo grande en camisetas</li>
-                    <li>4 posts mensuales dedicados</li>
-                    <li>Destacado en sitio web</li>
-                    <li>Mención en todos los eventos</li>
-                    <li>Acceso a base de datos</li>
-                  </ul>
-                </div>
-                <div className="package-card">
-                  <div className="package-badge colaborador">🤝 COLABORADOR</div>
-                  <div className="package-name">El del Corazón</div>
-                  <ul className="package-features">
-                    <li>Logo en materiales</li>
-                    <li>2 posts mensuales</li>
-                    <li>Presencia en web</li>
-                    <li>Menciones en redes</li>
-                  </ul>
-                </div>
-                <div className="package-card">
-                  <div className="package-badge amigo">💚 AMIGO</div>
-                  <div className="package-name">El de la Banda</div>
-                  <ul className="package-features">
-                    <li>Mención en redes</li>
-                    <li>Logo en sitio web</li>
-                    <li>Agradecimientos públicos</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="sponsor-cta-final">
-              <p className="cta-text">
-                <strong>Dale que va.</strong> Hablemos sin compromiso y armamos un plan a medida.
-                Win-win para todos.
-              </p>
-              <button
-                className="btn btn-gold btn-lg become-sponsor-btn"
-                onClick={() => navigate('/bancanos')}
-                type="button"
-              >
-                <span>🤝</span>
-                Ver Paquetes y Precios
-              </button>
-              <p className="cta-subtext">Respuesta en menos de 24 horas · Sin letra chica</p>
-            </div>
           </div>
         </div>
 

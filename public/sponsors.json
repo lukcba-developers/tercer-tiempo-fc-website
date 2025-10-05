@@ -10,53 +10,14 @@
       "tipo": "principal",
       "contacto": {
         "direccion": "",
-        "telefono": "",
-        "whatsapp": "",
+        "telefono": "+54 9 3516 53-3444",
+        "whatsapp": "https://wa.me/5493516533444?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC",
         "email": "",
         "web": "",
         "instagram": "",
         "facebook": ""
       },
       "beneficios": "Descuento 15% mostrando la remera del equipo"
-    },
-    {
-      "id": 2,
-      "nombre": "Bar El Colo",
-      "categoria": "Gastronomía",
-      "eslogan": "Donde arrancó todo con el primer fernet",
-      "descripcion": "Donde arrancó todo con el primer fernet de la banda",
-      "logo": "🍻",
-      "tipo": "principal",
-      "contacto": {
-        "whatsapp": "https://wa.me/5493511234567?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC"
-      },
-      "beneficios": "Descuento 15% mostrando la remera del equipo"
-    },
-    {
-      "id": 3,
-      "nombre": "Parrilla Don Luis",
-      "categoria": "Gastronomía",
-      "eslogan": "El asado post-partido que nunca falta",
-      "descripcion": "El asado post-partido que nunca falta",
-      "logo": "🥩",
-      "tipo": "principal",
-      "contacto": {
-        "whatsapp": "https://wa.me/5493511234568?text=Hola!%20Soy%20de%20Tercer%20Tiempo%20FC"
-      },
-      "beneficios": "Choripán gratis cada 10 asados"
-    },
-    {
-      "id": 4,
-      "nombre": "Deportes Córdoba",
-      "categoria": "Deportes",
-      "eslogan": "Equipamiento deportivo de calidad",
-      "descripcion": "Nos banca con el equipamiento desde el 2019",
-      "logo": "⚽",
-      "tipo": "principal",
-      "contacto": {
-        "whatsapp": "https://wa.me/5493511234569?text=Consulta%20por%20Tercer%20Tiempo%20FC"
-      },
-      "beneficios": "Precio especial en botines y pelotas"
     },
     {
       "id": 5,
@@ -112,6 +73,32 @@
       "tipo": "amigo",
       "contacto": {},
       "beneficios": "Corte gratis el día del partido"
+    },
+    {
+      "id": 10,
+      "nombre": "Ramos Generales Pub",
+      "categoria": "Gastronomía",
+      "eslogan": "El lugar de la banda",
+      "descripcion": "Uno de los sponsors que más nos banca. El lugar donde la banda se junta antes y después de los partidos.",
+      "logo": "/logos-sponsors/logo-ramos-generales.png",
+      "tipo": "principal",
+      "contacto": {
+        "instagram": "https://instagram.com/ramosgeneralespub"
+      },
+      "beneficios": "Entrada gratis para los jugadores"
+    },
+    {
+      "id": 11,
+      "nombre": "De Pasarela - Beer Truck",
+      "categoria": "Gastronomía",
+      "eslogan": "🍺 Beer Truck 🍺",
+      "descripcion": "El beer truck que nunca falta en los eventos del equipo. Cerveza artesanal de primera.",
+      "logo": "/logos-sponsors/logo-de-pasarela.png",
+      "tipo": "principal",
+      "contacto": {
+        "instagram": "https://instagram.com/de__pasarela"
+      },
+      "beneficios": "1 trago gratis para los jugadores"
     }
   ]
 }
