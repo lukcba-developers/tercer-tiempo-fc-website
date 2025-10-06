@@ -163,10 +163,6 @@ const Team = () => {
             <span className="stat-label">Jugadores Activos</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">{teamStats.averageAge}</span>
-            <span className="stat-label">Edad Promedio</span>
-          </div>
-          <div className="stat-card">
             <span className="stat-number">{teamStats.tournamentPosition}</span>
             <span className="stat-label">Puesto Copa Invierno</span>
           </div>

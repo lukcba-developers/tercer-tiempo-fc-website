@@ -8,7 +8,7 @@ export const CONTACT = {
 
 // Social Media Links
 export const SOCIAL_MEDIA = {
-  INSTAGRAM: 'https://instagram.com/tercertiempofc',
+  INSTAGRAM: 'https://www.instagram.com/teamtercertiempo/',
   FACEBOOK: 'https://facebook.com/tercertiempofc',
   YOUTUBE: 'https://youtube.com/@tercertiempofc',
   TWITTER: 'https://twitter.com/tercertiempofc',

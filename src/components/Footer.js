@@ -1,17 +1,46 @@
 import React from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const footerLinks = {
     laBanda: [
-      { label: 'La Banda', href: '#team' },
-      { label: 'Historia', href: '#history' },
-      { label: 'Noticias', href: '#news' },
-      { label: 'Donaciones', href: '#donations' },
-      { label: 'Sponsors', href: '#sponsors' },
+      { label: 'La Banda', href: '/#team', section: 'team' },
+      { label: 'Historia', href: '/#history', section: 'history' },
+      { label: 'Noticias', href: '/#news', section: 'news' },
+      { label: 'Donaciones', href: '/donaciones', isRoute: true },
+      { label: 'Sponsors', href: '/#sponsors', section: 'sponsors' },
     ],
+  };
+
+  const handleNavClick = (e, link) => {
+    e.preventDefault();
+
+    if (link.isRoute) {
+      // Navegar a ruta directamente
+      navigate(link.href);
+    } else if (link.section) {
+      // Si estamos en home, hacer scroll
+      if (location.pathname === '/') {
+        const element = document.getElementById(link.section);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // Si estamos en otra página, navegar a home y hacer scroll
+        navigate('/');
+        setTimeout(() => {
+          const element = document.getElementById(link.section);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
+    }
   };
 
   const sponsors = [
@@ -24,7 +53,7 @@ const Footer = () => {
 
   const socialLinks = [
     { icon: '📘', label: 'Facebook', href: 'https://facebook.com/tercertiempofc' },
-    { icon: '📷', label: 'Instagram', href: 'https://instagram.com/tercertiempofc' },
+    { icon: '📷', label: 'Instagram', href: 'https://www.instagram.com/teamtercertiempo/' },
     { icon: '💬', label: 'WhatsApp', href: 'https://wa.me/5493511234567' },
     { icon: '📺', label: 'YouTube', href: 'https://youtube.com/@tercertiempofc' },
   ];
@@ -53,7 +82,9 @@ const Footer = () => {
             <ul>
               {footerLinks.laBanda.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href}>{link.label}</a>
+                  <a href={link.href} onClick={(e) => handleNavClick(e, link)}>
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -86,7 +117,11 @@ const Footer = () => {
                 </span>
               ))}
             </div>
-            <a href="#sponsors" className="sponsors-link">
+            <a
+              href="/#sponsors"
+              className="sponsors-link"
+              onClick={(e) => handleNavClick(e, { section: 'sponsors', href: '/#sponsors' })}
+            >
               Ver todos los sponsors →
             </a>
           </div>

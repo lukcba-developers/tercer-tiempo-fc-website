@@ -235,16 +235,21 @@ h6 {
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--verde-oscuro);
-  border: 2px solid var(--verde-oscuro);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: var(--blanco);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .btn-outline:hover {
-  background: var(--verde-oscuro);
-  color: var(--blanco);
+  background: var(--blanco);
+  color: var(--verde-oscuro);
+  border-color: var(--blanco);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+  text-shadow: none;
 }
 
 .btn-block {

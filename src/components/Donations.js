@@ -73,20 +73,26 @@ const Donations = () => {
           />
           <div className="donations-hero-overlay"></div>
           <div className="donations-hero-content">
-            <span className="badge-tercer-puesto">
-              🏆 3er Puesto Torneo Relámpago Invierno 2025
-            </span>
-            <h2 className="section-title">¡Bancá a la Banda, Che!</h2>
+            <span className="badge-tercer-puesto">💚 ¡Sumate al Equipo!</span>
+            <h2 className="section-title">Con tu Donación, Seguimos en la Cancha</h2>
             <p className="section-subtitle">
-              Desde aquel asado del miércoles que nos cambió la vida. Ahora somos 50+ locos que no
-              paran de darle a la redonda.
+              Es fácil: transferí al alias <strong>tercer-tiempo-fc</strong> y listo. Cada aporte
+              suma para la cancha, las pelotas y el tercer tiempo.
             </p>
+            <div className="hero-alias-highlight">
+              <span className="alias-icon">📱</span>
+              <span className="alias-text">tercer-tiempo-fc</span>
+            </div>
           </div>
         </div>
 
         {/* Selector de cantidad */}
         <div className="donation-selector">
-          <h3 className="selector-title">Elegí cuánto querés poner, loco</h3>
+          <h3 className="selector-title">¿Cuánto podés bancar?</h3>
+          <p className="selector-subtitle">
+            Cualquier monto ayuda a mantener al equipo en la cancha. Solo transferí al alias{' '}
+            <strong>tercer-tiempo-fc</strong>
+          </p>
 
           <div className="donation-amounts">
             {donationLevels.map((level) => (
@@ -170,7 +176,7 @@ const Donations = () => {
               </div>
               <div className="payment-method">
                 <span className="payment-icon">📱</span>
-                <span>Alias: TERCER.TIEMPO.FC</span>
+                <span>Alias: tercer-tiempo-fc</span>
               </div>
             </div>
           </div>

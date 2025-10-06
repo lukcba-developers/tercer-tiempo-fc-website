@@ -19,9 +19,9 @@ const Header = () => {
     navigateTo(item, { closeMenu });
   };
 
-  const handleJoinClick = () => {
+  const handleDonateClick = () => {
     closeMenu();
-    navigate('/contacto');
+    navigate('/donaciones');
   };
 
   return (
@@ -51,8 +51,8 @@ const Header = () => {
           </div>
 
           <div className="nav-actions">
-            <button className="btn btn-gold" onClick={handleJoinClick}>
-              ¡Sumate!
+            <button className="btn btn-gold" onClick={handleDonateClick}>
+              Apoyá
             </button>
             <button className="menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
               <span></span>

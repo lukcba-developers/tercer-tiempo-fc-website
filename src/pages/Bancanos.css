@@ -246,19 +246,94 @@
   opacity: 0.9;
 }
 
-.reach-details {
-  list-style: none;
-  padding: 0;
-  max-width: 700px;
-  margin: 0 auto;
-  text-align: center;
+.reach-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.reach-details li {
-  font-size: var(--font-size-md);
-  padding: var(--spacing-sm);
-  margin-bottom: var(--spacing-xs);
-  color: rgba(255, 255, 255, 0.85);
+.reach-benefit-card {
+  background: linear-gradient(135deg, rgba(197, 162, 60, 0.08) 0%, rgba(45, 90, 61, 0.1) 100%);
+  border: 2px solid rgba(197, 162, 60, 0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.reach-benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dorado);
+  background: linear-gradient(135deg, rgba(197, 162, 60, 0.15) 0%, rgba(45, 90, 61, 0.15) 100%);
+  box-shadow: 0 12px 28px rgba(197, 162, 60, 0.3);
+}
+
+.benefit-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--spacing-md);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.benefit-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dorado);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.01em;
+}
+
+.benefit-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .reach-benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .reach-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .reach-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .reach-benefit-card.mobile-hidden {
+    display: none;
+  }
+
+  .benefit-icon {
+    font-size: 2.5rem;
+  }
+
+  .benefit-title {
+    font-size: 1.1rem;
+  }
+
+  .benefit-desc {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reach-benefits-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* FAQs */

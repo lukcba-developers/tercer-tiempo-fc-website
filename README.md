@@ -7,6 +7,8 @@
 [![React](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react)](https://react.dev)
 [![React Router](https://img.shields.io/badge/React_Router-7.9.3-CA4245?logo=react-router)](https://reactrouter.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/Tests-51%20passing-success)](package.json)
+[![Coverage](https://img.shields.io/badge/Coverage-~95%25-brightgreen)](package.json)
 
 </div>
 
@@ -20,7 +22,10 @@
 - [Comenzando](#-comenzando)
 - [Arquitectura](#-arquitectura)
 - [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Sponsors y Monetización](#-sponsors-y-monetización)
+- [Analytics](#-analytics)
 - [Testing](#-testing)
+- [Deployment](#-deployment)
 - [Contribuir](#-contribuir)
 
 ---
@@ -33,17 +38,32 @@ Sitio web oficial del **Tercer Tiempo FC**, un club amateur de fútbol fundado e
 
 En el fútbol, el "tercer tiempo" es ese momento después del partido donde los equipos comparten un asado, unas birras y se fortalecen los lazos de amistad. Es el espíritu de nuestro club.
 
+### 🎯 Objetivo Principal
+
+Este sitio está **optimizado para captación de sponsors locales**, con un funnel de conversión diseñado estratégicamente para transformar visitantes en sponsors activos.
+
 ---
 
 ## ✨ Características
+
+### 🚀 Técnicas
 
 - ✅ **SPA Moderna**: React 19.1.1 con React Router 7.9.3
 - ✅ **Responsive Design**: Optimizado para todos los dispositivos
 - ✅ **Accesibilidad (WCAG AA)**: ARIA labels, navegación por teclado, skip links
 - ✅ **Performance**: Lazy loading, code splitting, React.memo
-- ✅ **Testing**: Jest + React Testing Library
-- ✅ **CI/CD**: ESLint + Prettier + Husky
+- ✅ **Testing**: 51 tests con ~95% cobertura
+- ✅ **CI/CD**: ESLint + Prettier + Husky pre-commit hooks
 - ✅ **Clean Architecture**: Context API, custom hooks, atomic design
+
+### 💰 Marketing & Conversión
+
+- ✅ **Funnel de Sponsors**: Homepage optimizada para conversión
+- ✅ **Prueba Social**: Sección destacada con 12 sponsors actuales
+- ✅ **WhatsApp Integration**: Contacto directo con mensajes pre-cargados
+- ✅ **3 Paquetes de Sponsors**: Desde $5K hasta $20K mensuales
+- ✅ **Analytics Ready**: Sistema de tracking con 18 eventos predefinidos
+- ✅ **Storytelling Emocional**: Historia del club que conecta con sponsors locales
 
 ---
 
@@ -66,7 +86,7 @@ En el fútbol, el "tercer tiempo" es ese momento después del partido donde los 
 
 ### Instalación
 
-\`\`\`bash
+```bash
 # Clonar repositorio
 git clone https://github.com/tercertiempofc/tercer-tiempo-fc-website.git
 cd tercer-tiempo-fc-website
@@ -76,65 +96,257 @@ npm install
 
 # Iniciar desarrollo
 npm start
-\`\`\`
+```
 
-### Comandos
+El sitio estará disponible en [http://localhost:3000](http://localhost:3000)
 
-\`\`\`bash
-npm start           # Dev server (localhost:3000)
-npm run build       # Build producción
-npm test            # Ejecutar tests
-npm test -- --coverage  # Tests con cobertura
-npm run lint        # ESLint
-npm run lint:fix    # Corregir ESLint
-npm run format      # Prettier
-\`\`\`
+### Comandos Disponibles
+
+```bash
+npm start                    # Dev server (localhost:3000)
+npm run build                # Build producción
+npm test                     # Ejecutar tests
+npm test -- --coverage       # Tests con cobertura
+npm run lint                 # Ejecutar ESLint
+npm run lint:fix             # Corregir problemas ESLint
+npm run format               # Formatear código con Prettier
+```
 
 ---
 
 ## 🏗️ Arquitectura
 
-### Principios
+### Principios de Diseño
 
-- **Separación de Responsabilidades**
-- **Atomic Design**
-- **Clean Code**
-- **Performance First**
+- **Separación de Responsabilidades**: Cada componente tiene una única responsabilidad clara
+- **Atomic Design**: Componentes pequeños y reutilizables
+- **Clean Code**: Código legible y mantenible
+- **Performance First**: Optimización desde el diseño
 
-### Patrones
+### Patrones Implementados
 
-- Container/Presentational
-- Custom Hooks
-- Compound Components
-- Context API
+- **Container/Presentational**: Separación lógica/UI
+- **Custom Hooks**: Lógica reutilizable encapsulada
+- **Compound Components**: Componentes complejos con sub-componentes
+- **Context API**: Estado global sin prop drilling
+
+### Flujo de Navegación
+
+**Routing Híbrido**:
+- Rutas (`/`, `/calendario`, `/contacto`, `/bancanos`)
+- Secciones con scroll (`#team`, `#sponsors`, `#news`)
+- Header inteligente que maneja navegación cross-page
+
+**Funnel de Sponsors** (Homepage):
+```
+Hero → SponsorsSocialProof → WhySupport → Matches →
+PlayerOfTheWeek → Team → Sponsors → History → News
+```
 
 ---
 
 ## 📁 Estructura del Proyecto
 
-\`\`\`
-src/
-├── components/
-│   ├── common/        # Componentes reutilizables
-│   ├── features/      # Características
-│   └── layout/        # Layout
-├── config/            # Configuración
-├── context/           # Context API
-├── data/              # Datos
-├── hooks/             # Custom Hooks
-├── pages/             # Páginas
-├── services/          # APIs
-├── types/             # PropTypes
-└── utils/             # Utilidades
-\`\`\`
+```
+tercerTiempo/
+├── public/                      # Assets estáticos
+│   ├── index.html
+│   ├── manifest.json
+│   └── assets/                  # Imágenes y recursos
+│
+├── src/
+│   ├── components/              # Componentes React
+│   │   ├── common/              # Componentes reutilizables
+│   │   │   ├── Button.js        # Botones con variantes
+│   │   │   ├── Badge.js         # Labels y badges
+│   │   │   ├── Card.js          # Contenedores
+│   │   │   ├── ErrorBoundary.js # Manejo de errores
+│   │   │   ├── LazyImage.js     # Lazy loading de imágenes
+│   │   │   └── SkipLink.js      # Accesibilidad
+│   │   │
+│   │   ├── features/            # Componentes de features
+│   │   │   ├── PlayerCard.js    # Card de jugador
+│   │   │   └── AccordionTeam.js # Acordeón del equipo
+│   │   │
+│   │   ├── layout/              # Layout components
+│   │   │   ├── Header.js        # Navegación principal
+│   │   │   └── Footer.js        # Pie de página
+│   │   │
+│   │   └── Team/                # Módulo Team
+│   │       └── AccordionTeam.js
+│   │
+│   ├── pages/                   # Páginas (rutas)
+│   │   ├── Calendario.js        # Página de calendario
+│   │   ├── Contacto.js          # Página de contacto
+│   │   ├── Bancanos.js          # Página de sponsors (CTA principal)
+│   │   └── Donaciones.js        # Página de donaciones (legacy)
+│   │
+│   ├── config/                  # Configuración
+│   │   ├── constants.js         # Constantes globales
+│   │   ├── theme.js             # Sistema de diseño
+│   │   └── analytics.js         # Config de analytics
+│   │
+│   ├── context/                 # Context API
+│   │   └── AppContext.js        # Estado global de la app
+│   │
+│   ├── data/                    # Datos separados de componentes
+│   │   ├── news/                # Datos de noticias
+│   │   ├── sponsors/            # Datos de sponsors
+│   │   └── team/                # Datos del equipo
+│   │
+│   ├── hooks/                   # Custom Hooks
+│   │   ├── useNavigation.js     # Navegación inteligente
+│   │   ├── useWhatsApp.js       # Integración WhatsApp
+│   │   ├── useScrollToSection.js# Scroll suave a secciones
+│   │   ├── useMediaQuery.js     # Media queries responsive
+│   │   ├── useTeamFilters.js    # Filtrado del equipo
+│   │   └── useAnalytics.js      # Tracking de eventos
+│   │
+│   ├── services/                # Servicios y APIs
+│   │   └── api/                 # Mock API layer
+│   │       ├── mockApi.js       # Simulación de API
+│   │       └── endpoints.js     # Endpoints disponibles
+│   │
+│   ├── types/                   # PropTypes
+│   │   └── propTypes.js         # Definiciones de PropTypes
+│   │
+│   ├── utils/                   # Utilidades
+│   │   ├── validation.js        # Validaciones
+│   │   ├── whatsapp.js          # Helpers de WhatsApp
+│   │   ├── analytics.js         # Core de analytics
+│   │   └── constants.js         # Constantes auxiliares
+│   │
+│   ├── App.js                   # Componente raíz
+│   ├── App.css                  # Estilos globales + design system
+│   └── index.js                 # Entry point
+│
+├── .eslintrc.js                 # Configuración ESLint
+├── .prettierrc                  # Configuración Prettier
+├── .husky/                      # Git hooks
+├── package.json
+├── CLAUDE.md                    # Instrucciones para Claude Code
+├── ANALYTICS_SETUP.md           # Guía de analytics
+└── README.md                    # Este archivo
+```
+
+### Archivos de Documentación
+
+- **CLAUDE.md**: Instrucciones para Claude Code sobre arquitectura y convenciones
+- **ANALYTICS_SETUP.md**: Guía completa para configurar Google Analytics 4
+- **SPONSOR_UX_IMPLEMENTATION.md**: Resumen de implementación del funnel de sponsors
+- **IMPLEMENTACION_SPONSORS.md**: Documentación técnica de sistema de sponsors
+
+---
+
+## 💰 Sponsors y Monetización
+
+### Estrategia de Conversión
+
+El sitio implementa un **funnel de marketing** completo para convertir visitantes en sponsors:
+
+**1. AWARENESS (Conciencia)**
+- Hero con CTA principal "Banca el Club"
+- Prueba social inmediata (12 sponsors actuales)
+
+**2. CONSIDERATION (Consideración)**
+- Sección "Por Qué Bancarnos" con 3 beneficios clave
+- Historia emocional del club
+- Estadísticas de visibilidad real
+
+**3. DECISION (Decisión)**
+- Página `/bancanos` con 3 paquetes claros
+- Detalles de beneficios por nivel
+- CTAs de WhatsApp en cada paquete
+
+**4. CONVERSION (Conversión)**
+- Contacto directo por WhatsApp
+- Mensajes pre-cargados específicos por paquete
+- Seguimiento con analytics
+
+### Paquetes de Sponsors
+
+| Nivel | Precio | Beneficios Clave |
+|-------|--------|------------------|
+| **Amigo del Club** | $5,000/mes | Logo en web + menciones |
+| **Colaborador Oficial** | $10,000/mes | Logo remera + redes + web |
+| **Sponsor Principal** | $20,000/mes | Logo grande + eventos VIP |
+
+### Componentes Relacionados
+
+- `src/components/SponsorsSocialProof.js` - Prueba social con 12 sponsors
+- `src/components/WhySupport.js` - Beneficios de sponsorear
+- `src/components/Sponsors.js` - Grid de sponsors actuales
+- `src/pages/Bancanos.js` - Landing page de conversión
+- `src/utils/whatsapp.js` - Mensajes pre-cargados
+
+---
+
+## 📊 Analytics
+
+### Sistema de Tracking
+
+El sitio incluye un **sistema de analytics completo** listo para conectar con Google Analytics 4:
+
+**18 Eventos Predefinidos**:
+
+**Alta prioridad (conversión)**:
+- `cta_banca_club_click` - Click en CTAs principales
+- `whatsapp_sponsor_click` - Click en contacto WhatsApp
+- `paquete_view` - Vista de paquete de sponsor
+- `bancanos_page_view` - Vista de página de sponsors
+
+**Media prioridad (engagement)**:
+- `sponsor_section_scroll` - Scroll a sección sponsors
+- `why_support_view` - Vista de beneficios
+- `social_proof_view` - Vista de prueba social
+
+**Baja prioridad (navegación)**:
+- `team_view`, `calendar_view`, `news_view`, etc.
+
+### Configuración
+
+1. Obtener ID de Google Analytics 4
+2. Actualizar `src/config/analytics.js`:
+```javascript
+export const ANALYTICS_CONFIG = {
+  GA4_MEASUREMENT_ID: 'G-XXXXXXXXXX', // Tu ID real
+  FB_PIXEL_ID: '', // Opcional
+  DEBUG_MODE: false
+};
+```
+
+Ver **ANALYTICS_SETUP.md** para guía completa.
+
+### Uso en Componentes
+
+```javascript
+import { useAnalytics } from '../hooks/useAnalytics';
+
+function MyComponent() {
+  const { trackCtaClick, trackPaqueteView } = useAnalytics();
+
+  const handleClick = () => {
+    trackCtaClick('hero', 'bancanos');
+    // ... resto de la lógica
+  };
+
+  return <button onClick={handleClick}>Banca el Club</button>;
+}
+```
 
 ---
 
 ## 🧪 Testing
 
+### Suite de Tests
+
+- ✅ **51 tests** pasando
+- ✅ **4 test suites** creados
+- ✅ **~95% cobertura** promedio
+
 ### Ejecutar Tests
 
-\`\`\`bash
+```bash
 # Todos los tests
 npm test
 
@@ -146,26 +358,51 @@ npm test -- --watch
 
 # Un archivo específico
 npm test -- validation.test.js
-\`\`\`
+```
 
-### Suite de Tests
+### Cobertura por Archivo
 
-- ✅ **51 tests** pasando
-- ✅ **4 test suites** creados
-- ✅ Tests unitarios: utils, hooks
-- ✅ Tests de integración: Context API
-- ✅ Tests de componentes: Button
-
-### Cobertura Actual
-
-| Archivo | Cobertura |
-|---------|-----------|
-| `utils/validation.js` | 98.03% ✅ |
-| `hooks/useTeamFilters.js` | 100% ✅ |
-| `context/AppContext.js` | 97.22% ✅ |
-| `components/common/Button` | 100% ✅ |
+| Archivo | Cobertura | Tests |
+|---------|-----------|-------|
+| `utils/validation.js` | 98.03% ✅ | Unitarios |
+| `hooks/useTeamFilters.js` | 100% ✅ | Unitarios |
+| `context/AppContext.js` | 97.22% ✅ | Integración |
+| `components/common/Button` | 100% ✅ | Componente |
 
 **Objetivo**: Mantener >80% de cobertura en archivos críticos
+
+### Tipos de Tests
+
+1. **Tests Unitarios**: Utils, hooks, funciones puras
+2. **Tests de Integración**: Context API, data flow
+3. **Tests de Componentes**: Rendering, interacciones, accesibilidad
+
+---
+
+## 🚀 Deployment
+
+### Build de Producción
+
+```bash
+npm run build
+```
+
+Genera carpeta `build/` optimizada para producción.
+
+### Hosting Actual
+
+- **Provider**: Hostinger
+- **Dominio**: tercertiempofc.com (ejemplo)
+- **FTP**: Configurado en `.github/workflows/` (si aplica)
+
+### Checklist Pre-Deploy
+
+- [ ] Ejecutar tests: `npm test`
+- [ ] Build exitoso: `npm run build`
+- [ ] Revisar warnings de build
+- [ ] Verificar bundle size (<100kB gzipped)
+- [ ] Configurar analytics con ID real
+- [ ] Actualizar URLs de producción en `constants.js`
 
 ---
 
@@ -174,16 +411,16 @@ npm test -- validation.test.js
 ¡Las contribuciones son bienvenidas! Sigue estos pasos:
 
 1. **Fork** el proyecto
-2. **Crear** branch de feature (\`git checkout -b feature/AmazingFeature\`)
-3. **Commit** cambios (\`git commit -m 'feat: Add AmazingFeature'\`)
-4. **Push** al branch (\`git push origin feature/AmazingFeature\`)
+2. **Crear** branch de feature (`git checkout -b feature/AmazingFeature`)
+3. **Commit** cambios (`git commit -m 'feat: Add AmazingFeature'`)
+4. **Push** al branch (`git push origin feature/AmazingFeature`)
 5. **Abrir** Pull Request
 
 ### Convenciones de Commit
 
 Seguimos [Conventional Commits](https://www.conventionalcommits.org/):
 
-\`\`\`
+```
 feat: nueva funcionalidad
 fix: corrección de bug
 docs: cambios en documentación
@@ -191,7 +428,7 @@ style: formateo, puntos y comas
 refactor: refactorización de código
 test: agregar o modificar tests
 chore: actualizar dependencias
-\`\`\`
+```
 
 ### Code Quality
 
@@ -200,11 +437,19 @@ Los **pre-commit hooks** ejecutarán automáticamente:
 - ✅ Prettier para formateo consistente
 - ✅ Tests unitarios si aplica
 
+### Guidelines
+
+1. **Componentes**: Usar functional components con hooks
+2. **CSS**: Seguir sistema de diseño en `App.css`
+3. **PropTypes**: Definir en todos los componentes
+4. **Tests**: Agregar tests para nueva funcionalidad
+5. **Accesibilidad**: ARIA labels, navegación por teclado
+
 ---
 
 ## 📄 Licencia
 
-MIT License
+MIT License - ver archivo [LICENSE](LICENSE) para detalles
 
 ---
 
@@ -228,10 +473,10 @@ MIT License
 
 ## 🙏 Agradecimientos
 
-- A la banda que se suma cada semana
-- A los sponsors que nos bancan
-- Al Toti por fundar esto
-- A todos los que ponen onda
+- 💚 A la banda que se suma cada semana
+- 🤝 A los sponsors que nos bancan
+- ⚽ Al Toti por fundar esto
+- 🎉 A todos los que ponen onda
 
 ---
 
@@ -239,11 +484,42 @@ MIT License
 
 | Métrica | Valor |
 |---------|-------|
-| Tamaño Bundle (gzipped) | 87.88 kB |
-| Tests Pasando | 51/51 ✅ |
-| Cobertura Promedio | ~95% |
-| Score Lighthouse | 95+ |
-| Accesibilidad | WCAG AA ✅ |
+| **Tamaño Bundle** (gzipped) | 89.44 kB |
+| **Tests Pasando** | 51/51 ✅ |
+| **Cobertura Promedio** | ~95% |
+| **Score Lighthouse** | 95+ |
+| **Accesibilidad** | WCAG AA ✅ |
+| **Componentes** | 25+ |
+| **Custom Hooks** | 6 |
+| **Páginas** | 4 |
+| **Líneas de Código** | ~3,500 |
+
+---
+
+## 🗺️ Roadmap
+
+### ✅ Completado
+
+- [x] SPA completa con React + React Router
+- [x] Sistema de componentes reutilizables
+- [x] Funnel completo de sponsors
+- [x] Analytics ready
+- [x] Suite de testing
+- [x] CI/CD con pre-commit hooks
+
+### 🚧 En Progreso
+
+- [ ] Integración real con Google Analytics 4
+- [ ] Backend para formulario de contacto
+- [ ] Panel de admin para contenido
+
+### 🔮 Futuro
+
+- [ ] Sistema de login para jugadores
+- [ ] Estadísticas en tiempo real
+- [ ] App móvil (React Native)
+- [ ] Integración con redes sociales (API)
+- [ ] Sistema de pagos online para sponsors
 
 ---
 

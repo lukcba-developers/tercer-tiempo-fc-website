@@ -68,6 +68,36 @@
   margin-bottom: var(--spacing-lg);
 }
 
+.donations-hero-content .section-subtitle strong {
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.hero-alias-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--dorado);
+  margin-top: var(--spacing-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-alias-highlight .alias-icon {
+  font-size: 1.8rem;
+}
+
+.hero-alias-highlight .alias-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dorado);
+  letter-spacing: 0.5px;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
 /* Sección de Impacto */
 .impact-section {
   margin-bottom: var(--spacing-xxl);
@@ -165,7 +195,20 @@
   font-size: 1.75rem;
   color: var(--primary-green);
   text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.selector-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--verde-oscuro);
   margin-bottom: var(--spacing-xl);
+  opacity: 0.9;
+}
+
+.selector-subtitle strong {
+  color: var(--dorado);
+  font-weight: 700;
 }
 
 .donation-amounts {

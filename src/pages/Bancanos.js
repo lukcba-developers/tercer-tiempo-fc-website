@@ -218,13 +218,48 @@ const Bancanos = () => {
             </div>
           </div>
 
-          <ul className="reach-details">
-            <li>⚽ Partidos cada sábado del campeonato amateur</li>
-            <li>📱 Contenido en Instagram y redes sociales</li>
-            <li>🎉 Asados y eventos con los jugadores</li>
-            <li>🏘️ Presencia en la comunidad de Despeñaderos</li>
-            <li>📸 Videos y fotos de cada partido</li>
-          </ul>
+          <div className="reach-benefits-grid">
+            <div className="reach-benefit-card">
+              <div className="benefit-icon">⚽</div>
+              <h4 className="benefit-title">Partidos Semanales</h4>
+              <p className="benefit-desc">Cada sábado del campeonato amateur</p>
+            </div>
+            <div className="reach-benefit-card">
+              <div className="benefit-icon">📱</div>
+              <h4 className="benefit-title">Redes Sociales</h4>
+              <p className="benefit-desc">Contenido en Instagram y todas las plataformas</p>
+            </div>
+            <div className="reach-benefit-card">
+              <div className="benefit-icon">🎉</div>
+              <h4 className="benefit-title">Eventos Exclusivos</h4>
+              <p className="benefit-desc">Asados y encuentros con los jugadores</p>
+            </div>
+            <div className="reach-benefit-card">
+              <div className="benefit-icon">🏘️</div>
+              <h4 className="benefit-title">Presencia Local</h4>
+              <p className="benefit-desc">Comunidad activa en Despeñaderos</p>
+            </div>
+            <div className="reach-benefit-card">
+              <div className="benefit-icon">📸</div>
+              <h4 className="benefit-title">Cobertura Completa</h4>
+              <p className="benefit-desc">Videos y fotos profesionales de cada partido</p>
+            </div>
+            <div className="reach-benefit-card mobile-hidden">
+              <div className="benefit-icon">👕</div>
+              <h4 className="benefit-title">Merchandising</h4>
+              <p className="benefit-desc">Tu logo en camisetas y equipamiento oficial</p>
+            </div>
+            <div className="reach-benefit-card mobile-hidden">
+              <div className="benefit-icon">📢</div>
+              <h4 className="benefit-title">Difusión Permanente</h4>
+              <p className="benefit-desc">Menciones en cada publicación y evento</p>
+            </div>
+            <div className="reach-benefit-card mobile-hidden">
+              <div className="benefit-icon">🤝</div>
+              <h4 className="benefit-title">Networking Local</h4>
+              <p className="benefit-desc">Conexión con negocios y comunidad deportiva</p>
+            </div>
+          </div>
         </div>
       </section>
 

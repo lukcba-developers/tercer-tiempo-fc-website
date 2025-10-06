@@ -31,6 +31,7 @@ import WhySupport from './components/WhySupport';
 const Calendario = lazy(() => import('./pages/Calendario'));
 const Contacto = lazy(() => import('./pages/Contacto'));
 const Bancanos = lazy(() => import('./pages/Bancanos'));
+const Donaciones = lazy(() => import('./pages/Donaciones'));
 
 /**
  * Loading component for Suspense fallback
@@ -64,6 +65,7 @@ const LoadingFallback = () => (
  * 8. News - Últimas novedades
  *
  * Nota: Matches eliminado - toda info de partidos está en /calendario
+ * Nota: Donaciones ahora es una página separada en /donaciones
  */
 function HomePage() {
   return (
@@ -100,6 +102,7 @@ function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/calendario" element={<Calendario />} />
                   <Route path="/bancanos" element={<Bancanos />} />
+                  <Route path="/donaciones" element={<Donaciones />} />
                   <Route path="/contacto" element={<Contacto />} />
                 </Routes>
               </Suspense>

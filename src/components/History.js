@@ -162,17 +162,6 @@ const History = () => {
             ))}
           </div>
         </div>
-
-        <div className="history-cta">
-          <a
-            href="https://wa.me/5493513088400?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
-            className="btn btn-gold btn-lg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Unite a la Banda
-          </a>
-        </div>
       </div>
     </section>
   );

@@ -29,7 +29,12 @@ const Hero = () => {
       image: 'fans',
     },
     {
-      title: '¡Acá se patea la bocha y se cultiva la amistad!',
+      title: (
+        <>
+          <span className="title-line">¡Acá se patea la bocha</span>
+          <span className="title-line">y se cultiva la amistad!</span>
+        </>
+      ),
       subtitle: 'Desde aquel picado, ¡formamos una familia que no se achica con nada!',
       cta: '🤝 Bancá al Equipo',
       ctaAction: handleSponsorClick,
@@ -39,7 +44,7 @@ const Hero = () => {
     },
     {
       title: 'El verdadero Tercer Tiempo',
-      subtitle: 'Donde el chori y el fernet son tan importantes como el gol',
+      subtitle: 'Donde el asado y la amistad son tan importantes como el gol',
       cta: '🤝 Bancá al Equipo',
       ctaAction: handleSponsorClick,
       secondaryCta: 'Ver Partidos',
@@ -88,7 +93,7 @@ const Hero = () => {
                     {slide.cta}
                   </button>
                   <button
-                    className="btn btn-outline btn-lg hero-btn-secondary"
+                    className="btn btn-lg hero-btn-secondary"
                     onClick={slide.secondaryAction || scrollToMatches}
                     type="button"
                   >
