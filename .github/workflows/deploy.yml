@@ -34,43 +34,60 @@ jobs:
 
       # 5. Debug - Verificar credenciales FTP (sin exponer password)
       - name: Debug FTP Configuration
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           echo "🔍 Verificando configuración FTP..."
-          echo "FTP Server: ${{ secrets.FTP_SERVER }}"
-          echo "FTP Username: ${{ secrets.FTP_USERNAME }}"
-          echo "Password length: ${#FTP_PASSWORD}"
+          echo "FTP Server: ${FTP_SERVER}"
+          echo "FTP Username: ${FTP_USERNAME}"
+          echo "Password configured: $(if [ -n "$FTP_PASSWORD" ]; then echo "YES (length: ${#FTP_PASSWORD})"; else echo "NO (EMPTY!)"; fi)"
           echo "Server-dir: /public_html/"
           echo "Local-dir: ./build/"
 
           # Verificar que los secrets no estén vacíos
-          if [ -z "${{ secrets.FTP_SERVER }}" ]; then
+          if [ -z "$FTP_SERVER" ]; then
             echo "❌ ERROR: FTP_SERVER está vacío"
             exit 1
           fi
-          if [ -z "${{ secrets.FTP_USERNAME }}" ]; then
+          if [ -z "$FTP_USERNAME" ]; then
             echo "❌ ERROR: FTP_USERNAME está vacío"
             exit 1
           fi
-          if [ -z "${{ secrets.FTP_PASSWORD }}" ]; then
+          if [ -z "$FTP_PASSWORD" ]; then
             echo "❌ ERROR: FTP_PASSWORD está vacío"
             exit 1
           fi
 
           echo "✅ Todos los secrets están configurados"
 
-          # Test DNS resolution
+          # Test DNS resolution y ping
+          echo ""
           echo "🌐 Probando resolución DNS del servidor..."
-          nslookup ${{ secrets.FTP_SERVER }} || echo "⚠️ DNS lookup falló"
+          nslookup ${FTP_SERVER} || echo "⚠️ nslookup falló"
+
+          echo ""
+          echo "🔌 Intentando ping al servidor..."
+          ping -c 2 ${FTP_SERVER} || echo "⚠️ ping falló (puede estar bloqueado)"
+
+          echo ""
+          echo "🔍 Probando conexión FTP en puerto 21..."
+          nc -zv ${FTP_SERVER} 21 || echo "⚠️ Puerto 21 no responde"
 
       # 6. Deploy via FTP
       - name: Deploy to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./build/
           server-dir: /public_html/
+          port: 21
+          protocol: ftp
+          timeout: 600000
+          log-level: verbose
           dangerous-clean-slate: false
           exclude: |
             **/.git*
