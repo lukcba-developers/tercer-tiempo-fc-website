@@ -22,7 +22,12 @@ const Sponsors = () => {
           description: s.descripcion,
           logo: s.logo,
           type: s.tipo,
-          contact: s.contacto?.whatsapp || '#',
+          contact: s.contacto?.whatsapp || s.contacto?.instagram || '#',
+          contactType: s.contacto?.whatsapp
+            ? 'whatsapp'
+            : s.contacto?.instagram
+              ? 'instagram'
+              : null,
           benefits: s.beneficios,
         }));
 
@@ -107,7 +112,7 @@ const Sponsors = () => {
                     className="sponsor-contact-btn"
                     onClick={() => handleSponsorContact(sponsor)}
                   >
-                    📱 Contactar
+                    {sponsor.contactType === 'instagram' ? '📸 Instagram' : '📱 WhatsApp'}
                   </button>
                 )}
               </div>
