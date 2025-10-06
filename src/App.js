@@ -7,6 +7,8 @@ import { AppProvider } from './context';
 
 // Common Components
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import SEO from './components/SEO';
+import SEO_CONFIG from './config/seo';
 
 // Layout Components (not lazy-loaded for better UX)
 import Header from './components/Header';
@@ -70,6 +72,7 @@ const LoadingFallback = () => (
 function HomePage() {
   return (
     <>
+      <SEO {...SEO_CONFIG.home} />
       <Hero />
       <SponsorsBanner />
       {/* <SponsorsSocialProof /> */}

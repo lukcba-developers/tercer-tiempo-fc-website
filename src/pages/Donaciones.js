@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './Donaciones.css';
 import { useWhatsApp } from '../hooks';
+import SEO from '../components/SEO';
+import SEO_CONFIG from '../config/seo';
 
 /**
  * Página de Donaciones - Optimizada para conversión
@@ -77,6 +79,7 @@ const Donaciones = () => {
 
   return (
     <div className="donaciones-page">
+      <SEO {...SEO_CONFIG.donaciones} />
       {/* Hero Section - Impacto Emocional */}
       <section className="donaciones-hero">
         <div className="hero-background">

@@ -1,9 +1,12 @@
 import React from 'react';
 import './Pages.css';
+import SEO from '../components/SEO';
+import SEO_CONFIG from '../config/seo';
 
 const Contacto = () => {
   return (
     <div className="page-container">
+      <SEO {...SEO_CONFIG.contacto} />
       <div className="page-hero contacto-hero">
         <h1 className="page-title">¡Hablemos, Che!</h1>
         <p className="page-subtitle">

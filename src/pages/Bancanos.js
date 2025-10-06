@@ -7,6 +7,8 @@ import {
 } from '../utils/whatsapp';
 import Button from '../components/common/Button/Button';
 import Card from '../components/common/Card/Card';
+import SEO from '../components/SEO';
+import SEO_CONFIG from '../config/seo';
 import './Bancanos.css';
 
 const SPONSOR_PACKAGES = [
@@ -123,6 +125,7 @@ const Bancanos = () => {
 
   return (
     <div className="bancanos-page">
+      <SEO {...SEO_CONFIG.bancanos} />
       {/* Hero */}
       <section className="bancanos-hero">
         <div className="container">

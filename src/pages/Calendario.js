@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import './Pages.css';
+import SEO from '../components/SEO';
+import SEO_CONFIG from '../config/seo';
 
 const Calendario = () => {
   const [activeTab, setActiveTab] = useState('resultados');
@@ -186,6 +188,7 @@ const Calendario = () => {
 
   return (
     <div className="page-container">
+      <SEO {...SEO_CONFIG.calendario} />
       <div className="page-hero">
         <h1 className="page-title">Copa Galaxy - Zona Serie B</h1>
         <p className="page-subtitle">
