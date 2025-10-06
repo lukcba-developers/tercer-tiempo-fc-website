@@ -1,0 +1,211 @@
+/* ============================================
+   SPONSORS BANNER - Banner de logos de sponsors
+   ============================================ */
+
+.sponsors-banner {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-top: 2px solid rgba(57, 255, 20, 0.2);
+  border-bottom: 2px solid rgba(57, 255, 20, 0.2);
+  padding: 1.5rem 0;
+  margin: 3rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.sponsors-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.8) 0%,
+    transparent 10%,
+    transparent 90%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sponsors-banner-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Label de sponsors */
+.sponsors-banner-label {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  background: rgba(57, 255, 20, 0.1);
+  border-radius: 50px;
+  margin-left: 1rem;
+  white-space: nowrap;
+}
+
+.label-icon {
+  font-size: 1.2rem;
+}
+
+.label-text {
+  color: var(--verde-neon, #39ff14);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Contenedor de scroll */
+.sponsors-banner-scroll {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.sponsors-banner-track {
+  display: flex;
+  gap: 3rem;
+  animation: scroll-infinite 30s linear infinite;
+  will-change: transform;
+}
+
+/* Hover para pausar la animación */
+.sponsors-banner:hover .sponsors-banner-track {
+  animation-play-state: paused;
+}
+
+/* Items de sponsors */
+.sponsor-banner-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-width: 150px;
+  height: 80px;
+}
+
+.sponsor-banner-item:hover {
+  background: rgba(57, 255, 20, 0.1);
+  border-color: var(--verde-neon, #39ff14);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 5px 20px rgba(57, 255, 20, 0.3);
+}
+
+.sponsor-banner-logo {
+  max-width: 140px;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(0%) brightness(1);
+  transition: filter 0.3s ease;
+}
+
+.sponsor-banner-item:hover .sponsor-banner-logo {
+  filter: grayscale(0%) brightness(1.1);
+}
+
+/* Animación de scroll infinito */
+@keyframes scroll-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .sponsors-banner {
+    padding: 1rem 0;
+    margin: 2rem 0;
+  }
+
+  .sponsors-banner-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sponsors-banner-label {
+    margin-left: 0;
+    padding: 0.4rem 1rem;
+  }
+
+  .label-text {
+    font-size: 0.8rem;
+  }
+
+  .sponsors-banner-track {
+    gap: 2rem;
+    animation-duration: 20s; /* Más rápido en móvil */
+  }
+
+  .sponsor-banner-item {
+    min-width: 120px;
+    height: 60px;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .sponsor-banner-logo {
+    max-width: 110px;
+    max-height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsors-banner-track {
+    gap: 1.5rem;
+    animation-duration: 15s;
+  }
+
+  .sponsor-banner-item {
+    min-width: 100px;
+    height: 50px;
+  }
+
+  .sponsor-banner-logo {
+    max-width: 90px;
+    max-height: 40px;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+/* Reducir animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .sponsors-banner-track {
+    animation: none;
+  }
+
+  .sponsor-banner-item {
+    transition: none;
+  }
+}
+
+/* Foco para navegación con teclado */
+.sponsor-banner-item:focus {
+  outline: 2px solid var(--verde-neon, #39ff14);
+  outline-offset: 4px;
+}

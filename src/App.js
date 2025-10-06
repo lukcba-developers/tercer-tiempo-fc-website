@@ -21,6 +21,7 @@ import PlayerOfTheWeek from './components/PlayerOfTheWeek';
 import Team from './components/Team';
 // import Matches from './components/Matches';
 import Sponsors from './components/Sponsors';
+import SponsorsBanner from './components/SponsorsBanner';
 import News from './components/News';
 import History from './components/History';
 import WhySupport from './components/WhySupport';
@@ -54,12 +55,13 @@ const LoadingFallback = () => (
  * Home Page Component
  * Organización simplificada:
  * 1. Hero - Primera impresión y CTA principal
- * 2. WhySupport - Beneficios de ser sponsor
- * 3. PlayerOfTheWeek - Engagement emocional
- * 4. Team - La banda (con accordion para reducir scroll)
- * 5. Sponsors - Sponsors actuales
- * 6. History - Storytelling del club
- * 7. News - Últimas novedades
+ * 2. SponsorsBanner - Banner de logos de sponsors (nuevo!)
+ * 3. WhySupport - Beneficios de ser sponsor
+ * 4. PlayerOfTheWeek - Engagement emocional
+ * 5. Team - La banda (con accordion para reducir scroll)
+ * 6. Sponsors - Sponsors actuales
+ * 7. History - Storytelling del club
+ * 8. News - Últimas novedades
  *
  * Nota: Matches eliminado - toda info de partidos está en /calendario
  */
@@ -67,6 +69,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <SponsorsBanner />
       {/* <SponsorsSocialProof /> */}
       <WhySupport />
       {/* <Matches /> */}

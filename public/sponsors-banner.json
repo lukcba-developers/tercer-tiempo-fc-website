@@ -1,0 +1,25 @@
+{
+  "sponsors": [
+    {
+      "id": 1,
+      "nombre": "Ramos Generales Pub",
+      "logo": "/logos-sponsors/logo-ramos-generales.png",
+      "link": "https://www.instagram.com/ramosgeneralespub/",
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "De Pasarela - Beer Truck",
+      "logo": "/logos-sponsors/logo-de-pasarela.png",
+      "link": "https://www.instagram.com/de__pasarela/",
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "D. Ledesma - Peluquería",
+      "logo": "/logos-sponsors/logo-pelu-dl.png",
+      "link": "https://wa.me/5493516533444?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC",
+      "activo": true
+    }
+  ]
+}
