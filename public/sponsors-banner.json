@@ -20,6 +20,13 @@
       "logo": "/logos-sponsors/logo-pelu-dl.png",
       "link": "https://wa.me/5493516533444?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC",
       "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "Alupon",
+      "logo": "/logos-sponsors/logo-alupon.jpeg",
+      "link": "https://linktr.ee/alupon",
+      "activo": true
     }
   ]
 }

@@ -72,7 +72,7 @@ const Footer = () => {
             </p>
             <p className="contact-item">
               <span className="icon">📞</span>
-              +54 351 460 3456
+              +54 9 351 3088400
             </p>
           </div>
 

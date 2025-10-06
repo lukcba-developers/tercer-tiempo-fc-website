@@ -43,15 +43,17 @@
     },
     {
       "id": 4,
-      "nombre": "Yutiel",
-      "apellido": "Cortes",
-      "nombreCompleto": "Yutiel Cortes",
-      "apodo": "El Cerebro",
+      "nombre": "Brian",
+      "apellido": "Maldonado",
+      "nombreCompleto": "Brian Maldonado",
+      "apodo": null,
       "posicion": "Mediocampista",
       "numero": null,
-      "foto": "/fotos-jugadores/yutiel-cortes.jpg",
-      "descripcion": "Es como semáforo de pueblo... **te frena, pero te deja pensar**.",
-      "descripcionCorta": "Te frena, pero te deja pensar",
+      "foto": "/fotos-jugadores/brian-maldonado.jpg",
+      "descripcion": "Crack dentro y fuera de la cancha... **el que diga lo contrario miente**.",
+      "descripcionCorta": "Crack dentro y fuera de la cancha",
+      "email": "Briiann9142424@gmail.com",
+      "telefono": "43606633",
       "activo": true
     },
     {
@@ -95,19 +97,6 @@
     },
     {
       "id": 8,
-      "nombre": "Dario",
-      "apellido": "Ledesma",
-      "nombreCompleto": "Dario Ledesma",
-      "apodo": "El Motor",
-      "posicion": "Mediocampista",
-      "numero": null,
-      "foto": "/fotos-jugadores/dario-ledesma.jpg",
-      "descripcion": "Es como el pan del asado... **siempre está, pero nadie le agradece hasta que falta**.",
-      "descripcionCorta": "Nadie le agradece hasta que falta",
-      "activo": true
-    },
-    {
-      "id": 9,
       "nombre": "Javier Ezequiel",
       "apellido": "Carranza",
       "nombreCompleto": "Javier Ezequiel Carranza",
@@ -120,7 +109,7 @@
       "activo": true
     },
     {
-      "id": 10,
+      "id": 9,
       "nombre": "Felipe",
       "apellido": "Mischis",
       "nombreCompleto": "Felipe Mischis",
@@ -133,7 +122,7 @@
       "activo": true
     },
     {
-      "id": 11,
+      "id": 10,
       "nombre": "Gabriel",
       "apellido": "Quinteros",
       "nombreCompleto": "Gabriel Quinteros",
@@ -146,7 +135,7 @@
       "activo": true
     },
     {
-      "id": 12,
+      "id": 11,
       "nombre": "Lucas",
       "apellido": "Benavidez",
       "nombreCompleto": "Lucas Benavidez",
@@ -157,12 +146,27 @@
       "descripcion": "Es como pala de punta... **vive en la tierra, pero te saca de cualquier pozo, culia'o**.",
       "descripcionCorta": "Vive en la tierra, pero te saca de cualquier pozo",
       "activo": true
+    },
+    {
+      "id": 12,
+      "nombre": "Eder",
+      "apellido": "Gonzalez",
+      "nombreCompleto": "Eder Gonzalez",
+      "apodo": "El Fachero",
+      "posicion": "Defensa",
+      "numero": null,
+      "foto": "/fotos-jugadores/eder-gonzalez.jpg",
+      "descripcion": "Es como choripán completo... **negrito, fachero y le gustan las gorditas, ¡un campeón!**",
+      "descripcionCorta": "Negrito, fachero y le gustan las gorditas",
+      "email": "Pola25577@gmail.com",
+      "telefono": "39174872",
+      "activo": true
     }
   ],
   "posiciones": {
     "Arquero": ["Lucas Benavidez"],
-    "Defensa": ["Cristian Suppo", "Edgar Damian Maldonado", "Diego Farias", "Felipe Mischis"],
-    "Mediocampista": ["Marcos Galindez", "Yutiel Cortes", "Dario Ledesma", "Javier Ezequiel Carranza"],
+    "Defensa": ["Cristian Suppo", "Edgar Damian Maldonado", "Diego Farias", "Felipe Mischis", "Eder Gonzalez"],
+    "Mediocampista": ["Marcos Galindez", "Brian Maldonado", "Javier Ezequiel Carranza"],
     "Delantero": ["Pedro Dominguez", "Maico Carranza", "Gabriel Quinteros"]
   },
   "estadisticasEquipo": {

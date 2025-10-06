@@ -1,7 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './History.css';
 
 const History = () => {
+  const [legendarios, setLegendarios] = useState([]);
+
+  useEffect(() => {
+    fetch('/legendarios.json')
+      .then((response) => response.json())
+      .then((data) => setLegendarios(data.legendarios))
+      .catch((error) => console.error('Error loading legendarios:', error));
+  }, []);
+
   const milestones = [
     {
       year: 'Enero 2025',
@@ -40,41 +49,6 @@ const History = () => {
     },
   ];
 
-  const legends = [
-    {
-      name: 'El Toti Rodríguez',
-      role: 'Fundador y Asador Oficial',
-      stats: 'El del asado del miércoles. Sin él no existiríamos.',
-      years: 'Desde enero 2025',
-      achievements: ['Mejor asado 2025', 'Nunca faltó un sábado', 'Record: 3 goles de chilena'],
-    },
-    {
-      name: "Fede 'La Muralla'",
-      role: 'Arquero Legendario',
-      stats: '30+ penales atajados (contando los picados)',
-      years: '2025-presente',
-      achievements: [
-        'Valla menos vencida 2023',
-        'Atajó 3 penales seguidos borracho',
-        'Nunca se lesionó',
-      ],
-    },
-    {
-      name: "Juan 'El Profe'",
-      role: 'DT y Alma del Equipo',
-      stats: '1 copa ganada, 0 expulsiones, 100 puteadas',
-      years: '2025-presente',
-      achievements: ['Mejor DT 2025', 'Inventó la formación 2-3-5', 'Motivador oficial'],
-    },
-    {
-      name: "Pablo 'El Negro'",
-      role: 'Goleador y Cebador',
-      stats: '15+ goles, 30+ fernets preparados',
-      years: '2025-presente',
-      achievements: ['Goleador 2025', 'Mejor fernet de Despeñaderos', 'Hat-trick en una final'],
-    },
-  ];
-
   const values = [
     {
       icon: '🤝',
@@ -105,20 +79,7 @@ const History = () => {
   return (
     <section id="history" className="history section">
       <div className="container">
-        <h2 className="section-title">De 5 pibes con una pelota a 15+ locos que no paran</h2>
-
-        {/* Hook emocional - Intro storytelling */}
-        <div className="history-intro">
-          <p className="intro-text">
-            Un miércoles cualquiera de enero 2025, el Toti juntó 5 pibes en un asado random. Entre
-            el vino y el chorizo, alguien dijo:{' '}
-            <strong>"¿Y si armamos un equipo de verdad, che?"</strong>
-          </p>
-          <p className="intro-highlight">
-            Hoy somos más de 15. Ganamos una copa. Y no paramos de crecer.
-          </p>
-          <p className="intro-tagline">Esta es nuestra historia.</p>
-        </div>
+        <h2 className="section-title">Nuestra Historia</h2>
 
         <div className="history-hero">
           <img
@@ -166,37 +127,39 @@ const History = () => {
         <div className="legends">
           <h3 className="legends-title">Las Leyendas del Equipo</h3>
           <div className="legends-grid">
-            {legends.map((legend, index) => (
-              <div key={index} className="legend-card">
+            {legendarios.map((legend) => (
+              <div key={legend.id} className="legend-card">
                 <div className="legend-avatar">
-                  <div className="avatar-placeholder">⭐</div>
+                  <img
+                    src={legend.foto}
+                    alt={legend.nombreCompleto}
+                    className="legend-photo"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div className="avatar-placeholder" style={{ display: 'none' }}>
+                    ⭐
+                  </div>
                 </div>
-                <h4 className="legend-name">{legend.name}</h4>
-                <p className="legend-role">{legend.role}</p>
-                <p className="legend-stats">{legend.stats}</p>
-                <p className="legend-years">{legend.years}</p>
-                {legend.achievements && (
+                <h4 className="legend-name">{legend.nombreCompleto}</h4>
+                <p className="legend-role">{legend.apodo}</p>
+                <p className="legend-stats">
+                  {legend.posicion} {legend.numero ? `#${legend.numero}` : ''}
+                </p>
+                <p className="legend-years">{legend.temporadas.join(' - ')}</p>
+                {legend.logros && (
                   <div className="legend-achievements">
-                    {legend.achievements.map((achievement, idx) => (
+                    {legend.logros.map((logro, idx) => (
                       <span key={idx} className="achievement-badge">
-                        {achievement}
+                        {logro}
                       </span>
                     ))}
                   </div>
                 )}
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Cierre con proyección - Lo que viene */}
-        <div className="history-future">
-          <div className="future-content">
-            <h3 className="future-title">¿Lo Próximo?</h3>
-            <p className="future-description">
-              Un cuadro propio. Más fechas. Más risas. Más fernet.
-            </p>
-            <p className="future-question">¿Querés ser parte de lo que viene?</p>
           </div>
         </div>
 

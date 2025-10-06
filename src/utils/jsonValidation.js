@@ -194,7 +194,6 @@ export const validateJugadorPlantel = (jugador) => {
     'nombre',
     'apellido',
     'nombreCompleto',
-    'apodo',
     'posicion',
     'descripcion',
     'descripcionCorta',
@@ -224,8 +223,11 @@ export const validateJugadorPlantel = (jugador) => {
     errors.push('nombreCompleto debe ser un string no vacío');
   }
 
-  if (typeof jugador.apodo !== 'string' || jugador.apodo.trim() === '') {
-    errors.push('apodo debe ser un string no vacío');
+  if (
+    jugador.apodo !== null &&
+    (typeof jugador.apodo !== 'string' || jugador.apodo.trim() === '')
+  ) {
+    errors.push('apodo debe ser un string no vacío o null');
   }
 
   // Validar posición

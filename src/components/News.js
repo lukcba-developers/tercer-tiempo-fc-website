@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './News.css';
 
 const News = () => {
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState('');
+
   const news = [
     {
       id: 1,
@@ -22,24 +26,6 @@ const News = () => {
       category: 'Los Picados',
       image: 'match',
     },
-    {
-      id: 3,
-      title: '¡Pintamos la canchita! Se juntó la banda y quedó como nueva',
-      excerpt:
-        'Entre todos le dimos una manito de pintura a los arcos y arreglamos las redes. El Turco trajo el asado para todos.',
-      date: 'Hace 3 días',
-      category: 'La Banda',
-      image: 'facility',
-    },
-    {
-      id: 4,
-      title: 'Los pibes del barrio ya somos 50 locos',
-      excerpt:
-        'Empezamos siendo 11 y mirá ahora negro. Ya no entramos en La Gran 7, vamos a tener que conseguir cancha más grande.',
-      date: 'Hace 5 días',
-      category: 'Los Pibes',
-      image: 'youth',
-    },
   ];
 
   const getImagePlaceholder = (type) => {
@@ -50,6 +36,33 @@ const News = () => {
       youth: '🍻',
     };
     return placeholders[type] || '📰';
+  };
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+
+    if (!email || !email.includes('@')) {
+      setSubmitMessage('⚠️ Por favor ingresá un email válido');
+      setTimeout(() => setSubmitMessage(''), 3000);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Crear mensaje para WhatsApp
+    const mensaje = `🔔 Nueva suscripción al Newsletter!\n\nEmail: ${email}\n\nQuiere recibir las novedades del equipo.`;
+    const whatsappLink = `https://wa.me/5493513088400?text=${encodeURIComponent(mensaje)}`;
+
+    // Abrir WhatsApp
+    window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+
+    // Mostrar mensaje de éxito
+    setSubmitMessage('✅ ¡Listo! Te agregamos a la lista');
+    setEmail('');
+    setIsSubmitting(false);
+
+    // Limpiar mensaje después de 5 segundos
+    setTimeout(() => setSubmitMessage(''), 5000);
   };
 
   return (
@@ -84,19 +97,27 @@ const News = () => {
           <div className="newsletter-content">
             <h3>¡Que no te cuenten nada! Suscribite a las novedades</h3>
             <p>Te mandamos las últimas de la banda directo al mail, sin chamuyo</p>
-            <form className="newsletter-form">
-              <input type="email" placeholder="Tirame tu mail acá" className="newsletter-input" />
-              <button type="submit" className="btn btn-gold">
-                ¡Me Sumo a la lista!
+            <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+              <input
+                type="email"
+                placeholder="Tirame tu mail acá"
+                className="newsletter-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={isSubmitting}
+              />
+              <button type="submit" className="btn btn-gold" disabled={isSubmitting}>
+                {isSubmitting ? 'Enviando...' : '¡Me Sumo a la lista!'}
               </button>
             </form>
+            {submitMessage && (
+              <p className="newsletter-message" style={{ marginTop: '10px', fontWeight: 'bold' }}>
+                {submitMessage}
+              </p>
+            )}
             <p className="newsletter-privacy">🔒 Tranqui, no vendemos tu data ni te spameamos.</p>
           </div>
-        </div>
-
-        <div className="news-actions">
-          <button className="btn btn-primary">Ver Todo el Chisme</button>
-          <button className="btn btn-outline">Las Viejas Historias</button>
         </div>
       </div>
     </section>

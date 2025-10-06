@@ -14,7 +14,7 @@ const SPONSOR_PACKAGES = [
     id: 'colaborador',
     name: 'Amigo del Equipo',
     price: '$20.000',
-    period: 'por año',
+    period: 'por mes',
     benefits: [
       'Logo en sitio web oficial',
       'Mención en redes sociales',
@@ -26,7 +26,7 @@ const SPONSOR_PACKAGES = [
     id: 'oficial',
     name: 'Sponsor Oficial',
     price: '$35.000',
-    period: 'por año',
+    period: 'por mes',
     benefits: [
       'Todo lo anterior',
       'Logo destacado en banner de inicio',
@@ -40,7 +40,7 @@ const SPONSOR_PACKAGES = [
     id: 'principal',
     name: 'Sponsor Principal',
     price: '$50.000',
-    period: 'por año',
+    period: 'por mes',
     benefits: [
       'Todo lo anterior',
       'Logo principal en sitio web',

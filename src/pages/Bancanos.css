@@ -1,11 +1,6 @@
 .bancanos-page {
   min-height: 100vh;
-  background: linear-gradient(
-    135deg,
-    var(--fondo-claro) 0%,
-    var(--white) 50%,
-    var(--fondo-claro) 100%
-  );
+  background: #0a0a0a;
 }
 
 /* Hero Section */
@@ -82,13 +77,14 @@
 /* Sponsor Packages */
 .sponsor-packages {
   padding: var(--spacing-xxl) var(--spacing-md);
+  background: #0a0a0a;
 }
 
 .section-title {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 900;
   text-align: center;
-  color: var(--verde-oscuro);
+  color: var(--verde-claro);
   margin-bottom: var(--spacing-xl);
   text-transform: uppercase;
   font-family: var(--font-heading);
@@ -110,6 +106,7 @@
     transform 0.3s ease,
     box-shadow 0.3s ease;
   border: 2px solid var(--verde-medio);
+  background: #1a1a1a;
 }
 
 .package-card:hover {
@@ -133,7 +130,7 @@
 .package-name {
   font-size: var(--font-size-xl);
   font-weight: 700;
-  color: var(--verde-oscuro);
+  color: var(--verde-claro);
   margin-bottom: var(--spacing-md);
 }
 
@@ -153,7 +150,7 @@
 
 .period {
   font-size: var(--font-size-sm);
-  color: var(--gris-oscuro);
+  color: rgba(255, 255, 255, 0.6);
   margin-top: var(--spacing-xs);
 }
 
@@ -171,6 +168,7 @@
   margin-bottom: var(--spacing-sm);
   font-size: var(--font-size-md);
   line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .benefits-list .check {
@@ -181,7 +179,7 @@
 /* Testimonials */
 .testimonials-section {
   padding: var(--spacing-xxl) var(--spacing-md);
-  background: var(--fondo-claro);
+  background: #111111;
 }
 
 .testimonials-grid {
@@ -194,7 +192,7 @@
 
 .testimonial-card {
   padding: var(--spacing-lg);
-  background: var(--white);
+  background: #1a1a1a;
   border-left: 4px solid var(--dorado);
 }
 
@@ -202,19 +200,20 @@
   font-size: var(--font-size-md);
   font-style: italic;
   line-height: 1.6;
-  color: var(--gris-oscuro);
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: var(--spacing-md);
 }
 
 .testimonial-author {
   font-size: var(--font-size-sm);
-  color: var(--verde-oscuro);
+  color: var(--verde-claro);
   font-weight: 600;
 }
 
 /* Reach Section */
 .reach-section {
   padding: var(--spacing-xxl) var(--spacing-md);
+  background: #0a0a0a;
 }
 
 .stats-grid {
@@ -259,12 +258,13 @@
   font-size: var(--font-size-md);
   padding: var(--spacing-sm);
   margin-bottom: var(--spacing-xs);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* FAQs */
 .faqs-section {
   padding: var(--spacing-xxl) var(--spacing-md);
-  background: var(--fondo-claro);
+  background: #111111;
 }
 
 .faqs-list {
@@ -274,9 +274,10 @@
 
 .faq-item {
   margin-bottom: var(--spacing-md);
-  background: var(--white);
+  background: #1a1a1a;
   border-radius: 12px;
   overflow: hidden;
+  border: 1px solid rgba(57, 255, 20, 0.2);
 }
 
 .faq-question {
@@ -286,8 +287,8 @@
   align-items: center;
   padding: var(--spacing-md);
   border: none;
-  background: var(--white);
-  color: var(--verde-oscuro);
+  background: #1a1a1a;
+  color: var(--verde-claro);
   font-size: var(--font-size-md);
   font-weight: 600;
   font-family: var(--font-primary);
@@ -297,7 +298,7 @@
 }
 
 .faq-question:hover {
-  background: var(--fondo-claro);
+  background: rgba(57, 255, 20, 0.1);
 }
 
 .faq-icon {
@@ -307,7 +308,7 @@
 
 .faq-answer {
   padding: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
-  color: var(--gris-oscuro);
+  color: rgba(255, 255, 255, 0.8);
   line-height: 1.6;
   animation: slideDown 0.3s ease;
 }

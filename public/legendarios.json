@@ -1,0 +1,46 @@
+{
+  "legendarios": [
+    {
+      "id": 1,
+      "nombre": "Dario",
+      "apellido": "Ledesma",
+      "nombreCompleto": "Dario Ledesma",
+      "apodo": "El Último 10",
+      "posicion": "Mediocampista",
+      "numero": 10,
+      "foto": "/fotos-leyendas/dario-ledesma.jpg",
+      "descripcion": "Es como tango bien bailado... **puro gambeta, toque fino y magia, el último 10 de verdad**.",
+      "descripcionCorta": "El último 10 de verdad",
+      "temporadas": ["2024", "2025"],
+      "logros": ["Cerebro del equipo", "Genio con la pelota", "Goleador histórico"]
+    },
+    {
+      "id": 2,
+      "nombre": "Martin",
+      "apellido": "Godoy",
+      "nombreCompleto": "Martin Godoy",
+      "apodo": "El Comandante",
+      "posicion": "Delantero",
+      "numero": null,
+      "foto": "/fotos-leyendas/martin-godoy.jpg",
+      "descripcion": "Delantero imparable que comandaba el ataque. Líder en la cancha y en el vestuario.",
+      "descripcionCorta": "Comandante del ataque, ídolo total",
+      "temporadas": ["2024", "2025"],
+      "logros": ["Comandante del equipo", "Líder goleador", "Ídolo de la hinchada"]
+    },
+    {
+      "id": 3,
+      "nombre": "Tomas",
+      "apellido": "Olmos",
+      "nombreCompleto": "Tomas Olmos",
+      "apodo": "El Histórico",
+      "posicion": "Delantero",
+      "numero": 8,
+      "foto": "/fotos-leyendas/tomas-olmos.jpg",
+      "descripcion": "Delantero letal con el 8 en la espalda. Goles, asistencias y alma de crack.",
+      "descripcionCorta": "Delantero letal con alma de crack",
+      "temporadas": ["2024", "2025"],
+      "logros": ["Máximo goleador de la historia", "Hat-trick en finales", "Leyenda viva"]
+    }
+  ]
+}

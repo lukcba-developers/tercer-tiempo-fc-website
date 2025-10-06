@@ -21,58 +21,63 @@
     },
     {
       "id": 5,
-      "nombre": "Kiosco La Esquina",
+      "nombre": "🔓 Espacio Disponible",
       "categoria": "Comercio",
-      "eslogan": "Siempre frescos para vos",
-      "descripcion": "Siempre con las gaseosas frías para después del partido",
-      "logo": "🥤",
+      "eslogan": "¡Tu negocio puede estar acá!",
+      "descripcion": "Este espacio está disponible para sponsors que quieran apoyar al equipo. Contactanos para más info.",
+      "logo": "📢",
       "tipo": "colaborador",
       "contacto": {},
-      "beneficios": "Crédito para la banda en fechas especiales"
+      "beneficios": "Contactá para conocer los beneficios"
     },
     {
       "id": 6,
-      "nombre": "Ferretería El Martillo",
+      "nombre": "Alupon",
       "categoria": "Servicios",
-      "eslogan": "Herramientas para todo",
-      "descripcion": "Nos ayuda con el mantenimiento de la cancha",
-      "logo": "🔨",
+      "eslogan": "Aluminio y PVC de calidad",
+      "descripcion": "Fabricante mayorista y minorista de aberturas de Aluminio y PVC. Envíos a todo el país. Cotizaciones sin cargo.",
+      "logo": "/logos-sponsors/logo-alupon.jpeg",
       "tipo": "colaborador",
-      "contacto": {},
-      "beneficios": "Herramientas y materiales a precio de costo"
+      "contacto": {
+        "telefono": "3518586743",
+        "web": "https://aluponaberturas.com",
+        "instagram": "https://www.instagram.com/aluponaberturas/",
+        "linktree": "https://linktr.ee/alupon"
+      },
+      "beneficios": "Descuentos especiales para la banda y seguidores de Tercer Tiempo FC"
     },
     {
       "id": 7,
-      "nombre": "Farmacia San Martín",
+      "nombre": "🔓 Espacio Disponible",
       "categoria": "Salud",
-      "eslogan": "Tu salud es nuestra prioridad",
-      "descripcion": "Botiquín siempre completo gracias a ellos",
-      "logo": "⚕️",
+      "eslogan": "¡Tu negocio puede estar acá!",
+      "descripcion": "Este espacio está disponible para sponsors que quieran apoyar al equipo. Contactanos para más info.",
+      "logo": "📢",
       "tipo": "colaborador",
       "contacto": {},
-      "beneficios": "Descuentos en productos deportivos"
+      "beneficios": "Contactá para conocer los beneficios"
     },
     {
       "id": 8,
-      "nombre": "Taller Mecánico El Checo",
+      "nombre": "🔓 Espacio Disponible",
       "categoria": "Servicios",
-      "eslogan": "Mecánica de confianza",
-      "descripcion": "Mantiene andando las motos de la banda",
-      "logo": "🔧",
+      "eslogan": "¡Tu negocio puede estar acá!",
+      "descripcion": "Este espacio está disponible para sponsors que quieran apoyar al equipo. Contactanos para más info.",
+      "logo": "📢",
       "tipo": "amigo",
       "contacto": {},
-      "beneficios": "Service gratuito para miembros del equipo"
+      "beneficios": "Contactá para conocer los beneficios"
     },
     {
       "id": 9,
-      "nombre": "Peluquería El Tigre",
+      "nombre": "🔓 Espacio Disponible",
       "categoria": "Servicios",
-      "eslogan": "Estilo que se nota",
-      "descripcion": "Nos deja presentables para las fotos del equipo",
-      "logo": "✂️",
+      "eslogan": "¡Tu negocio puede estar acá!",
+      "descripcion": "Este espacio está disponible para sponsors que quieran apoyar al equipo. Contactanos para más info.",
+      "logo": "📢",
       "tipo": "amigo",
       "contacto": {},
-      "beneficios": "Corte gratis el día del partido"
+      "beneficios": "Contactá para conocer los beneficios"
     },
     {
       "id": 10,
