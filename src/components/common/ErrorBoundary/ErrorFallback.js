@@ -43,7 +43,7 @@ const ErrorFallbackComponent = ({ error, errorInfo, resetError }) => {
         <div className="error-help">
           <p>Si el problema persiste, contactanos por WhatsApp</p>
           <a
-            href="https://wa.me/5493512345678?text=Hola!%20Tengo%20un%20problema%20en%20la%20web"
+            href="https://wa.me/5493513088400?text=Hola!%20Tengo%20un%20problema%20en%20la%20web"
             className="btn btn-gold btn-sm"
             target="_blank"
             rel="noopener noreferrer"

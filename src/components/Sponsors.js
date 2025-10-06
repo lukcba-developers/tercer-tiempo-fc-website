@@ -149,11 +149,11 @@ const Sponsors = () => {
           </div>
         </div>
 
-        {/* Amigos del Club */}
+        {/* Amigos del Equipo */}
         <div className="sponsors-category">
           <h3 className="category-title">
             <span className="category-icon">💚</span>
-            Amigos del Club
+            Amigos del Equipo
           </h3>
           <div className="sponsors-grid amigos">
             {getSponsorsByType('amigo').map((sponsor) => (

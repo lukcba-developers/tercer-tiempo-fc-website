@@ -229,12 +229,12 @@ const Donations = () => {
         <div className="whatsapp-cta">
           <h3>¿Tenés dudas? ¡Hablemos por WhatsApp!</h3>
           <a
-            href="https://wa.me/5493512345678"
+            href="https://wa.me/5493513088400"
             className="btn btn-primary btn-lg"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>📱</span> Escribinos al +54 9 351 234-5678
+            <span>📱</span> Escribinos al +54 9 351 3088400
           </a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 // Contact Information
 export const CONTACT = {
-  WHATSAPP: '5493512345678',
-  WHATSAPP_DISPLAY: '+54 9 351 234-5678',
+  WHATSAPP: '5493513088400',
+  WHATSAPP_DISPLAY: '+54 9 351 3088400',
   EMAIL: 'info@tercertiempofc.com',
   ADDRESS: 'Despeñaderos, Córdoba, Argentina',
 };
@@ -35,7 +35,7 @@ export const STADIUM_INFO = {
 // Navigation Items
 export const NAV_ITEMS = [
   { id: 1, label: 'Inicio', href: '/', isRoute: true },
-  { id: 2, label: 'El Club', href: '#team', isRoute: false },
+  { id: 2, label: 'El Equipo', href: '#team', isRoute: false },
   { id: 3, label: 'Partidos', href: '/calendario', isRoute: true },
   { id: 4, label: '🤝 Bancanos', href: '/bancanos', isRoute: true, special: true },
   { id: 5, label: 'Contacto', href: '/contacto', isRoute: true },
@@ -48,7 +48,7 @@ export const DONATION_TIERS = [
     name: 'Hincha de Corazón',
     amount: 500,
     icon: '💚',
-    benefits: ['Sticker del club', 'Shoutout en redes', 'Nuestro agradecimiento eterno'],
+    benefits: ['Sticker del equipo', 'Shoutout en redes', 'Nuestro agradecimiento eterno'],
   },
   {
     id: 2,
@@ -57,7 +57,7 @@ export const DONATION_TIERS = [
     icon: '⭐',
     benefits: [
       'Todo lo anterior',
-      'Remera oficial del club',
+      'Remera oficial del equipo',
       'Invitación a partidos amistosos',
       'Acceso al grupo de WhatsApp',
     ],
@@ -72,7 +72,7 @@ export const DONATION_TIERS = [
       'Todo lo anterior',
       'Tu nombre en la camiseta oficial',
       'Asado post-partido garantizado',
-      'Voz y voto en decisiones del club',
+      'Voz y voto en decisiones del equipo',
       'Copa personalizada con tu nombre',
     ],
   },

@@ -17,7 +17,7 @@ const Hero = () => {
     {
       title: 'La banda que no para de crecer',
       subtitle: '15+ locos, ∞ risas, puro fútbol amateur',
-      cta: '🤝 Bancá al Club',
+      cta: '🤝 Bancá al Equipo',
       ctaAction: handleSponsorClick,
       secondaryCta: 'Conocé más',
       secondaryAction: () => {
@@ -31,7 +31,7 @@ const Hero = () => {
     {
       title: '¡Acá se patea la bocha y se cultiva la amistad!',
       subtitle: 'Desde aquel picado, ¡formamos una familia que no se achica con nada!',
-      cta: '🤝 Bancá al Club',
+      cta: '🤝 Bancá al Equipo',
       ctaAction: handleSponsorClick,
       secondaryCta: '¿Cuándo jugamos?',
       secondaryAction: () => navigate('/calendario'),
@@ -40,7 +40,7 @@ const Hero = () => {
     {
       title: 'El verdadero Tercer Tiempo',
       subtitle: 'Donde el chori y el fernet son tan importantes como el gol',
-      cta: '🤝 Bancá al Club',
+      cta: '🤝 Bancá al Equipo',
       ctaAction: handleSponsorClick,
       secondaryCta: 'Ver Partidos',
       secondaryAction: () => navigate('/calendario'),

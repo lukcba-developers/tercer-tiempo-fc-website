@@ -28,7 +28,7 @@ const History = () => {
       year: 'Junio 2025',
       title: '¡Somos Más de 15!',
       description:
-        'La banda crece sin parar. El asado post-partido se vuelve tradición. Empiezan a llegar los primeros sponsors locales. Ya no somos solo un grupo, somos un club de verdad.',
+        'La banda crece sin parar. El asado post-partido se vuelve tradición. Empiezan a llegar los primeros sponsors locales. Ya no somos solo un grupo, somos un equipo de verdad.',
       icon: '🎯',
     },
     {
@@ -164,7 +164,7 @@ const History = () => {
         </div>
 
         <div className="legends">
-          <h3 className="legends-title">Las Leyendas del Club</h3>
+          <h3 className="legends-title">Las Leyendas del Equipo</h3>
           <div className="legends-grid">
             {legends.map((legend, index) => (
               <div key={index} className="legend-card">
@@ -202,7 +202,7 @@ const History = () => {
 
         <div className="history-cta">
           <a
-            href="https://wa.me/5493512345678?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
+            href="https://wa.me/5493513088400?text=Hola!%20Quiero%20sumarme%20al%20equipo!"
             className="btn btn-gold btn-lg"
             target="_blank"
             rel="noopener noreferrer"

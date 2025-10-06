@@ -57,7 +57,7 @@ const TESTIMONIALS = [
   },
   {
     id: 2,
-    text: 'Nos recomendó un amigo del club y la verdad que vale la pena. Conseguimos varios clientes nuevos de Despeñaderos.',
+    text: 'Nos recomendó un amigo del equipo y la verdad que vale la pena. Conseguimos varios clientes nuevos de Despeñaderos.',
     author: 'Martín',
     business: 'Deportes Córdoba',
   },

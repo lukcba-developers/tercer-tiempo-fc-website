@@ -19,12 +19,12 @@ const Contacto = () => {
               <h3>WhatsApp</h3>
               <p>La forma más rápida de contactarnos</p>
               <a
-                href="https://wa.me/5493512345678"
+                href="https://wa.me/5493513088400"
                 className="btn btn-gold"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                +54 9 351 234-5678
+                +54 9 351 3088400
               </a>
             </div>
 
@@ -148,7 +148,7 @@ const Contacto = () => {
           <h3>¿Qué esperás?</h3>
           <p>Dale que la banda te está esperando</p>
           <a
-            href="https://wa.me/5493512345678?text=Hola!%20Quiero%20info%20sobre%20el%20equipo"
+            href="https://wa.me/5493513088400?text=Hola!%20Quiero%20info%20sobre%20el%20equipo"
             className="btn btn-gold btn-lg"
             target="_blank"
             rel="noopener noreferrer"

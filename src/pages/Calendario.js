@@ -358,7 +358,7 @@ const Calendario = () => {
         <div className="cta-section">
           <h3>¿Querés venir a alentar?</h3>
           <p>Vení a la cancha, che. Bancá a la banda los sábados</p>
-          <a href="https://wa.me/5493512345678" className="btn btn-gold btn-lg">
+          <a href="https://wa.me/5493513088400" className="btn btn-gold btn-lg">
             ¡Consultá dónde jugamos!
           </a>
         </div>
