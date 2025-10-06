@@ -33,7 +33,7 @@ Botón verde: [New repository secret]
 │                                         │
 │ Secret *                                │
 │ ┌─────────────────────────────────────┐ │
-│ │ ftp.tudominio.com                   │ │
+│ │ ftp.tercertiempofc.com              │ │
 │ └─────────────────────────────────────┘ │
 │                                         │
 │           [Add secret]                  │
@@ -60,7 +60,7 @@ Secret: ftp.tercertiempofc.com
 │                                         │
 │ Secret *                                │
 │ ┌─────────────────────────────────────┐ │
-│ │ webmaster@tudominio.com             │ │
+│ │ webmaster@tercertiempofc.com        │ │
 │ └─────────────────────────────────────┘ │
 │                                         │
 │           [Add secret]                  │
@@ -138,8 +138,8 @@ Repository secrets
 4. Buscar o crear cuenta FTP
    ↓
 5. Copiar:
-   - Server: ftp.tudominio.com
-   - Username: tu_usuario@tudominio.com
+   - Server: ftp.tercertiempofc.com
+   - Username: tu_usuario@tercertiempofc.com
    - Password: (la que configuraste)
 ```
 
@@ -167,12 +167,12 @@ Antes de configurar GitHub, podés probar con FileZilla:
 3. Ir a: File → Site Manager
 4. [New Site]
 5. Ingresar:
-   - Host: ftp.tudominio.com
+   - Host: ftp.tercertiempofc.com
    - Port: 21
    - Protocol: FTP
    - Encryption: Use explicit FTP over TLS
    - Logon Type: Normal
-   - User: usuario@tudominio.com
+   - User: usuario@tercertiempofc.com
    - Password: tu_password
 6. [Connect]
 ```
@@ -202,7 +202,7 @@ FTPSERVER     ✅ (sin espacios)
 
 **Verificar:**
 - ✅ Servidor FTP correcto (sin `ftp://` ni `https://`)
-- ✅ Usuario incluye `@tudominio.com`
+- ✅ Usuario incluye `@tercertiempofc.com`
 - ✅ Password sin espacios al inicio/final
 - ✅ Puerto 21 (default) está abierto
 

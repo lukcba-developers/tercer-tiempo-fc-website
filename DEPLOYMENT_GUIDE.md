@@ -28,8 +28,8 @@ Esta guía te lleva paso a paso para configurar deployment automático con cada 
 4. Crear una nueva cuenta FTP (o usar la existente)
 
 **Datos que necesitás:**
-- 📡 **FTP Server**: `ftp.tudominio.com` (o la IP del servidor)
-- 👤 **FTP Username**: `usuario@tudominio.com`
+- 📡 **FTP Server**: `ftp.tercertiempofc.com` (o la IP del servidor)
+- 👤 **FTP Username**: `usuario@tercertiempofc.com`
 - 🔑 **FTP Password**: (la contraseña que configuraste)
 
 **Ejemplo:**
@@ -63,13 +63,13 @@ Agregar uno por uno:
 #### Secret 1: FTP_SERVER
 ```
 Name:  FTP_SERVER
-Value: ftp.tudominio.com
+Value: ftp.tercertiempofc.com
 ```
 
 #### Secret 2: FTP_USERNAME
 ```
 Name:  FTP_USERNAME
-Value: usuario@tudominio.com
+Value: usuario@tercertiempofc.com
 ```
 
 #### Secret 3: FTP_PASSWORD
@@ -123,7 +123,7 @@ git push origin main
 
 ### 4.2 Verificar en el Servidor
 
-1. Acceder a tu sitio: `https://tudominio.com`
+1. Acceder a tu sitio: `https://tercertiempofc.com`
 2. Verificar que los cambios se aplicaron
 3. Revisar consola del navegador (F12) para errores
 

@@ -55,10 +55,10 @@ git push origin main
 
 ## 🔍 Verificación Post-Deployment
 
-- [ ] Homepage carga: `https://tudominio.com`
-- [ ] Calendario: `https://tudominio.com/calendario`
-- [ ] Bancanos: `https://tudominio.com/bancanos`
-- [ ] Contacto: `https://tudominio.com/contacto`
+- [ ] Homepage carga: `https://tercertiempofc.com`
+- [ ] Calendario: `https://tercertiempofc.com/calendario`
+- [ ] Bancanos: `https://tercertiempofc.com/bancanos`
+- [ ] Contacto: `https://tercertiempofc.com/contacto`
 - [ ] Imágenes de sponsors cargan
 - [ ] Logos de jugadores cargan
 - [ ] WhatsApp links funcionan

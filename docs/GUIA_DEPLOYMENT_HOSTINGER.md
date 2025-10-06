@@ -137,13 +137,13 @@ Necesitamos que GitHub compile automáticamente tu React app cuando hagas push.
 
 4. **Anotar EXACTAMENTE estas 3 cosas**:
    ```
-   FTP_SERVER: ftp.tudominio.com (o la IP que aparece)
+   FTP_SERVER: ftp.tercertiempofc.com (o la IP que aparece)
    FTP_USERNAME: u123456789.deploy (o el que creaste)
    FTP_PASSWORD: tu_contraseña_generada
    ```
 
    **⚠️ IMPORTANTE**:
-   - El servidor suele ser `ftp.tudominio.com` o una IP tipo `154.56.xxx.xxx`
+   - El servidor suele ser `ftp.tercertiempofc.com` o una IP tipo `154.56.xxx.xxx`
    - El username suele tener formato `u123456789.nombre` o solo `u123456789`
    - Guardá estos datos, los vas a necesitar en el próximo paso
 
@@ -164,7 +164,7 @@ Los secrets son variables secretas que GitHub Actions usa sin exponerlas en el c
    **Secret 1: FTP_SERVER**
    - Click en **"New repository secret"**
    - Name: `FTP_SERVER`
-   - Value: `ftp.tudominio.com` (el que anotaste en paso 3)
+   - Value: `ftp.tercertiempofc.com` (el que anotaste en paso 3)
    - Click **"Add secret"**
 
    **Secret 2: FTP_USERNAME**
@@ -212,7 +212,7 @@ Este paso es **CRÍTICO** para que las rutas de React Router (`/calendario`, `/c
    </IfModule>
    ```
 
-   **¿Por qué?** Sin este archivo, cuando alguien entre a `tudominio.com/calendario`, Hostinger va a buscar una carpeta llamada "calendario" que no existe y va a tirar error 404. Con `.htaccess`, todas las rutas redirigen a `index.html` y React Router se encarga del resto.
+   **¿Por qué?** Sin este archivo, cuando alguien entre a `tercertiempofc.com/calendario`, Hostinger va a buscar una carpeta llamada "calendario" que no existe y va a tirar error 404. Con `.htaccess`, todas las rutas redirigen a `index.html` y React Router se encarga del resto.
 
 2. **Agregar `homepage` al package.json**
 
@@ -222,13 +222,13 @@ Este paso es **CRÍTICO** para que las rutas de React Router (`/calendario`, `/c
    {
      "name": "tercer-tiempo-fc-website",
      "version": "1.0.0",
-     "homepage": "https://tudominio.com",
+     "homepage": "https://tercertiempofc.com",
      "description": "Sitio web oficial...",
      ...
    }
    ```
 
-   **⚠️ IMPORTANTE**: Si tu sitio va a estar en un subdirectorio (ej: `tudominio.com/club`), poné `"homepage": "https://tudominio.com/club"`.
+   **⚠️ IMPORTANTE**: Si tu sitio va a estar en un subdirectorio (ej: `tercertiempofc.com/club`), poné `"homepage": "https://tercertiempofc.com/club"`.
 
 3. **Commit y push de los cambios**
 
@@ -269,7 +269,7 @@ Este paso es **CRÍTICO** para que las rutas de React Router (`/calendario`, `/c
 
    Una vez que el workflow esté en verde:
    - Abrí tu navegador
-   - Andá a `https://tudominio.com` (o `http://` si no tenés SSL todavía)
+   - Andá a `https://tercertiempofc.com` (o `http://` si no tenés SSL todavía)
    - Esperá 1-2 minutos adicionales por propagación de archivos
    - Probá las rutas: `/`, `/calendario`, `/contacto`
    - Verificá que el CSS y las imágenes carguen bien
@@ -328,7 +328,7 @@ Antes de hacer el build, asegurate de tener:
 
 2. **Homepage en `package.json`**:
    ```json
-   "homepage": "https://tudominio.com"
+   "homepage": "https://tercertiempofc.com"
    ```
 
 ### **Paso 2: Build Local**
@@ -406,13 +406,13 @@ Esto va a crear una carpeta `build/` con todos los archivos optimizados.
 
 1. **Visitar tu dominio**
    - Abrí tu navegador
-   - Andá a `https://tudominio.com` (o `http://` si no configuraste SSL)
+   - Andá a `https://tercertiempofc.com` (o `http://` si no configuraste SSL)
    - Esperá 1-2 minutos si es la primera vez
 
 2. **Probar navegación**
-   - Home: `tudominio.com/`
-   - Calendario: `tudominio.com/calendario`
-   - Contacto: `tudominio.com/contacto`
+   - Home: `tercertiempofc.com/`
+   - Calendario: `tercertiempofc.com/calendario`
+   - Contacto: `tercertiempofc.com/contacto`
    - Links con `#` (Team, Donations, etc.)
 
 **🎉 Si todo funciona, ¡listo! Tu sitio está online.**
@@ -438,8 +438,8 @@ Cada vez que quieras actualizar:
 - Los archivos de `build/static/` no se subieron correctamente
 
 **Soluciones**:
-1. Verificá que `package.json` tenga: `"homepage": "https://tudominio.com"` (exactamente tu dominio)
-2. Si está en subdirectorio: `"homepage": "https://tudominio.com/subdirectorio"`
+1. Verificá que `package.json` tenga: `"homepage": "https://tercertiempofc.com"` (exactamente tu dominio)
+2. Si está en subdirectorio: `"homepage": "https://tercertiempofc.com/subdirectorio"`
 3. Hacé rebuild: `npm run build`
 4. Volvé a subir todo
 5. Abrí el inspector del navegador (F12) → Console, y fijate si hay errores de archivos 404
@@ -463,8 +463,8 @@ Cada vez que quieras actualizar:
 
 **Soluciones**:
 1. Verificá el `homepage` en `package.json`
-2. Si tu sitio está en la raíz: `"homepage": "https://tudominio.com"`
-3. Si está en subdirectorio: `"homepage": "https://tudominio.com/subdirectorio"`
+2. Si tu sitio está en la raíz: `"homepage": "https://tercertiempofc.com"`
+3. Si está en subdirectorio: `"homepage": "https://tercertiempofc.com/subdirectorio"`
 4. Rebuild y volvé a subir: `npm run build`
 5. Limpiar cache del navegador: Ctrl+Shift+R (Windows) o Cmd+Shift+R (Mac)
 
@@ -535,7 +535,7 @@ Cada vez que quieras actualizar:
 Antes de considerarlo 100% completo, verificá cada punto:
 
 ### Funcionalidad Básica
-- [ ] El sitio carga en `https://tudominio.com` (o `http://` si no tenés SSL)
+- [ ] El sitio carga en `https://tercertiempofc.com` (o `http://` si no tenés SSL)
 - [ ] La página principal (home) se ve completa
 - [ ] El sitio carga en menos de 3-4 segundos
 

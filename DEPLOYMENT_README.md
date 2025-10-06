@@ -35,8 +35,8 @@ tercerTiempo/
 ### 1️⃣ Obtener Credenciales FTP
 
 Acceder a [hpanel.hostinger.com](https://hpanel.hostinger.com):
-- FTP Server: `ftp.tudominio.com`
-- Username: `usuario@tudominio.com`
+- FTP Server: `ftp.tercertiempofc.com`
+- Username: `usuario@tercertiempofc.com`
 - Password: `tu_password`
 
 ### 2️⃣ Configurar GitHub Secrets
@@ -45,8 +45,8 @@ Ir al repo → Settings → Secrets and variables → Actions
 
 Crear 3 secrets:
 ```
-FTP_SERVER    → ftp.tudominio.com
-FTP_USERNAME  → usuario@tudominio.com
+FTP_SERVER    → ftp.tercertiempofc.com
+FTP_USERNAME  → usuario@tercertiempofc.com
 FTP_PASSWORD  → tu_password
 ```
 
@@ -119,10 +119,10 @@ git push origin main
 
 Después de cada deployment, verificar:
 ```
-https://tudominio.com              ← Homepage
-https://tudominio.com/calendario   ← Calendario
-https://tudominio.com/bancanos     ← Bancanos
-https://tudominio.com/contacto     ← Contacto
+https://tercertiempofc.com              ← Homepage
+https://tercertiempofc.com/calendario   ← Calendario
+https://tercertiempofc.com/bancanos     ← Bancanos
+https://tercertiempofc.com/contacto     ← Contacto
 ```
 
 ---
