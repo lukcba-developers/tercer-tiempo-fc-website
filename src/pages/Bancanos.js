@@ -12,37 +12,42 @@ import './Bancanos.css';
 const SPONSOR_PACKAGES = [
   {
     id: 'colaborador',
-    name: 'Colaborador',
-    price: '$10.000',
-    period: 'por año',
-    benefits: ['Logo en sitio web', 'Mención en redes sociales'],
+    name: 'Amigo del Equipo',
+    price: 'A convenir',
+    period: '',
+    benefits: [
+      'Logo en sitio web oficial',
+      'Mención en redes sociales',
+      'Aparición en videos de partidos',
+    ],
     popular: false,
   },
   {
     id: 'oficial',
     name: 'Sponsor Oficial',
-    price: '$25.000',
-    period: 'por año',
+    price: 'A convenir',
+    period: '',
     benefits: [
       'Todo lo anterior',
-      'Logo en remeras (pequeño)',
-      'Menciones en posts',
-      'Invitación a eventos',
+      'Logo destacado en banner de partidos',
+      'Menciones en posts y stories',
+      'Invitación a asados del equipo',
+      'Publicidad en videos destacados',
     ],
     popular: true,
   },
   {
     id: 'principal',
     name: 'Sponsor Principal',
-    price: '$50.000',
-    period: 'por año',
+    price: 'A convenir',
+    period: '',
     benefits: [
       'Todo lo anterior',
-      'Logo GRANDE en remeras (pecho)',
-      'Placa en cancha',
-      'Stand en eventos',
-      'Banner en cancha',
-      'Promoción exclusiva en redes',
+      'Logo principal en sitio web',
+      'Promoción en todas las redes',
+      'Stand en eventos especiales',
+      'Colaboración en contenido exclusivo',
+      'Difusión en la comunidad del equipo',
     ],
     popular: false,
   },
@@ -66,19 +71,23 @@ const TESTIMONIALS = [
 const FAQS = [
   {
     question: '¿Cuánto dura el sponsoreo?',
-    answer: '1 año renovable. Podés cancelar cuando quieras, te devolvemos la parte proporcional.',
+    answer:
+      'Lo charlamos según lo que te sirva. Puede ser por torneo, temporada o un acuerdo anual.',
   },
   {
     question: '¿Cómo aparece mi logo?',
-    answer: 'Dependiendo del paquete: sitio web, remeras, banners en cancha, redes sociales.',
+    answer:
+      'Dependiendo del paquete: sitio web, banners digitales en videos, menciones en redes sociales y eventos.',
   },
   {
     question: '¿Puedo ser sponsor si no soy de Despeñaderos?',
-    answer: '¡Obvio! Mientras te cope bancarnos, sos bienvenido, che.',
+    answer:
+      '¡Obvio! Mientras te cope bancarnos, sos bienvenido. Cualquier negocio o marca puede ser sponsor.',
   },
   {
     question: '¿Hay contrato?',
-    answer: 'Sí, hacemos un acuerdo simple para que quede todo claro.',
+    answer:
+      'Hacemos un acuerdo simple donde queda todo claro: beneficios, duración y formas de publicidad.',
   },
 ];
 
@@ -118,13 +127,13 @@ const Bancanos = () => {
       <section className="bancanos-hero">
         <div className="container">
           <span className="hero-badge">🤝 Sponsors</span>
-          <h1 className="hero-title">Sumá tu Negocio a la Banda</h1>
+          <h1 className="hero-title">Sumá tu Negocio al Equipo</h1>
           <p className="hero-description">
-            Visibilidad real con familias de Despeñaderos.
+            Publicidad real con la comunidad de Despeñaderos.
             <br />
-            15+ jugadores cada sábado. Eventos mensuales.
+            15+ jugadores cada sábado en el campeonato amateur.
             <br />
-            Tu logo en remeras, redes y cancha.
+            Tu marca en nuestro sitio web, redes sociales y eventos.
           </p>
           <div className="hero-contact">
             📞 Llamá o escribinos: <strong>{CONTACT.WHATSAPP_DISPLAY}</strong>
@@ -200,20 +209,21 @@ const Bancanos = () => {
               <span className="stat-label">Jugadores activos</span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">15</span>
+              <span className="stat-number">4+</span>
               <span className="stat-label">Partidos por mes</span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">1,000+</span>
-              <span className="stat-label">Seguidores en redes</span>
+              <span className="stat-number">500+</span>
+              <span className="stat-label">Alcance en redes</span>
             </div>
           </div>
 
           <ul className="reach-details">
-            <li>⚽ Cada sábado hay partido</li>
-            <li>📱 Compartimos en Instagram, Facebook, YouTube</li>
-            <li>🎉 Eventos especiales: asados, torneos</li>
-            <li>🏘️ Comunidad de Despeñaderos y alrededores</li>
+            <li>⚽ Partidos cada sábado del campeonato amateur</li>
+            <li>📱 Contenido en Instagram y redes sociales</li>
+            <li>🎉 Asados y eventos con los jugadores</li>
+            <li>🏘️ Presencia en la comunidad de Despeñaderos</li>
+            <li>📸 Videos y fotos de cada partido</li>
           </ul>
         </div>
       </section>
