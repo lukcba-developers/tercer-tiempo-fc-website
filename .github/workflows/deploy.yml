@@ -32,7 +32,37 @@ jobs:
         env:
           CI: false  # Desactiva warnings como errores
 
-      # 5. Deploy via FTP
+      # 5. Debug - Verificar credenciales FTP (sin exponer password)
+      - name: Debug FTP Configuration
+        run: |
+          echo "🔍 Verificando configuración FTP..."
+          echo "FTP Server: ${{ secrets.FTP_SERVER }}"
+          echo "FTP Username: ${{ secrets.FTP_USERNAME }}"
+          echo "Password length: ${#FTP_PASSWORD}"
+          echo "Server-dir: /public_html/"
+          echo "Local-dir: ./build/"
+
+          # Verificar que los secrets no estén vacíos
+          if [ -z "${{ secrets.FTP_SERVER }}" ]; then
+            echo "❌ ERROR: FTP_SERVER está vacío"
+            exit 1
+          fi
+          if [ -z "${{ secrets.FTP_USERNAME }}" ]; then
+            echo "❌ ERROR: FTP_USERNAME está vacío"
+            exit 1
+          fi
+          if [ -z "${{ secrets.FTP_PASSWORD }}" ]; then
+            echo "❌ ERROR: FTP_PASSWORD está vacío"
+            exit 1
+          fi
+
+          echo "✅ Todos los secrets están configurados"
+
+          # Test DNS resolution
+          echo "🌐 Probando resolución DNS del servidor..."
+          nslookup ${{ secrets.FTP_SERVER }} || echo "⚠️ DNS lookup falló"
+
+      # 6. Deploy via FTP
       - name: Deploy to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
