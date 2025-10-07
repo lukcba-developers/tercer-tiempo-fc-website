@@ -40,9 +40,9 @@ Este documento organiza las mejoras del sitio web en fases, para implementar de 
 - [ ] Mejorar transiciones entre páginas
 
 ### Loading States
-- [ ] Agregar skeleton loaders en Team section
-- [ ] Mejorar estado de carga inicial
-- [ ] Implementar lazy suspense en rutas
+- [x] Agregar skeleton loaders en Team section - (06/10/2025)
+- [x] Mejorar estado de carga inicial - (06/10/2025)
+- [x] Implementar lazy suspense en rutas - (06/10/2025)
 
 ---
 

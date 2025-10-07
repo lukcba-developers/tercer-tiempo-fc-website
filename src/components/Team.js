@@ -6,6 +6,7 @@ import { useCountUp } from '../hooks/useIntersectionObserver';
 import PlayerCard from './Team/PlayerCard';
 import AccordionTeam from './Team/AccordionTeam';
 import FadeIn from './FadeIn';
+import { TeamSkeleton } from './common/Skeleton/Skeleton';
 import './Team.css';
 
 const Team = () => {
@@ -98,15 +99,19 @@ const Team = () => {
 
   const getStatLabel = useCallback((key) => STAT_LABELS[key] || key, []);
 
-  // Mostrar loading mientras carga datos
+  // Mostrar loading con skeleton
   if (loading) {
     return (
       <section id="team" className="team section">
         <div className="container">
           <div className="team-header">
             <span className="section-badge">⚽ La Banda</span>
-            <h2 className="section-title">Cargando plantel...</h2>
+            <h2 className="section-title">Formación Actual</h2>
+            <p className="section-subtitle">
+              Acá están los locos que se ponen la camiseta cada sábado.
+            </p>
           </div>
+          <TeamSkeleton />
         </div>
       </section>
     );

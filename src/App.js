@@ -27,6 +27,9 @@ import SponsorsBanner from './components/SponsorsBanner';
 import News from './components/News';
 import History from './components/History';
 import WhySupport from './components/WhySupport';
+
+// Loading component
+import LoadingSpinner from './components/common/LoadingSpinner/LoadingSpinner';
 // import SponsorsSocialProof from './components/SponsorsSocialProof';
 
 // Lazy-loaded Pages
@@ -40,18 +43,8 @@ const NotFound = lazy(() => import('./pages/NotFound'));
  * Loading component for Suspense fallback
  */
 const LoadingFallback = () => (
-  <div
-    className="loading-fallback"
-    style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '60vh',
-      fontSize: '1.5rem',
-      color: 'var(--verde-oscuro, #2D5A3D)',
-    }}
-  >
-    Cargando... ⚽
+  <div className="loading-fallback">
+    <LoadingSpinner size="large" />
   </div>
 );
 
