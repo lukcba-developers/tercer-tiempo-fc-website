@@ -1,0 +1,81 @@
+/* ========================================
+   FadeIn Animation Component
+   ======================================== */
+
+.fade-in {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+/* Direcciones de animación */
+
+/* Fade in from bottom (default) */
+.fade-in--up {
+  transform: translateY(30px);
+}
+
+.fade-in--up.fade-in--visible {
+  transform: translateY(0);
+}
+
+/* Fade in from top */
+.fade-in--down {
+  transform: translateY(-30px);
+}
+
+.fade-in--down.fade-in--visible {
+  transform: translateY(0);
+}
+
+/* Fade in from left */
+.fade-in--left {
+  transform: translateX(-30px);
+}
+
+.fade-in--left.fade-in--visible {
+  transform: translateX(0);
+}
+
+/* Fade in from right */
+.fade-in--right {
+  transform: translateX(30px);
+}
+
+.fade-in--right.fade-in--visible {
+  transform: translateX(0);
+}
+
+/* Estado visible */
+.fade-in--visible {
+  opacity: 1;
+}
+
+/* Reduce motion para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Variantes móviles - movimientos más sutiles */
+@media (max-width: 768px) {
+  .fade-in--up {
+    transform: translateY(20px);
+  }
+
+  .fade-in--down {
+    transform: translateY(-20px);
+  }
+
+  .fade-in--left {
+    transform: translateX(-20px);
+  }
+
+  .fade-in--right {
+    transform: translateX(20px);
+  }
+}

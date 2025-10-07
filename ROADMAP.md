@@ -34,9 +34,9 @@ Este documento organiza las mejoras del sitio web en fases, para implementar de 
 - [x] Agregar botón para volver al inicio - (06/10/2025)
 
 ### Animaciones Scroll
-- [ ] Implementar Intersection Observer para animaciones
-- [ ] Agregar fade-in al hacer scroll en secciones
-- [ ] Animar contadores en estadísticas
+- [x] Implementar Intersection Observer para animaciones - (06/10/2025)
+- [x] Agregar fade-in al hacer scroll en secciones - (06/10/2025)
+- [x] Animar contadores en estadísticas - (06/10/2025)
 - [ ] Mejorar transiciones entre páginas
 
 ### Loading States

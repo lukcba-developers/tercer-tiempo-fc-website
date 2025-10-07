@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import FadeIn from './FadeIn';
 import './History.css';
 
 const History = () => {
@@ -99,14 +100,16 @@ const History = () => {
           <h3 className="timeline-title">Los Momentos que nos Marcaron</h3>
           <div className="timeline-container">
             {milestones.map((milestone, index) => (
-              <div key={index} className="timeline-item">
-                <div className="timeline-icon">{milestone.icon}</div>
-                <div className="timeline-content">
-                  <h4 className="timeline-year">{milestone.year}</h4>
-                  <h5 className="timeline-event">{milestone.title}</h5>
-                  <p className="timeline-description">{milestone.description}</p>
+              <FadeIn key={index} direction="up" delay={index * 100}>
+                <div className="timeline-item">
+                  <div className="timeline-icon">{milestone.icon}</div>
+                  <div className="timeline-content">
+                    <h4 className="timeline-year">{milestone.year}</h4>
+                    <h5 className="timeline-event">{milestone.title}</h5>
+                    <p className="timeline-description">{milestone.description}</p>
+                  </div>
                 </div>
-              </div>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -115,11 +118,13 @@ const History = () => {
           <h3 className="values-title">Lo que nos Une</h3>
           <div className="values-grid">
             {values.map((value, index) => (
-              <div key={index} className="value-card">
-                <div className="value-icon">{value.icon}</div>
-                <h4>{value.title}</h4>
-                <p>{value.description}</p>
-              </div>
+              <FadeIn key={index} direction="up" delay={index * 80}>
+                <div className="value-card">
+                  <div className="value-icon">{value.icon}</div>
+                  <h4>{value.title}</h4>
+                  <p>{value.description}</p>
+                </div>
+              </FadeIn>
             ))}
           </div>
         </div>

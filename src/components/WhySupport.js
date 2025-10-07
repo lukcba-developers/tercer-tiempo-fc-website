@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAnalytics from '../hooks/useAnalytics';
 import Button from './common/Button/Button';
+import FadeIn from './FadeIn';
 import './WhySupport.css';
 
 const WhySupport = () => {
@@ -74,12 +75,14 @@ const WhySupport = () => {
         </div>
 
         <div className="benefits-grid">
-          {benefits.map((benefit) => (
-            <div key={benefit.id} className="benefit-card">
-              <div className="benefit-icon">{benefit.icon}</div>
-              <h3 className="benefit-title">{benefit.title}</h3>
-              <p className="benefit-description">{benefit.description}</p>
-            </div>
+          {benefits.map((benefit, index) => (
+            <FadeIn key={benefit.id} direction="up" delay={index * 100}>
+              <div className="benefit-card">
+                <div className="benefit-icon">{benefit.icon}</div>
+                <h3 className="benefit-title">{benefit.title}</h3>
+                <p className="benefit-description">{benefit.description}</p>
+              </div>
+            </FadeIn>
           ))}
         </div>
 
