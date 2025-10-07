@@ -98,6 +98,26 @@ export const SPONSOR_EVENTS = {
     category: 'donation_conversion',
     priority: 'high',
   },
+
+  // Eventos de Instagram
+  INSTAGRAM_POST_CLICK: {
+    event: 'instagram_post_click',
+    description: 'Click en post de Instagram',
+    category: 'social_engagement',
+    priority: 'medium',
+  },
+  INSTAGRAM_LINK_CLICK: {
+    event: 'instagram_link_click',
+    description: 'Click en "Ver en Instagram"',
+    category: 'social_engagement',
+    priority: 'medium',
+  },
+  INSTAGRAM_SECTION_VIEW: {
+    event: 'instagram_section_view',
+    description: 'Visualización de sección News con Instagram',
+    category: 'engagement',
+    priority: 'low',
+  },
   DONATION_ALIAS_COPY: {
     event: 'donation_alias_copy',
     description: 'Copia de alias CBU',
