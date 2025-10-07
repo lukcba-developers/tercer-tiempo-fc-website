@@ -2,7 +2,6 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { STATUS_BADGES, STAT_LABELS } from '../data/team';
 import { useTeamFilters } from '../hooks';
 import { loadAndValidateJSON, validatePlantelJSON } from '../utils/jsonValidation';
-import { useCountUp } from '../hooks/useIntersectionObserver';
 import PlayerCard from './Team/PlayerCard';
 import AccordionTeam from './Team/AccordionTeam';
 import FadeIn from './FadeIn';
@@ -20,9 +19,6 @@ const Team = () => {
     willToPlay: '100%',
   });
   const [loading, setLoading] = useState(true);
-
-  // Hook para animar el contador de jugadores activos
-  const [countRef, activePlayersCount] = useCountUp(teamStats.activePlayers, 1500);
 
   const positions = [
     { code: 'all', name: 'Todo el Plantel' },
@@ -167,10 +163,10 @@ const Team = () => {
         )}
 
         {/* Estadísticas del plantel */}
-        <div className="team-stats" ref={countRef}>
+        <div className="team-stats">
           <FadeIn direction="up" delay={0}>
             <div className="stat-card">
-              <span className="stat-number">{activePlayersCount}</span>
+              <span className="stat-number">{teamStats.activePlayers}</span>
               <span className="stat-label">Jugadores Activos</span>
             </div>
           </FadeIn>
