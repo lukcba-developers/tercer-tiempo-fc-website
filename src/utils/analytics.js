@@ -82,6 +82,32 @@ export const SPONSOR_EVENTS = {
     category: 'sponsor_funnel',
     priority: 'high',
   },
+
+  // Eventos de Donaciones
+  DONACIONES_PAGE_VIEW: {
+    event: 'donaciones_page_view',
+    description: 'Visita a página Donaciones',
+    category: 'donation_funnel',
+    priority: 'high',
+  },
+  DONATION_AMOUNT_CLICK: {
+    event: 'donation_amount_click',
+    description: 'Click en monto de donación',
+    category: 'donation_conversion',
+    priority: 'high',
+  },
+  DONATION_ALIAS_COPY: {
+    event: 'donation_alias_copy',
+    description: 'Copia de alias CBU',
+    category: 'donation_conversion',
+    priority: 'high',
+  },
+  DONATION_WHATSAPP_CLICK: {
+    event: 'donation_whatsapp_click',
+    description: 'Click WhatsApp desde Donaciones',
+    category: 'donation_conversion',
+    priority: 'high',
+  },
 };
 
 /**

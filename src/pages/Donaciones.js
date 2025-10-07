@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Donaciones.css';
 import { useWhatsApp } from '../hooks';
 import SEO from '../components/SEO';
 import SEO_CONFIG from '../config/seo';
+import { trackEvent, SPONSOR_EVENTS } from '../utils/analytics';
 
 /**
  * Página de Donaciones - Optimizada para conversión
@@ -14,7 +15,16 @@ const Donaciones = () => {
 
   const alias = 'tercer-tiempo-fc';
 
+  // Track page view
+  useEffect(() => {
+    trackEvent(SPONSOR_EVENTS.DONACIONES_PAGE_VIEW);
+  }, []);
+
   const handleCopyAlias = async () => {
+    // Track alias copy
+    trackEvent(SPONSOR_EVENTS.DONATION_ALIAS_COPY, {
+      alias: alias,
+    });
     try {
       // Intentar con Clipboard API (método moderno)
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -52,6 +62,11 @@ const Donaciones = () => {
   };
 
   const handleQuickDonation = (amount) => {
+    // Track donation amount click
+    trackEvent(SPONSOR_EVENTS.DONATION_AMOUNT_CLICK, {
+      amount: amount,
+      currency: 'ARS',
+    });
     sendDonationMessage(amount, '');
   };
 

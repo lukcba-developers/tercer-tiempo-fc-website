@@ -20,9 +20,9 @@ Este documento organiza las mejoras del sitio web en fases, para implementar de 
 - [x] Eliminar console.logs en producción - (06/10/2025)
 
 ### Analytics
-- [ ] Implementar Google Analytics 4
-- [ ] Configurar eventos de conversión (donaciones, clicks en "Bancanos")
-- [ ] Trackear navegación entre páginas
+- [x] Implementar Google Analytics 4 - (06/10/2025)
+- [x] Configurar eventos de conversión (donaciones, clicks en "Bancanos") - (06/10/2025)
+- [x] Trackear navegación entre páginas - (06/10/2025)
 
 ---
 
