@@ -34,6 +34,7 @@ const Calendario = lazy(() => import('./pages/Calendario'));
 const Contacto = lazy(() => import('./pages/Contacto'));
 const Bancanos = lazy(() => import('./pages/Bancanos'));
 const Donaciones = lazy(() => import('./pages/Donaciones'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 /**
  * Loading component for Suspense fallback
@@ -107,6 +108,8 @@ function App() {
                   <Route path="/bancanos" element={<Bancanos />} />
                   <Route path="/donaciones" element={<Donaciones />} />
                   <Route path="/contacto" element={<Contacto />} />
+                  {/* Catch-all route for 404 */}
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
             </main>

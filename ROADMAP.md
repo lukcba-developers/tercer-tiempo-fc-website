@@ -29,9 +29,9 @@ Este documento organiza las mejoras del sitio web en fases, para implementar de 
 ## 📋 Fase 2: Experiencia de Usuario
 
 ### Página 404 Personalizada
-- [ ] Diseñar página 404 custom con temática del equipo
-- [ ] Agregar links útiles de navegación
-- [ ] Agregar botón para volver al inicio
+- [x] Diseñar página 404 custom con temática del equipo - (06/10/2025)
+- [x] Agregar links útiles de navegación - (06/10/2025)
+- [x] Agregar botón para volver al inicio - (06/10/2025)
 
 ### Animaciones Scroll
 - [ ] Implementar Intersection Observer para animaciones
