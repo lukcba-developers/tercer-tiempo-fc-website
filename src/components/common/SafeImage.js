@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 
 /**
- * Componente de imagen con manejo de errores y fallback automático
+ * Componente de imagen con manejo de errores, fallback automático y soporte WebP
  * Previene imágenes rotas y muestra alternativas elegantes
  */
 const SafeImage = ({ src, alt, fallbackSrc, fallbackIcon, className, onLoad, ...props }) => {
@@ -22,17 +22,31 @@ const SafeImage = ({ src, alt, fallbackSrc, fallbackIcon, className, onLoad, ...
     setImageError(true);
   };
 
+  // Convert image path to WebP
+  const getWebPPath = (originalPath) => {
+    if (!originalPath) {
+      return null;
+    }
+    return originalPath.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+  };
+
+  const webpSrc = getWebPPath(src);
+  const webpFallbackSrc = getWebPPath(fallbackSrc);
+
   // Si hay error y existe fallbackSrc, usarlo
   if (imageError && fallbackSrc) {
     return (
-      <img
-        src={fallbackSrc}
-        alt={alt}
-        className={className}
-        onLoad={handleImageLoad}
-        onError={() => setImageError(true)}
-        {...props}
-      />
+      <picture>
+        {webpFallbackSrc && <source srcSet={webpFallbackSrc} type="image/webp" />}
+        <img
+          src={fallbackSrc}
+          alt={alt}
+          className={className}
+          onLoad={handleImageLoad}
+          onError={() => setImageError(true)}
+          {...props}
+        />
+      </picture>
     );
   }
 
@@ -54,16 +68,19 @@ const SafeImage = ({ src, alt, fallbackSrc, fallbackIcon, className, onLoad, ...
     );
   }
 
-  // Renderizar imagen normal
+  // Renderizar imagen normal con soporte WebP
   return (
-    <img
-      src={src}
-      alt={alt}
-      className={`${className} ${loading ? 'loading' : 'loaded'}`}
-      onLoad={handleImageLoad}
-      onError={handleImageError}
-      {...props}
-    />
+    <picture>
+      {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt}
+        className={`${className} ${loading ? 'loading' : 'loaded'}`}
+        onLoad={handleImageLoad}
+        onError={handleImageError}
+        {...props}
+      />
+    </picture>
   );
 };
 

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './NotFound.css';
 import SEO from '../components/SEO';
+import LazyImage from '../components/LazyImage';
 
 /**
  * Página 404 Personalizada - Tercer Tiempo FC
@@ -28,7 +29,7 @@ const NotFound = () => {
       <div className="not-found-container">
         {/* Escudo del equipo */}
         <div className="not-found-logo">
-          <img src="/escudo-v2.png" alt="Tercer Tiempo FC" />
+          <LazyImage src="/escudo-v2.png" alt="Tercer Tiempo FC" priority={true} />
         </div>
 
         {/* Número 404 estilizado */}

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import PropTypes from 'prop-types';
 
 const SEO = ({
   title = 'Tercer Tiempo FC - Fútbol Amateur en Despeñaderos, Córdoba',
@@ -63,6 +64,15 @@ const SEO = ({
   }, [title, description, keywords, image, url, type]);
 
   return null;
+};
+
+SEO.propTypes = {
+  title: PropTypes.string,
+  description: PropTypes.string,
+  keywords: PropTypes.string,
+  image: PropTypes.string,
+  url: PropTypes.string,
+  type: PropTypes.string,
 };
 
 export default SEO;

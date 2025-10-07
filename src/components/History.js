@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import FadeIn from './FadeIn';
+import LazyImage from './LazyImage';
 import './History.css';
 
 const History = () => {
@@ -83,10 +84,11 @@ const History = () => {
         <h2 className="section-title">Nuestra Historia</h2>
 
         <div className="history-hero">
-          <img
+          <LazyImage
             src="/historia.png"
             alt="Historia del Tercer Tiempo FC"
             className="history-hero-image"
+            priority={false}
           />
           <div className="history-hero-overlay"></div>
           <div className="history-hero-content">

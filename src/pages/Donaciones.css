@@ -53,7 +53,7 @@
 .hero-content {
   position: relative;
   z-index: 3;
-  padding: var(--spacing-2xl) 0;
+  padding: calc(var(--spacing-2xl) + 40px) 0 var(--spacing-2xl) 0;
   text-align: center;
 }
 

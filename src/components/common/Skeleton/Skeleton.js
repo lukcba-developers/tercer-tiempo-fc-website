@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import './Skeleton.css';
 
 /**
@@ -28,6 +29,15 @@ const Skeleton = ({
       role="status"
     />
   );
+};
+
+Skeleton.propTypes = {
+  variant: PropTypes.oneOf(['text', 'circular', 'rectangular']),
+  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  borderRadius: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  animation: PropTypes.oneOf(['pulse', 'wave', 'none']),
+  className: PropTypes.string,
 };
 
 /**

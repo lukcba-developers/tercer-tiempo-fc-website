@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import './FadeIn.css';
 
@@ -38,6 +39,15 @@ const FadeIn = ({
       {children}
     </div>
   );
+};
+
+FadeIn.propTypes = {
+  children: PropTypes.node.isRequired,
+  direction: PropTypes.oneOf(['up', 'down', 'left', 'right']),
+  delay: PropTypes.number,
+  duration: PropTypes.number,
+  threshold: PropTypes.number,
+  className: PropTypes.string,
 };
 
 export default FadeIn;

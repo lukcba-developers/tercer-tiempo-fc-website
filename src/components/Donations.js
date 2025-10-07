@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './Donations.css';
 import { useWhatsApp } from '../hooks';
+import LazyImage from './LazyImage';
 
 /**
  * Donations component
@@ -66,10 +67,11 @@ const Donations = () => {
     <section id="donations" className="donations section">
       <div className="container">
         <div className="donations-hero">
-          <img
+          <LazyImage
             src="/apoyo_al_club_donaciones.png"
             alt="Apoya al Tercer Tiempo FC"
             className="donations-hero-image"
+            priority={false}
           />
           <div className="donations-hero-overlay"></div>
           <div className="donations-hero-content">

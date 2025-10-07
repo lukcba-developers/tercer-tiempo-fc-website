@@ -4,6 +4,7 @@ import { useWhatsApp } from '../hooks';
 import SEO from '../components/SEO';
 import SEO_CONFIG from '../config/seo';
 import { trackEvent, SPONSOR_EVENTS } from '../utils/analytics';
+import LazyImage from '../components/LazyImage';
 
 /**
  * Página de Donaciones - Optimizada para conversión
@@ -98,7 +99,11 @@ const Donaciones = () => {
       {/* Hero Section - Impacto Emocional */}
       <section className="donaciones-hero">
         <div className="hero-background">
-          <img src="/apoyo_al_club_donaciones.png" alt="Apoyá al Tercer Tiempo FC" />
+          <LazyImage
+            src="/apoyo_al_club_donaciones.png"
+            alt="Apoyá al Tercer Tiempo FC"
+            priority={true}
+          />
           <div className="hero-overlay"></div>
         </div>
 

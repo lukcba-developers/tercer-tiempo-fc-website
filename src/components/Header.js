@@ -4,6 +4,7 @@ import './Header.css';
 import { useApp } from '../context';
 import { useNavigation } from '../hooks';
 import { NAV_ITEMS } from '../config/constants';
+import LazyImage from './LazyImage';
 
 /**
  * Header component with navigation
@@ -29,7 +30,12 @@ const Header = () => {
       <div className="container">
         <nav className="navbar">
           <Link to="/" className="nav-logo" onClick={closeMenu}>
-            <img src="/escudo-v2.png" alt="Tercer Tiempo FC" className="logo-escudo" />
+            <LazyImage
+              src="/escudo-v2.png"
+              alt="Tercer Tiempo FC"
+              className="logo-escudo"
+              priority={true}
+            />
             <div className="logo-text">
               <span className="logo-title">Tercer Tiempo FC</span>
               <span className="logo-subtitle">Desde 2025</span>

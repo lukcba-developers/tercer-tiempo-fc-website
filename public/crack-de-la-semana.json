@@ -1,7 +1,7 @@
 {
   "jugadorActual": {
     "nombre": "Felipe Mischis",
-    "apodo": "El Colo",
+    "apodo": "El Fortín",
     "posicion": "Defensor",
     "foto": "/fotos-jugadores/feli.jpeg",
     "partidosJugados": 5,
@@ -14,7 +14,7 @@
   "cracksAnteriores": [
     {
       "nombre": "Lucas Benavidez",
-      "apodo": "La Muralla",
+      "apodo": "El Spartano",
       "iniciales": "LB",
       "foto": null,
       "destacadoPor": "15 atajadas clave",

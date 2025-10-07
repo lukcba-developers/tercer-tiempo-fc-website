@@ -7,7 +7,7 @@
 .bancanos-hero {
   background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
   color: var(--white);
-  padding: var(--spacing-xxl) var(--spacing-md);
+  padding: calc(var(--spacing-xxl) + 80px) var(--spacing-md) var(--spacing-xxl) var(--spacing-md);
   text-align: center;
   position: relative;
   overflow: hidden;

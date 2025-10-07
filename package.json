@@ -37,6 +37,9 @@
     "lint:fix": "eslint src --ext .js,.jsx --fix",
     "format": "prettier --write \"src/**/*.{js,jsx,css}\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css}\"",
+    "optimize:images": "node scripts/optimize-images.js",
+    "generate:sitemap": "node scripts/generate-sitemap.js",
+    "prebuild": "npm run generate:sitemap",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -66,6 +69,7 @@
     "eslint-plugin-react-hooks": "^6.1.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.3",
-    "prettier": "^3.6.2"
+    "prettier": "^3.6.2",
+    "sharp": "^0.34.4"
   }
 }

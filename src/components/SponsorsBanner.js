@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './SponsorsBanner.css';
+import LazyImage from './LazyImage';
 
 /**
  * Banner de sponsors flotante/fijo en la página
@@ -53,11 +54,11 @@ const SponsorsBanner = () => {
                 className="sponsor-banner-item"
                 title={sponsor.nombre}
               >
-                <img
+                <LazyImage
                   src={sponsor.logo}
                   alt={sponsor.nombre}
                   className="sponsor-banner-logo"
-                  loading="lazy"
+                  priority={false}
                 />
               </a>
             ))}

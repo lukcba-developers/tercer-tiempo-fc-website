@@ -1,0 +1,31 @@
+/**
+ * Page Transition Styles
+ * Smooth fade animations for route changes
+ */
+
+.page-transition {
+  transition: opacity 200ms ease-in-out;
+  width: 100%;
+}
+
+/* Fade-in state (visible) */
+.page-transition--fade-in {
+  opacity: 1;
+}
+
+/* Fade-out state (hidden) */
+.page-transition--fade-out {
+  opacity: 0;
+}
+
+/* Ensure smooth transitions without layout shifts */
+.page-transition > * {
+  width: 100%;
+}
+
+/* Accessibility: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    transition: none;
+  }
+}

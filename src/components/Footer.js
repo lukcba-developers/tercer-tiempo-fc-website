@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './Footer.css';
+import LazyImage from './LazyImage';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -65,7 +66,12 @@ const Footer = () => {
           {/* Logo y descripción */}
           <div className="footer-brand">
             <div className="footer-logo">
-              <img src="/escudo-v2.png" alt="Tercer Tiempo FC" className="footer-escudo" />
+              <LazyImage
+                src="/escudo-v2.png"
+                alt="Tercer Tiempo FC"
+                className="footer-escudo"
+                priority={false}
+              />
               <div className="logo-text">
                 <span className="logo-title">TERCER TIEMPO FC</span>
                 <span className="logo-subtitle">Despeñaderos, Córdoba</span>

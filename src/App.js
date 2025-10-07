@@ -9,6 +9,11 @@ import { AppProvider } from './context';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import SEO from './components/SEO';
 import SEO_CONFIG from './config/seo';
+import PageTransition from './components/PageTransition';
+import StructuredData, {
+  getSportsOrganizationSchema,
+  getWebsiteSchema,
+} from './components/StructuredData';
 
 // Layout Components (not lazy-loaded for better UX)
 import Header from './components/Header';
@@ -67,6 +72,7 @@ function HomePage() {
   return (
     <>
       <SEO {...SEO_CONFIG.home} />
+      <StructuredData data={[getSportsOrganizationSchema(), getWebsiteSchema()]} />
       <Hero />
       <SponsorsBanner />
       {/* <SponsorsSocialProof /> */}
@@ -94,17 +100,19 @@ function App() {
           <div className="App">
             <Header />
             <main id="main-content" tabIndex="-1">
-              <Suspense fallback={<LoadingFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/calendario" element={<Calendario />} />
-                  <Route path="/bancanos" element={<Bancanos />} />
-                  <Route path="/donaciones" element={<Donaciones />} />
-                  <Route path="/contacto" element={<Contacto />} />
-                  {/* Catch-all route for 404 */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
+              <PageTransition>
+                <Suspense fallback={<LoadingFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/calendario" element={<Calendario />} />
+                    <Route path="/bancanos" element={<Bancanos />} />
+                    <Route path="/donaciones" element={<Donaciones />} />
+                    <Route path="/contacto" element={<Contacto />} />
+                    {/* Catch-all route for 404 */}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
+              </PageTransition>
             </main>
             <Footer />
             <FloatingWhatsApp />

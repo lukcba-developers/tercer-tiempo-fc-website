@@ -2,13 +2,22 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
 /**
- * LazyImage Component with Intersection Observer
+ * LazyImage Component with Intersection Observer and WebP support
  * Loads images only when they enter the viewport
+ * Automatically uses WebP when supported, falls back to original format
  */
 const LazyImage = ({ src, alt, className, placeholder = '/placeholder.png' }) => {
   const [imageSrc, setImageSrc] = useState(placeholder);
   const [isLoaded, setIsLoaded] = useState(false);
   const imgRef = useRef(null);
+
+  // Convert image path to WebP
+  const getWebPPath = (originalPath) => {
+    if (originalPath === placeholder) {
+      return originalPath;
+    }
+    return originalPath.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+  };
 
   useEffect(() => {
     if (!imgRef.current) {
@@ -42,15 +51,19 @@ const LazyImage = ({ src, alt, className, placeholder = '/placeholder.png' }) =>
     setIsLoaded(true);
   };
 
+  const webpSrc = getWebPPath(imageSrc);
+
   return (
-    <img
-      ref={imgRef}
-      src={imageSrc}
-      alt={alt}
-      className={`${className} ${isLoaded ? 'loaded' : 'loading'}`}
-      onLoad={handleLoad}
-      loading="lazy"
-    />
+    <picture ref={imgRef}>
+      {imageSrc !== placeholder && <source srcSet={webpSrc} type="image/webp" />}
+      <img
+        src={imageSrc}
+        alt={alt}
+        className={`${className} ${isLoaded ? 'loaded' : 'loading'}`}
+        onLoad={handleLoad}
+        loading="lazy"
+      />
+    </picture>
   );
 };
 
