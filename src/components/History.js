@@ -100,16 +100,14 @@ const History = () => {
           <h3 className="timeline-title">Los Momentos que nos Marcaron</h3>
           <div className="timeline-container">
             {milestones.map((milestone, index) => (
-              <FadeIn key={index} direction="up" delay={index * 100}>
-                <div className="timeline-item">
-                  <div className="timeline-icon">{milestone.icon}</div>
-                  <div className="timeline-content">
-                    <h4 className="timeline-year">{milestone.year}</h4>
-                    <h5 className="timeline-event">{milestone.title}</h5>
-                    <p className="timeline-description">{milestone.description}</p>
-                  </div>
+              <div key={index} className="timeline-item">
+                <div className="timeline-icon">{milestone.icon}</div>
+                <div className="timeline-content">
+                  <h4 className="timeline-year">{milestone.year}</h4>
+                  <h5 className="timeline-event">{milestone.title}</h5>
+                  <p className="timeline-description">{milestone.description}</p>
                 </div>
-              </FadeIn>
+              </div>
             ))}
           </div>
         </div>
