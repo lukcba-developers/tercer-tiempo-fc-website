@@ -1,3 +1,5 @@
+import logger from './logger';
+
 /**
  * Formatea una fecha en formato legible en español
  * @param {string|Date} date - Fecha a formatear
@@ -9,7 +11,7 @@ export const formatDate = (date) => {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
 
   if (!(dateObj instanceof Date) || isNaN(dateObj)) {
-    console.warn('Invalid date provided to formatDate');
+    logger.warn('Invalid date provided to formatDate');
     return '';
   }
 

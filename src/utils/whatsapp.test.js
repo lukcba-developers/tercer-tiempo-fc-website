@@ -6,9 +6,20 @@ import {
   createGeneralContactMessage,
   createJoinTeamMessage,
 } from './whatsapp';
+import logger from './logger';
 
 // Mock window.open
 global.open = jest.fn();
+
+// Mock logger
+jest.mock('./logger', () => ({
+  __esModule: true,
+  default: {
+    warn: jest.fn(),
+    log: jest.fn(),
+    error: jest.fn(),
+  },
+}));
 
 describe('WhatsApp Utils', () => {
   beforeEach(() => {
@@ -35,11 +46,9 @@ describe('WhatsApp Utils', () => {
     });
 
     it('maneja valores no-string con warning', () => {
-      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
       const link = createWhatsAppLink(null);
       expect(link).toContain('https://wa.me/');
-      expect(consoleSpy).toHaveBeenCalled();
-      consoleSpy.mockRestore();
+      expect(logger.warn).toHaveBeenCalled();
     });
   });
 

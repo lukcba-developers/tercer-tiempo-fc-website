@@ -3,6 +3,8 @@
  * Ready for Google Analytics 4 integration
  */
 
+import logger from './logger';
+
 // Event categories and names
 export const SPONSOR_EVENTS = {
   // Alta prioridad - Conversión directa
@@ -117,7 +119,7 @@ export const SPONSOR_EVENTS = {
  */
 export const trackEvent = (eventConfig, additionalData = {}) => {
   if (!eventConfig || !eventConfig.event) {
-    console.warn('[Analytics] Invalid event config:', eventConfig);
+    logger.warn('[Analytics] Invalid event config:', eventConfig);
     return;
   }
 
@@ -131,10 +133,7 @@ export const trackEvent = (eventConfig, additionalData = {}) => {
   };
 
   // Log en development
-  if (process.env.NODE_ENV === 'development') {
-    // eslint-disable-next-line no-console
-    console.log('[Analytics Event]', eventData);
-  }
+  logger.log('[Analytics Event]', eventData);
 
   // Google Analytics 4 (gtag)
   if (typeof window !== 'undefined' && window.gtag) {
@@ -159,13 +158,10 @@ export const trackEvent = (eventConfig, additionalData = {}) => {
  * @param {string} pageTitle - Title of the page
  */
 export const trackPageView = (pagePath, pageTitle) => {
-  if (process.env.NODE_ENV === 'development') {
-    // eslint-disable-next-line no-console
-    console.log('[Analytics PageView]', { pagePath, pageTitle });
-  }
+  logger.log('[Analytics PageView]', { pagePath, pageTitle });
 
   if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('config', 'GA_MEASUREMENT_ID', {
+    window.gtag('config', 'G-NT6WWSXQDR', {
       page_path: pagePath,
       page_title: pageTitle,
     });

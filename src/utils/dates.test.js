@@ -1,4 +1,15 @@
 import { formatDate, formatDateShort, timeAgo, isFutureDate, isToday, getDayName } from './dates';
+import logger from './logger';
+
+// Mock logger
+jest.mock('./logger', () => ({
+  __esModule: true,
+  default: {
+    warn: jest.fn(),
+    log: jest.fn(),
+    error: jest.fn(),
+  },
+}));
 
 describe('Date Utils', () => {
   describe('formatDate', () => {
@@ -16,18 +27,15 @@ describe('Date Utils', () => {
     });
 
     it('maneja fechas inválidas con warning', () => {
-      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
       const result = formatDate('fecha-invalida');
       expect(result).toBe('');
-      expect(consoleSpy).toHaveBeenCalled();
-      consoleSpy.mockRestore();
+      expect(logger.warn).toHaveBeenCalled();
     });
 
     it('maneja valores null/undefined', () => {
-      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
       expect(formatDate(null)).toBe('');
       expect(formatDate(undefined)).toBe('');
-      consoleSpy.mockRestore();
+      expect(logger.warn).toHaveBeenCalled();
     });
   });
 

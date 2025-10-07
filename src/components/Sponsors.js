@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './Sponsors.css';
-import SafeImage from './common/SafeImage';
 import './common/SafeImage.css';
 import { loadAndValidateJSON, validateSponsorsJSON } from '../utils/jsonValidation';
+import SponsorCard from './Sponsors/SponsorCard';
 
 const Sponsors = () => {
   const [sponsors, setSponsors] = useState([]);
@@ -42,15 +42,18 @@ const Sponsors = () => {
     cargarSponsors();
   }, []);
 
-  const getSponsorsByType = (type) => {
-    return sponsors.filter((sponsor) => sponsor.type === type);
-  };
+  const getSponsorsByType = useCallback(
+    (type) => {
+      return sponsors.filter((sponsor) => sponsor.type === type);
+    },
+    [sponsors]
+  );
 
-  const handleSponsorContact = (sponsor) => {
+  const handleSponsorContact = useCallback((sponsor) => {
     if (sponsor.contact !== '#') {
       window.open(sponsor.contact, '_blank');
     }
-  };
+  }, []);
 
   // Loading skeleton
   if (loading) {
@@ -86,36 +89,12 @@ const Sponsors = () => {
           </h3>
           <div className="sponsors-grid principal">
             {getSponsorsByType('principal').map((sponsor) => (
-              <div key={sponsor.id} className="sponsor-card principal-card">
-                <div className="sponsor-badge principal-badge">Principal</div>
-                <div className="sponsor-logo">
-                  {sponsor.logo.startsWith('/') || sponsor.logo.startsWith('http') ? (
-                    <SafeImage
-                      src={sponsor.logo}
-                      alt={sponsor.name}
-                      className="sponsor-logo-img"
-                      fallbackIcon={sponsor.name.charAt(0)}
-                    />
-                  ) : (
-                    sponsor.logo
-                  )}
-                </div>
-                <h4 className="sponsor-name">{sponsor.name}</h4>
-                <span className="sponsor-category">{sponsor.category}</span>
-                <p className="sponsor-description">{sponsor.description}</p>
-                <div className="sponsor-benefits">
-                  <span className="benefits-label">🎁 Beneficio:</span>
-                  <p>{sponsor.benefits}</p>
-                </div>
-                {sponsor.contact !== '#' && (
-                  <button
-                    className="sponsor-contact-btn"
-                    onClick={() => handleSponsorContact(sponsor)}
-                  >
-                    {sponsor.contactType === 'instagram' ? '📸 Instagram' : '📱 WhatsApp'}
-                  </button>
-                )}
-              </div>
+              <SponsorCard
+                key={sponsor.id}
+                sponsor={sponsor}
+                type="principal"
+                onContact={handleSponsorContact}
+              />
             ))}
           </div>
         </div>
@@ -128,28 +107,12 @@ const Sponsors = () => {
           </h3>
           <div className="sponsors-grid colaboradores">
             {getSponsorsByType('colaborador').map((sponsor) => (
-              <div key={sponsor.id} className="sponsor-card colaborador-card">
-                <div className="sponsor-badge colaborador-badge">Colaborador</div>
-                <div className="sponsor-logo">
-                  {sponsor.logo.startsWith('/') || sponsor.logo.startsWith('http') ? (
-                    <SafeImage
-                      src={sponsor.logo}
-                      alt={sponsor.name}
-                      className="sponsor-logo-img"
-                      fallbackIcon={sponsor.name.charAt(0)}
-                    />
-                  ) : (
-                    sponsor.logo
-                  )}
-                </div>
-                <h4 className="sponsor-name">{sponsor.name}</h4>
-                <span className="sponsor-category">{sponsor.category}</span>
-                <p className="sponsor-description">{sponsor.description}</p>
-                <div className="sponsor-benefits">
-                  <span className="benefits-label">🎁</span>
-                  <p>{sponsor.benefits}</p>
-                </div>
-              </div>
+              <SponsorCard
+                key={sponsor.id}
+                sponsor={sponsor}
+                type="colaborador"
+                onContact={handleSponsorContact}
+              />
             ))}
           </div>
         </div>
@@ -162,25 +125,12 @@ const Sponsors = () => {
           </h3>
           <div className="sponsors-grid amigos">
             {getSponsorsByType('amigo').map((sponsor) => (
-              <div key={sponsor.id} className="sponsor-card amigo-card">
-                <div className="sponsor-logo">
-                  {sponsor.logo.startsWith('/') || sponsor.logo.startsWith('http') ? (
-                    <SafeImage
-                      src={sponsor.logo}
-                      alt={sponsor.name}
-                      className="sponsor-logo-img"
-                      fallbackIcon={sponsor.name.charAt(0)}
-                    />
-                  ) : (
-                    sponsor.logo
-                  )}
-                </div>
-                <h4 className="sponsor-name">{sponsor.name}</h4>
-                <p className="sponsor-description">{sponsor.description}</p>
-                <div className="sponsor-benefits">
-                  <p>{sponsor.benefits}</p>
-                </div>
-              </div>
+              <SponsorCard
+                key={sponsor.id}
+                sponsor={sponsor}
+                type="amigo"
+                onContact={handleSponsorContact}
+              />
             ))}
           </div>
         </div>

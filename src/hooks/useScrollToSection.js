@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import logger from '../utils/logger';
 
 /**
  * Hook for smooth scrolling to sections
@@ -11,7 +12,7 @@ export const useScrollToSection = () => {
     const element = document.querySelector(id);
 
     if (!element) {
-      console.warn(`Section ${id} not found`);
+      logger.warn(`Section ${id} not found`);
       return false;
     }
 

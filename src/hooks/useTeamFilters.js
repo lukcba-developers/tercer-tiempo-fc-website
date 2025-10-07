@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import logger from '../utils/logger';
 
 /**
  * Custom hook for filtering team members
@@ -9,7 +10,7 @@ import { useMemo } from 'react';
 export const useTeamFilters = (teamMembers, selectedPosition) => {
   return useMemo(() => {
     if (!Array.isArray(teamMembers)) {
-      console.warn('useTeamFilters: teamMembers must be an array');
+      logger.warn('useTeamFilters: teamMembers must be an array');
       return [];
     }
 

@@ -1,4 +1,5 @@
 import { CONTACT } from '../config/constants';
+import logger from './logger';
 
 /**
  * Crea un enlace de WhatsApp con mensaje pre-rellenado
@@ -10,7 +11,7 @@ import { CONTACT } from '../config/constants';
  */
 export const createWhatsAppLink = (message) => {
   if (typeof message !== 'string') {
-    console.warn('createWhatsAppLink expects a string message');
+    logger.warn('createWhatsAppLink expects a string message');
     return `https://wa.me/${CONTACT.WHATSAPP}`;
   }
 
