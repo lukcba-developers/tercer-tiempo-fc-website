@@ -9,6 +9,13 @@ const Calendario = () => {
   // Resultados pasados de Tercer Tiempo en Copa Galaxy (ordenados: más reciente primero)
   const resultadosPasados = [
     {
+      fecha: 'Sáb 18/10/2025',
+      rival: 'La Calle 10',
+      resultado: '1 - 4',
+      ganado: false,
+      cancha: 'Cancha 11',
+    },
+    {
       fecha: 'Sáb 04/10/2025',
       rival: 'Deportivo Sin Presión',
       resultado: '6 - 4',
@@ -61,30 +68,20 @@ const Calendario = () => {
     tipo: 'Zona Serie B',
   };
 
-  // Tabla de posiciones actualizada - Zona Serie B
+  // Tabla de posiciones actualizada - Zona Serie B (Fecha 8 - 18/10/2025)
   const tablaPosiciones = [
     {
       posicion: 1,
       equipo: 'La Vecchia Signora',
-      puntos: 18,
-      pj: 6,
-      pg: 6,
+      puntos: 21,
+      pj: 7,
+      pg: 7,
       pe: 0,
       pp: 0,
-      dg: '+16',
+      dg: '+19',
     },
     {
       posicion: 2,
-      equipo: 'Algo Tranqui',
-      puntos: 15,
-      pj: 7,
-      pg: 5,
-      pe: 0,
-      pp: 2,
-      dg: '+8',
-    },
-    {
-      posicion: 3,
       equipo: 'La Banda',
       puntos: 15,
       pj: 6,
@@ -94,95 +91,95 @@ const Calendario = () => {
       dg: '+8',
     },
     {
-      posicion: 4,
-      equipo: 'Tercer Tiempo',
-      puntos: 12,
-      pj: 6,
-      pg: 4,
+      posicion: 3,
+      equipo: 'Algo Tranqui',
+      puntos: 15,
+      pj: 7,
+      pg: 5,
       pe: 0,
       pp: 2,
+      dg: '+8',
+    },
+    {
+      posicion: 4,
+      equipo: 'La Calle 10',
+      puntos: 14,
+      pj: 7,
+      pg: 4,
+      pe: 2,
+      pp: 1,
       dg: '+15',
-      destacado: true,
     },
     {
       posicion: 5,
-      equipo: 'La Calle 10',
-      puntos: 11,
-      pj: 6,
-      pg: 3,
-      pe: 2,
-      pp: 1,
-      dg: '+14',
+      equipo: 'Tercer Tiempo',
+      puntos: 12,
+      pj: 7,
+      pg: 4,
+      pe: 0,
+      pp: 3,
+      dg: '+12',
+      destacado: true,
     },
     {
       posicion: 6,
-      equipo: 'Basile',
-      puntos: 9,
+      equipo: 'Notti Pa',
+      puntos: 12,
       pj: 7,
-      pg: 3,
+      pg: 4,
       pe: 0,
-      pp: 4,
-      dg: '-4',
+      pp: 3,
+      dg: '+5',
     },
     {
       posicion: 7,
-      equipo: 'Notti Pa',
-      puntos: 9,
-      pj: 6,
-      pg: 3,
+      equipo: 'Pampa FC',
+      puntos: 12,
+      pj: 7,
+      pg: 4,
       pe: 0,
       pp: 3,
-      dg: '-1',
+      dg: '-3',
     },
     {
       posicion: 8,
-      equipo: 'Pampa FC',
+      equipo: 'Deportivo Sin Presión',
       puntos: 9,
-      pj: 7,
-      pg: 3,
-      pe: 0,
-      pp: 4,
-      dg: '-9',
+      pj: 8,
+      pg: 2,
+      pe: 3,
+      pp: 3,
+      dg: '+1',
     },
     {
       posicion: 9,
-      equipo: 'El Gallo',
+      equipo: 'Basile',
       puntos: 9,
-      pj: 7,
+      pj: 8,
       pg: 3,
       pe: 0,
-      pp: 4,
-      dg: '-11',
+      pp: 5,
+      dg: '-7',
     },
     {
       posicion: 10,
-      equipo: 'Deportivo Sin Presión',
-      puntos: 5,
-      pj: 6,
-      pg: 1,
-      pe: 2,
-      pp: 3,
-      dg: '-2',
+      equipo: 'El Gallo',
+      puntos: 9,
+      pj: 8,
+      pg: 3,
+      pe: 0,
+      pp: 5,
+      dg: '-8',
     },
     {
       posicion: 11,
       equipo: 'Los Ruleta F.C.',
-      puntos: 3,
-      pj: 6,
-      pg: 1,
-      pe: 0,
+      puntos: 7,
+      pj: 8,
+      pg: 2,
+      pe: 1,
       pp: 5,
-      dg: '-10',
-    },
-    {
-      posicion: 12,
-      equipo: 'Residencial FC',
-      puntos: 0,
-      pj: 7,
-      pg: 0,
-      pe: 0,
-      pp: 7,
-      dg: '-24',
+      dg: '-5',
     },
   ];
 
@@ -229,11 +226,11 @@ const Calendario = () => {
                 <span className="stat-label">Victorias</span>
               </div>
               <div className="stat-box">
-                <span className="stat-number">2</span>
+                <span className="stat-number">3</span>
                 <span className="stat-label">Derrotas</span>
               </div>
               <div className="stat-box">
-                <span className="stat-number">32</span>
+                <span className="stat-number">33</span>
                 <span className="stat-label">Goles a favor</span>
               </div>
             </div>
@@ -302,8 +299,8 @@ const Calendario = () => {
             </div>
             <div className="tabla-info">
               <p>
-                <strong>Tercer Tiempo está 4º</strong> con 12 puntos en 6 partidos jugados. 4
-                victorias, 2 derrotas y diferencia de gol de +15.
+                <strong>Tercer Tiempo está 5º</strong> con 12 puntos en 7 partidos jugados. 4
+                victorias, 3 derrotas y diferencia de gol de +12.
               </p>
             </div>
           </section>

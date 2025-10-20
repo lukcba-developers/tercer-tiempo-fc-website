@@ -1,6 +1,6 @@
 {
   "temporada": "2025",
-  "ultimaActualizacion": "2025-10-02",
+  "ultimaActualizacion": "2025-10-20",
   "jugadores": [
     {
       "id": 1,
@@ -172,10 +172,10 @@
   "estadisticasEquipo": {
     "totalJugadores": 12,
     "promedioEdad": null,
-    "partidosJugados": 5,
-    "victorias": 3,
-    "derrotas": 2,
-    "golesAFavor": 26,
-    "golesEnContra": 13
+    "partidosJugados": 7,
+    "victorias": 4,
+    "derrotas": 3,
+    "golesAFavor": 33,
+    "golesEnContra": 17
   }
 }
