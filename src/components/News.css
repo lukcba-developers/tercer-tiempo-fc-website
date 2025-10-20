@@ -179,6 +179,117 @@
   justify-content: center;
 }
 
+/* ========================================
+   Instagram Integration Styles
+   ======================================== */
+
+.news-loading {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--gris-medio);
+  font-style: italic;
+}
+
+.news-error {
+  background: rgba(255, 193, 7, 0.1);
+  border: 2px solid rgba(255, 193, 7, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  color: var(--gris-oscuro);
+}
+
+.news-error p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Instagram Image Container */
+.instagram-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--gris-claro);
+  display: block;
+  text-decoration: none;
+}
+
+.news-card.featured .instagram-image {
+  height: 100%;
+}
+
+.instagram-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.instagram-image:hover .instagram-photo {
+  transform: scale(1.05);
+}
+
+/* Instagram Badge */
+.instagram-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+/* Video Badge */
+.video-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+/* Instagram Link Styles */
+.instagram-link {
+  color: #e4405f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.instagram-link:hover {
+  color: #bc1888;
+  transform: translateX(5px);
+}
+
+/* Subtle Instagram gradient hover on card */
+.news-card:has(.instagram-image):hover {
+  box-shadow: 0 10px 30px rgba(188, 24, 136, 0.2);
+}
+
 @media (max-width: 968px) {
   .news-card.featured {
     grid-column: span 1;

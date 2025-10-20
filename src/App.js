@@ -5,6 +5,9 @@ import './App.css';
 // Context Providers
 import { AppProvider } from './context';
 
+// Analytics
+import { useAnalytics } from './hooks/useAnalytics';
+
 // Common Components
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import SEO from './components/SEO';
@@ -88,6 +91,15 @@ function HomePage() {
 }
 
 /**
+ * Analytics Wrapper Component
+ * Initializes analytics tracking for all pages
+ */
+function AnalyticsWrapper({ children }) {
+  useAnalytics(); // Initialize analytics tracking
+  return children;
+}
+
+/**
  * Main App Component
  * Now with ErrorBoundary, AppProvider, and performance optimizations
  */
@@ -95,30 +107,32 @@ function App() {
   return (
     <ErrorBoundary>
       <Router>
-        <AppProvider>
-          <SkipLink />
-          <div className="App">
-            <Header />
-            <main id="main-content" tabIndex="-1">
-              <PageTransition>
-                <Suspense fallback={<LoadingFallback />}>
-                  <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/calendario" element={<Calendario />} />
-                    <Route path="/bancanos" element={<Bancanos />} />
-                    <Route path="/donaciones" element={<Donaciones />} />
-                    <Route path="/contacto" element={<Contacto />} />
-                    {/* Catch-all route for 404 */}
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </Suspense>
-              </PageTransition>
-            </main>
-            <Footer />
-            <FloatingWhatsApp />
-            <BackToTop />
-          </div>
-        </AppProvider>
+        <AnalyticsWrapper>
+          <AppProvider>
+            <SkipLink />
+            <div className="App">
+              <Header />
+              <main id="main-content" tabIndex="-1">
+                <PageTransition>
+                  <Suspense fallback={<LoadingFallback />}>
+                    <Routes>
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/calendario" element={<Calendario />} />
+                      <Route path="/bancanos" element={<Bancanos />} />
+                      <Route path="/donaciones" element={<Donaciones />} />
+                      <Route path="/contacto" element={<Contacto />} />
+                      {/* Catch-all route for 404 */}
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </Suspense>
+                </PageTransition>
+              </main>
+              <Footer />
+              <FloatingWhatsApp />
+              <BackToTop />
+            </div>
+          </AppProvider>
+        </AnalyticsWrapper>
       </Router>
     </ErrorBoundary>
   );

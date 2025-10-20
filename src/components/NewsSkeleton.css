@@ -1,0 +1,132 @@
+/* ========================================
+   Skeleton Loader Styles
+   ======================================== */
+
+.skeleton-card {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.skeleton-shimmer {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(
+    to right,
+    var(--gris-claro) 0%,
+    #e8e8e8 20%,
+    var(--gris-claro) 40%,
+    var(--gris-claro) 100%
+  );
+  background-size: 800px 104px;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+}
+
+/* Skeleton Image */
+.skeleton-image {
+  position: relative;
+  height: 200px;
+  background: var(--gris-claro);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+}
+
+/* Skeleton Title */
+.skeleton-title {
+  height: 24px;
+  width: 85%;
+  background: var(--gris-claro);
+  border-radius: 4px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+/* Skeleton Excerpt */
+.skeleton-excerpt {
+  margin-bottom: 20px;
+}
+
+.skeleton-line {
+  height: 16px;
+  width: 100%;
+  background: var(--gris-claro);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.skeleton-line-short {
+  width: 70%;
+}
+
+/* Skeleton Meta */
+.skeleton-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid var(--gris-claro);
+}
+
+.skeleton-date {
+  height: 14px;
+  width: 80px;
+  background: var(--gris-claro);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skeleton-link {
+  height: 14px;
+  width: 100px;
+  background: var(--gris-claro);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Pulse animation alternative (for browsers that struggle with shimmer) */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: var(--gris-claro);
+  }
+
+  .skeleton-card {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Dark mode support (if implemented in future) */
+@media (prefers-color-scheme: dark) {
+  .skeleton-shimmer {
+    background: linear-gradient(to right, #2a2a2a 0%, #3a3a3a 20%, #2a2a2a 40%, #2a2a2a 100%);
+  }
+
+  .skeleton-image,
+  .skeleton-title,
+  .skeleton-line,
+  .skeleton-date,
+  .skeleton-link {
+    background: #2a2a2a;
+  }
+}
