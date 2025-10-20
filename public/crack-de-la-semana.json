@@ -1,32 +1,40 @@
 {
   "jugadorActual": {
-    "nombre": "Felipe Mischis",
-    "apodo": "El Fortín",
+    "nombre": "Eder Gonzalez",
+    "apodo": "Pola",
     "posicion": "Defensor",
-    "foto": "/fotos-jugadores/feli.jpeg",
-    "partidosJugados": 5,
-    "goles": 1,
+    "foto": "/fotos-jugadores/eder-gonzalez.jpg",
+    "partidosJugados": 7,
+    "goles": 0,
     "asistencias": 1,
-    "rendimiento": 95,
-    "laRompioPor": "¡Metió 1 golazos épico desde mitad de cancha!",
-    "fecha": "2025-10-02"
+    "rendimiento": 92,
+    "laRompioPor": "Marcó impecable, anticipó todo y mantuvo al equipo ordenado atrás. ¡Defensor con personalidad y estilo!",
+    "fecha": "2025-10-20"
   },
   "cracksAnteriores": [
+    {
+      "nombre": "Felipe Mischis",
+      "apodo": "El Fortín",
+      "iniciales": "FM",
+      "foto": "/fotos-jugadores/feli.jpeg",
+      "destacadoPor": "1 golazo desde mitad de cancha",
+      "semanasPasadas": 1
+    },
     {
       "nombre": "Lucas Benavidez",
       "apodo": "El Spartano",
       "iniciales": "LB",
       "foto": null,
       "destacadoPor": "15 atajadas clave",
-      "semanasPasadas": 1
+      "semanasPasadas": 2
     },
     {
       "nombre": "Marcos Galindez",
       "apodo": "El Pela",
-      "iniciales": "JP",
+      "iniciales": "MG",
       "foto": null,
       "destacadoPor": "2 goles",
-      "semanasPasadas": 2
+      "semanasPasadas": 3
     },
     {
       "nombre": "Maicol Carranza",
@@ -34,7 +42,7 @@
       "iniciales": "MC",
       "foto": null,
       "destacadoPor": "2 goles y 4 asistencias",
-      "semanasPasadas": 3
+      "semanasPasadas": 4
     }
   ]
 }
