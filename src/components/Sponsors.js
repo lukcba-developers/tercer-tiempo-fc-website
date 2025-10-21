@@ -22,12 +22,7 @@ const Sponsors = () => {
           description: s.descripcion,
           logo: s.logo,
           type: s.tipo,
-          contact: s.contacto?.whatsapp || s.contacto?.instagram || '#',
-          contactType: s.contacto?.whatsapp
-            ? 'whatsapp'
-            : s.contacto?.instagram
-              ? 'instagram'
-              : null,
+          contactInfo: s.contacto || {}, // Pasar todo el objeto de contacto
           benefits: s.beneficios,
         }));
 
@@ -49,9 +44,9 @@ const Sponsors = () => {
     [sponsors]
   );
 
-  const handleSponsorContact = useCallback((sponsor) => {
-    if (sponsor.contact !== '#') {
-      window.open(sponsor.contact, '_blank');
+  const handleSponsorContact = useCallback((url) => {
+    if (url && url !== '#') {
+      window.open(url, '_blank');
     }
   }, []);
 

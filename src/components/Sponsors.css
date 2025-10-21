@@ -283,26 +283,69 @@
   line-height: 1.4;
 }
 
-/* Botón de contacto */
+/* Botones de contacto */
+.sponsor-contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+}
+
 .sponsor-contact-btn {
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  flex: 1;
+  min-width: 140px;
   color: var(--white);
   border: none;
   border-radius: var(--radius-md);
-  padding: 12px 24px;
+  padding: 12px 20px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all var(--transition-base);
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .sponsor-contact-btn:hover {
   transform: translateY(-2px);
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
   background: linear-gradient(135deg, #22c55e 0%, #0f766e 100%);
+}
+
+/* Instagram Button */
+.instagram-btn {
+  background: linear-gradient(135deg, #e1306c 0%, #c13584 50%, #833ab4 100%);
+  box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+}
+
+.instagram-btn:hover {
+  box-shadow: 0 6px 20px rgba(225, 48, 108, 0.4);
+  background: linear-gradient(135deg, #d62976 0%, #b92b7e 50%, #7928a0 100%);
+}
+
+/* Maps Button */
+.maps-btn {
+  background: linear-gradient(135deg, #4285f4 0%, #1a73e8 100%);
+  box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+}
+
+.maps-btn:hover {
+  box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+  background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
 }
 
 /* Sección para nuevos sponsors */
@@ -676,6 +719,15 @@
   .sponsor-intro,
   .sponsor-pitch {
     text-align: center;
+  }
+
+  .sponsor-contact-buttons {
+    flex-direction: column;
+  }
+
+  .sponsor-contact-btn {
+    min-width: unset;
+    width: 100%;
   }
 }
 

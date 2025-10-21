@@ -43,11 +43,32 @@ const SponsorCard = memo(({ sponsor, type, onContact }) => {
         {type === 'colaborador' && <span className="benefits-label">🎁</span>}
         <p>{sponsor.benefits}</p>
       </div>
-      {sponsor.contact !== '#' && (
-        <button className="sponsor-contact-btn" onClick={() => onContact(sponsor)}>
-          {sponsor.contactType === 'instagram' ? '📸 Instagram' : '📱 WhatsApp'}
-        </button>
-      )}
+      <div className="sponsor-contact-buttons">
+        {sponsor.contactInfo?.whatsapp && (
+          <button
+            className="sponsor-contact-btn whatsapp-btn"
+            onClick={() => onContact(sponsor.contactInfo.whatsapp)}
+          >
+            📱 WHATSAPP
+          </button>
+        )}
+        {sponsor.contactInfo?.instagram && (
+          <button
+            className="sponsor-contact-btn instagram-btn"
+            onClick={() => onContact(sponsor.contactInfo.instagram)}
+          >
+            📸 INSTAGRAM
+          </button>
+        )}
+        {sponsor.contactInfo?.maps && (
+          <button
+            className="sponsor-contact-btn maps-btn"
+            onClick={() => onContact(sponsor.contactInfo.maps)}
+          >
+            📍 MAPS
+          </button>
+        )}
+      </div>
     </div>
   );
 });
@@ -62,8 +83,14 @@ SponsorCard.propTypes = {
     description: PropTypes.string.isRequired,
     logo: PropTypes.string.isRequired,
     type: PropTypes.string,
-    contact: PropTypes.string,
-    contactType: PropTypes.string,
+    contactInfo: PropTypes.shape({
+      whatsapp: PropTypes.string,
+      instagram: PropTypes.string,
+      maps: PropTypes.string,
+      telefono: PropTypes.string,
+      email: PropTypes.string,
+      web: PropTypes.string,
+    }),
     benefits: PropTypes.string.isRequired,
   }).isRequired,
   type: PropTypes.oneOf(['principal', 'colaborador', 'amigo']).isRequired,
