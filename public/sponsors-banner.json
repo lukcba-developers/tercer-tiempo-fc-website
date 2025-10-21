@@ -27,6 +27,13 @@
       "logo": "/logos-sponsors/logo-alupon.jpeg",
       "link": "https://linktr.ee/alupon",
       "activo": true
+    },
+    {
+      "id": 5,
+      "nombre": "Sr. Migas",
+      "logo": "/logos-sponsors/logo-srmigas.png",
+      "link": "https://www.instagram.com/srmig_as/",
+      "activo": true
     }
   ]
 }

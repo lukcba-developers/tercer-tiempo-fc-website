@@ -21,14 +21,23 @@
     },
     {
       "id": 5,
-      "nombre": "🔓 Espacio Disponible",
-      "categoria": "Comercio",
-      "eslogan": "¡Tu negocio puede estar acá!",
-      "descripcion": "Este espacio está disponible para sponsors que quieran apoyar al equipo. Contactanos para más info.",
-      "logo": "📢",
+      "nombre": "Sr. Migas",
+      "categoria": "Gastronomía",
+      "eslogan": "Pan artesanal y productos de calidad",
+      "descripcion": "Panadería artesanal que elabora pan fresco todos los días, facturas, sandwiches y productos de cafetería. Un sponsor que nos banca con la mejor calidad.",
+      "logo": "/logos-sponsors/logo-srmigas.png",
       "tipo": "colaborador",
-      "contacto": {},
-      "beneficios": "Contactá para conocer los beneficios"
+      "contacto": {
+        "direccion": "",
+        "telefono": "+54 9 3547 30-4696",
+        "whatsapp": "https://wa.me/5493547304696?text=Hola!%20Vengo%20por%20Tercer%20Tiempo%20FC",
+        "email": "",
+        "web": "",
+        "instagram": "https://www.instagram.com/srmig_as/",
+        "facebook": "",
+        "maps": "https://share.google/9GNQGcjFkNKiYxPb1"
+      },
+      "beneficios": "Descuento especial para la banda mostrando la remera del equipo"
     },
     {
       "id": 6,
