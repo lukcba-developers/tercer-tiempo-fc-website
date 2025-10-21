@@ -11,7 +11,7 @@ export const ADSENSE_CONFIG = {
   publisherId: 'ca-pub-7749305087095261', // ✅ ID real configurado
 
   // Modo de prueba (true = muestra placeholders, false = carga AdSense real)
-  testMode: true, // ← Cambiar a false cuando tengas los Slot IDs
+  testMode: false, // ✅ Modo producción activado - Anuncios reales activos
 
   // Script de AdSense (se carga automáticamente)
   scriptSrc: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
@@ -27,25 +27,25 @@ export const AD_SLOTS = {
   // Homepage
   homepage: {
     topBanner: {
-      slot: '1234567890', // ← Reemplazar con tu slot ID
+      slot: '1765596163', // ✅ Slot ID real configurado
       size: 'leaderboard',
       format: 'horizontal',
       description: 'Banner superior homepage (728x90)',
     },
     sidebarTop: {
-      slot: '2345678901', // ← Reemplazar con tu slot ID
+      slot: '2345678901', // No usado actualmente
       size: 'rectangle',
       format: 'rectangle',
       description: 'Sidebar superior (300x250)',
     },
     betweenSections: {
-      slot: '3456789012', // ← Reemplazar con tu slot ID
+      slot: '8856143344', // ✅ Slot ID real configurado
       size: 'auto',
       format: 'auto',
       description: 'Entre secciones responsive',
     },
     bottomBanner: {
-      slot: '4567890123', // ← Reemplazar con tu slot ID
+      slot: '8139432827', // ✅ Slot ID real configurado
       size: 'leaderboard',
       format: 'horizontal',
       description: 'Banner inferior homepage (728x90)',
@@ -55,19 +55,19 @@ export const AD_SLOTS = {
   // Página Calendario
   calendario: {
     topBanner: {
-      slot: '5678901234', // ← Reemplazar con tu slot ID
+      slot: '1490263990', // ✅ Slot ID real configurado
       size: 'leaderboard',
       format: 'horizontal',
       description: 'Banner superior calendario (728x90)',
     },
     sidebar: {
-      slot: '6789012345', // ← Reemplazar con tu slot ID
+      slot: '6578939148', // ✅ Slot ID real configurado
       size: 'rectangle',
       format: 'rectangle',
       description: 'Sidebar calendario (300x250)',
     },
     betweenResults: {
-      slot: '7890123456', // ← Reemplazar con tu slot ID
+      slot: '4200187817', // ✅ Slot ID real configurado
       size: 'auto',
       format: 'auto',
       description: 'Entre resultados',

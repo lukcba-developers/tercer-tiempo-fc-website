@@ -486,3 +486,51 @@ Si tenés dudas, revisá la [documentación oficial de AdSense](https://support.
 ---
 
 *Última actualización: Octubre 2025*
+
+📋 Ahora necesitás crear las otras 5 Ad Units
+
+Seguí el mismo proceso 5 veces más y anotá cada Slot ID:
+
+Ad Unit #2 - Homepage Between Sections
+
+1. Volvé a Anuncios → Por bloque de anuncios
+2. Click en "Anuncios de display"
+3. Nombre: Homepage - Between Sections
+4. Formato: Horizontal
+5. Tamaño: Adaptable
+6. Click "Crear"
+7. Copiá el Slot ID (el número en data-ad-slot="XXXXXX")
+
+Ad Unit #3 - Homepage Bottom Banner
+
+1. Mismo proceso
+2. Nombre: Homepage - Bottom Banner
+3. Formato: Horizontal
+4. Tamaño: Adaptable
+5. Copiá el Slot ID
+
+Ad Unit #4 - Calendario Top Banner
+
+1. Mismo proceso
+2. Nombre: Calendario - Top Banner
+3. Formato: Horizontal
+4. Tamaño: Adaptable
+5. Copiá el Slot ID
+
+Ad Unit #5 - Calendario Between Results
+
+1. Mismo proceso
+2. Nombre: Calendario - Between Results
+3. Formato: Horizontal
+4. Tamaño: Adaptable
+5. Copiá el Slot ID
+
+Ad Unit #6 - Calendario Sidebar
+
+1. Mismo proceso
+2. Nombre: Calendario - Sidebar
+3. Formato: Cuadrado 👈 (diferente, este es cuadrado)
+4. Tamaño: Adaptable
+5. Copiá el Slot ID
+
+  ---
