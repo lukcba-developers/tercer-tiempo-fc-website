@@ -18,19 +18,33 @@ Esta guía te ayudará a configurar Google AdSense en el sitio de Tercer Tiempo 
 
 ## Resumen de Implementación
 
-✅ **Ya implementado en el sitio:**
-- Componente `AdBanner` reutilizable con lazy loading
-- 3 espacios publicitarios en Homepage
-- 3 espacios publicitarios en Calendario
-- Configuración centralizada en `src/config/adsense.js`
-- Modo de prueba activo (muestra placeholders)
+✅ **CONFIGURACIÓN COMPLETA - ANUNCIOS ACTIVOS:**
 
-⚠️ **Falta configurar:**
-- Crear cuenta de Google AdSense
-- Obtener Publisher ID real
-- Crear unidades de anuncios (Ad Units)
-- Reemplazar IDs de prueba por IDs reales
-- Activar modo producción
+### Sistema Implementado:
+- ✅ Componente `AdBanner` reutilizable con lazy loading
+- ✅ 3 espacios publicitarios en Homepage
+- ✅ 3 espacios publicitarios en Calendario
+- ✅ Configuración centralizada en `src/config/adsense.js`
+- ✅ Script de AdSense cargando en `public/index.html`
+
+### Configuración de AdSense:
+- ✅ Cuenta de Google AdSense creada
+- ✅ Publisher ID configurado: `ca-pub-7749305087095261`
+- ✅ 6 Ad Units creadas en Google AdSense
+- ✅ 6 Slot IDs reales configurados:
+  - Homepage Top: `1765596163`
+  - Homepage Between: `8856143344`
+  - Homepage Bottom: `8139432827`
+  - Calendario Top: `1490263990`
+  - Calendario Between: `4200187817`
+  - Calendario Sidebar: `6578939148`
+- ✅ **Modo producción ACTIVADO** (`testMode: false`)
+
+### ⏳ Pendiente (Acciones de Seguimiento):
+1. **Desactivar Auto Ads** en panel de AdSense (recomendado)
+2. **Esperar aprobación de Google** (24-48 horas)
+3. **Hacer deploy a producción**
+4. **Monitorear panel de AdSense** semanalmente
 
 ---
 
