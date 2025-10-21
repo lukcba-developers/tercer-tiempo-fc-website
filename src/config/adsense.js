@@ -8,10 +8,10 @@
 // ⚠️ IMPORTANTE: Reemplazar con tus datos reales de AdSense
 export const ADSENSE_CONFIG = {
   // Tu Publisher ID (ca-pub-XXXXXXXXXXXXXXXX)
-  publisherId: 'ca-pub-XXXXXXXXXXXXXXXX', // ← Cambiar por tu ID real
+  publisherId: 'ca-pub-7749305087095261', // ✅ ID real configurado
 
   // Modo de prueba (true = muestra placeholders, false = carga AdSense real)
-  testMode: true, // ← Cambiar a false cuando tengas el Publisher ID
+  testMode: true, // ← Cambiar a false cuando tengas los Slot IDs
 
   // Script de AdSense (se carga automáticamente)
   scriptSrc: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',

@@ -124,7 +124,7 @@ const AdBanner = ({
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}
-        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" // Reemplazar con tu Publisher ID
+        data-ad-client="ca-pub-7749305087095261" // ✅ Publisher ID configurado
         data-ad-slot={slot}
         data-ad-format={format}
         data-full-width-responsive={responsive ? 'true' : 'false'}
