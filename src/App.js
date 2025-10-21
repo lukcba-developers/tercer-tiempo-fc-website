@@ -35,6 +35,7 @@ import SponsorsBanner from './components/SponsorsBanner';
 import News from './components/News';
 import History from './components/History';
 import WhySupport from './components/WhySupport';
+import AdBanner from './components/AdBanner';
 
 // Loading component
 import LoadingSpinner from './components/common/LoadingSpinner/LoadingSpinner';
@@ -60,13 +61,16 @@ const LoadingFallback = () => (
  * Home Page Component
  * Organización simplificada:
  * 1. Hero - Primera impresión y CTA principal
- * 2. SponsorsBanner - Banner de logos de sponsors (nuevo!)
+ * 2. SponsorsBanner - Banner de logos de sponsors
  * 3. WhySupport - Beneficios de ser sponsor
- * 4. PlayerOfTheWeek - Engagement emocional
- * 5. Team - La banda (con accordion para reducir scroll)
- * 6. Sponsors - Sponsors actuales
- * 7. History - Storytelling del club
- * 8. News - Últimas novedades
+ * 4. [AD] Banner publicitario #1
+ * 5. PlayerOfTheWeek - Engagement emocional
+ * 6. Team - La banda (con accordion para reducir scroll)
+ * 7. [AD] Banner publicitario #2
+ * 8. Sponsors - Sponsors actuales
+ * 9. History - Storytelling del club
+ * 10. News - Últimas novedades
+ * 11. [AD] Banner publicitario #3
  *
  * Nota: Matches eliminado - toda info de partidos está en /calendario
  * Nota: Donaciones ahora es una página separada en /donaciones
@@ -78,14 +82,28 @@ function HomePage() {
       <StructuredData data={[getSportsOrganizationSchema(), getWebsiteSchema()]} />
       <Hero />
       <SponsorsBanner />
-      {/* <SponsorsSocialProof /> */}
       <WhySupport />
-      {/* <Matches /> */}
+
+      {/* Anuncio 1: Después de WhySupport */}
+      <AdBanner slot="homepage.topBanner" size="auto" format="auto" testMode="test" />
+
       <PlayerOfTheWeek />
       <Team />
+
+      {/* Anuncio 2: Después de Team */}
+      <AdBanner slot="homepage.betweenSections" size="auto" format="auto" testMode="test" />
+
       <Sponsors />
       <History />
       <News />
+
+      {/* Anuncio 3: Después de News (final de página) */}
+      <AdBanner
+        slot="homepage.bottomBanner"
+        size="leaderboard"
+        format="horizontal"
+        testMode="test"
+      />
     </>
   );
 }

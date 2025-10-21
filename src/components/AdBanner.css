@@ -1,0 +1,270 @@
+/* AdBanner - Google AdSense Styles */
+
+.ad-banner {
+  position: relative;
+  margin: var(--spacing-lg) auto;
+  padding: var(--spacing-sm);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  text-align: center;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Label "Publicidad" */
+.ad-label {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Tamaños predefinidos de anuncios */
+
+/* Leaderboard - 728x90 (Desktop, top banners) */
+.ad-leaderboard {
+  max-width: 728px;
+  min-height: 90px;
+}
+
+.ad-leaderboard .adsbygoogle {
+  width: 728px;
+  height: 90px;
+}
+
+/* Rectangle - 300x250 (Medium Rectangle, sidebar) */
+.ad-rectangle {
+  max-width: 300px;
+  min-height: 250px;
+}
+
+.ad-rectangle .adsbygoogle {
+  width: 300px;
+  height: 250px;
+}
+
+/* Skyscraper - 160x600 (Wide Skyscraper, sidebar) */
+.ad-skyscraper {
+  max-width: 160px;
+  min-height: 600px;
+}
+
+.ad-skyscraper .adsbygoogle {
+  width: 160px;
+  height: 600px;
+}
+
+/* Mobile Banner - 320x100 */
+.ad-mobile {
+  max-width: 320px;
+  min-height: 100px;
+}
+
+.ad-mobile .adsbygoogle {
+  width: 320px;
+  height: 100px;
+}
+
+/* Square - 250x250 */
+.ad-square {
+  max-width: 250px;
+  min-height: 250px;
+}
+
+.ad-square .adsbygoogle {
+  width: 250px;
+  height: 250px;
+}
+
+/* Auto - Responsive */
+.ad-auto {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100px;
+}
+
+.ad-auto .adsbygoogle {
+  width: 100%;
+  min-height: 100px;
+}
+
+/* Modo de prueba (desarrollo) */
+.ad-test {
+  background: linear-gradient(135deg, rgba(197, 162, 60, 0.1) 0%, rgba(197, 162, 60, 0.05) 100%);
+  border: 2px dashed rgba(197, 162, 60, 0.3);
+  min-height: 150px;
+}
+
+.ad-test-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ad-test-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+  animation: pulse-ad 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ad {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.ad-test-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.ad-test-text strong {
+  color: var(--dorado);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ad-test-text span {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ad-test-text small {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Courier New', monospace;
+}
+
+/* Placeholder (sin configurar) */
+.ad-placeholder {
+  background: linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(255, 0, 0, 0.05) 100%);
+  border: 2px dashed rgba(255, 0, 0, 0.3);
+  min-height: 120px;
+}
+
+.ad-placeholder-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: rgba(255, 100, 100, 0.8);
+  padding: var(--spacing-md);
+}
+
+.ad-placeholder-content p {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ad-placeholder-content small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* AdSense container */
+.adsbygoogle {
+  background: transparent;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  /* En mobile, los leaderboards se adaptan */
+  .ad-leaderboard {
+    max-width: 100%;
+  }
+
+  .ad-leaderboard .adsbygoogle {
+    width: 100%;
+    max-width: 728px;
+  }
+
+  /* Skyscrapers ocultos en mobile */
+  .ad-skyscraper {
+    display: none;
+  }
+
+  /* Rectangles centrados */
+  .ad-rectangle {
+    margin: var(--spacing-md) auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .ad-banner {
+    margin: var(--spacing-md) auto;
+    padding: var(--spacing-xs);
+  }
+
+  /* Solo mobile banners y auto en móviles pequeños */
+  .ad-leaderboard,
+  .ad-rectangle {
+    max-width: 100%;
+  }
+
+  .ad-leaderboard .adsbygoogle,
+  .ad-rectangle .adsbygoogle {
+    width: 100%;
+    height: auto;
+    min-height: 100px;
+  }
+}
+
+/* Modo oscuro (ya está en el tema del sitio) */
+.ad-banner {
+  /* El diseño ya está optimizado para fondo oscuro */
+}
+
+/* Loading state */
+.ad-banner.loading {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Hover effect */
+.ad-banner:hover {
+  border-color: rgba(197, 162, 60, 0.2);
+  background: linear-gradient(135deg, rgba(197, 162, 60, 0.03) 0%, rgba(197, 162, 60, 0.01) 100%);
+  transition: all 0.3s ease;
+}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './Pages.css';
 import SEO from '../components/SEO';
 import SEO_CONFIG from '../config/seo';
+import AdBanner from '../components/AdBanner';
 
 const Calendario = () => {
   const [activeTab, setActiveTab] = useState('resultados');
@@ -194,6 +195,14 @@ const Calendario = () => {
       </div>
 
       <div className="container">
+        {/* Anuncio superior - después del hero */}
+        <AdBanner
+          slot="calendario.topBanner"
+          size="leaderboard"
+          format="horizontal"
+          testMode="test"
+        />
+
         {/* Tabs de navegación */}
         <div className="calendario-tabs">
           <button
@@ -255,6 +264,9 @@ const Calendario = () => {
                 </div>
               ))}
             </div>
+
+            {/* Anuncio entre resultados */}
+            <AdBanner slot="calendario.betweenResults" size="auto" format="auto" testMode="test" />
           </section>
         )}
 
@@ -354,6 +366,9 @@ const Calendario = () => {
             </div>
           </div>
         </section>
+
+        {/* Anuncio inferior - antes del CTA */}
+        <AdBanner slot="calendario.sidebar" size="rectangle" format="rectangle" testMode="test" />
 
         <div className="cta-section">
           <h3>¿Querés venir a alentar?</h3>
