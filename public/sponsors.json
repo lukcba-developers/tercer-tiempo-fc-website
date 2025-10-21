@@ -22,10 +22,10 @@
     {
       "id": 5,
       "nombre": "Sr. Migas",
-      "categoria": "Gastronomía",
-      "eslogan": "Pan artesanal y productos de calidad",
-      "descripcion": "Panadería artesanal que elabora pan fresco todos los días, facturas, sandwiches y productos de cafetería. Un sponsor que nos banca con la mejor calidad.",
-      "logo": "/logos-sponsors/logo-srmigas.png",
+      "categoria": "Comercio",
+      "eslogan": "El sabor que te hace sonreír",
+      "descripcion": "Almacén y kiosco que ofrece sándwiches, gaseosas, golosinas y todo lo que necesitás. También tienen pan fresco, facturas y productos de cafetería. Un sponsor que nos banca con la mejor onda.",
+      "logo": "/logos-sponsors/logo-srmigas.jpg",
       "tipo": "colaborador",
       "contacto": {
         "direccion": "",
