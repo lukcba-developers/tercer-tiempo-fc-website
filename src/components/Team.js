@@ -1,7 +1,8 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { STATUS_BADGES, STAT_LABELS } from '../data/team';
+import React, { useState, useCallback } from 'react';
 import { useTeamFilters } from '../hooks';
-import { loadAndValidateJSON, validatePlantelJSON } from '../utils/jsonValidation';
+import { useJsonData } from '../hooks/useJsonData';
+import { validatePlantelJSON } from '../utils/jsonValidation';
+import { mapTeamData, POSITION_FILTER_OPTIONS, getStatusBadge, getStatLabel } from '../utils/team';
 import PlayerCard from './Team/PlayerCard';
 import AccordionTeam from './Team/AccordionTeam';
 import FadeIn from './FadeIn';
@@ -11,73 +12,17 @@ import './Team.css';
 const Team = () => {
   const [viewMode, setViewMode] = useState('accordion'); // 'accordion' o 'grid'
   const [selectedPosition, setSelectedPosition] = useState('all');
-  const [teamMembers, setTeamMembers] = useState([]);
-  const [teamStats, setTeamStats] = useState({
+
+  // Cargar datos del plantel usando hook genérico
+  const { data, loading } = useJsonData('/plantel.json', validatePlantelJSON, mapTeamData);
+
+  // Extraer teamMembers y teamStats de los datos cargados
+  const teamMembers = data?.teamMembers || [];
+  const teamStats = data?.teamStats || {
     activePlayers: 0,
     averageAge: '-',
     tournamentPosition: '-',
     willToPlay: '100%',
-  });
-  const [loading, setLoading] = useState(true);
-
-  const positions = [
-    { code: 'all', name: 'Todo el Plantel' },
-    { code: 'GK', name: 'Arqueros' },
-    { code: 'DEF', name: 'Defensores' },
-    { code: 'MID', name: 'Mediocampistas' },
-    { code: 'FWD', name: 'Delanteros' },
-  ];
-
-  // Cargar datos del plantel desde JSON
-  useEffect(() => {
-    const cargarPlantel = async () => {
-      setLoading(true);
-      const result = await loadAndValidateJSON('/plantel.json', validatePlantelJSON);
-
-      if (result.success && result.data) {
-        // Mapear jugadores del JSON al formato esperado por el componente
-        const jugadoresMapeados = result.data.jugadores.map((jugador) => ({
-          id: jugador.id,
-          name: jugador.nombreCompleto,
-          nickname: jugador.apodo,
-          position: mapearPosicion(jugador.posicion),
-          positionName: jugador.posicion,
-          number: jugador.numero,
-          photo: jugador.foto,
-          description: jugador.descripcion,
-          descriptionShort: jugador.descripcionCorta,
-          // Stats eliminadas del JSON - ya no se muestran en las tarjetas
-          stats: {},
-          status: jugador.activo ? 'active' : 'inactive',
-        }));
-
-        setTeamMembers(jugadoresMapeados);
-
-        // Actualizar estadísticas del equipo
-        const estadisticas = result.data.estadisticasEquipo;
-        setTeamStats({
-          activePlayers: estadisticas.totalJugadores,
-          averageAge: estadisticas.promedioEdad || '-',
-          tournamentPosition: '4º',
-          willToPlay: '100%',
-        });
-      }
-
-      setLoading(false);
-    };
-
-    cargarPlantel();
-  }, []);
-
-  // Mapear posición del JSON al código usado en el componente
-  const mapearPosicion = (posicion) => {
-    const mapeo = {
-      Arquero: 'GK',
-      Defensa: 'DEF',
-      Mediocampista: 'MID',
-      Delantero: 'FWD',
-    };
-    return mapeo[posicion] || 'MID';
   };
 
   // Use custom hook for filtering
@@ -87,13 +32,6 @@ const Team = () => {
   const handlePositionChange = useCallback((code) => {
     setSelectedPosition(code);
   }, []);
-
-  const getStatusBadge = useCallback(
-    (status) => STATUS_BADGES[status] || { text: status, class: 'default' },
-    []
-  );
-
-  const getStatLabel = useCallback((key) => STAT_LABELS[key] || key, []);
 
   // Mostrar loading con skeleton
   if (loading) {
@@ -148,7 +86,7 @@ const Team = () => {
         {/* Filtros por posición - solo en modo grid */}
         {viewMode === 'grid' && (
           <div className="position-filters">
-            {positions.map((position) => (
+            {POSITION_FILTER_OPTIONS.map((position) => (
               <button
                 key={position.code}
                 className={`filter-btn ${selectedPosition === position.code ? 'active' : ''}`}
