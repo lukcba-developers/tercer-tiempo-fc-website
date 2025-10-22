@@ -1,47 +1,17 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useCallback } from 'react';
 import './Sponsors.css';
 import './common/SafeImage.css';
-import { loadAndValidateJSON, validateSponsorsJSON } from '../utils/jsonValidation';
+import { useJsonData } from '../hooks';
+import { validateSponsorsJSON } from '../utils/jsonValidation';
+import { mapSponsorsData, getSponsorsByType as filterSponsorsByType } from '../utils/sponsors';
 import SponsorCard from './Sponsors/SponsorCard';
 
 const Sponsors = () => {
-  const [sponsors, setSponsors] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Cargar sponsors desde JSON con validación
-    const cargarSponsors = async () => {
-      const result = await loadAndValidateJSON('/sponsors.json', validateSponsorsJSON);
-
-      if (result.success && result.data) {
-        // Mapear datos del JSON al formato esperado por el componente
-        const sponsorsMapeados = result.data.map((s) => ({
-          id: s.id,
-          name: s.nombre,
-          category: s.categoria,
-          description: s.descripcion,
-          logo: s.logo,
-          type: s.tipo,
-          contactInfo: s.contacto || {}, // Pasar todo el objeto de contacto
-          benefits: s.beneficios,
-        }));
-
-        setSponsors(sponsorsMapeados);
-      } else {
-        console.error('❌ Error validando sponsors:', result.errors);
-      }
-
-      setLoading(false);
-    };
-
-    cargarSponsors();
-  }, []);
-
-  const getSponsorsByType = useCallback(
-    (type) => {
-      return sponsors.filter((sponsor) => sponsor.type === type);
-    },
-    [sponsors]
+  // Cargar datos de sponsors usando hook genérico
+  const { data: sponsors = [], loading } = useJsonData(
+    '/sponsors.json',
+    validateSponsorsJSON,
+    mapSponsorsData
   );
 
   const handleSponsorContact = useCallback((url) => {
@@ -83,7 +53,7 @@ const Sponsors = () => {
             Los Grandes de Siempre
           </h3>
           <div className="sponsors-grid principal">
-            {getSponsorsByType('principal').map((sponsor) => (
+            {filterSponsorsByType(sponsors, 'principal').map((sponsor) => (
               <SponsorCard
                 key={sponsor.id}
                 sponsor={sponsor}
@@ -101,7 +71,7 @@ const Sponsors = () => {
             Los Colaboradores de Corazón
           </h3>
           <div className="sponsors-grid colaboradores">
-            {getSponsorsByType('colaborador').map((sponsor) => (
+            {filterSponsorsByType(sponsors, 'colaborador').map((sponsor) => (
               <SponsorCard
                 key={sponsor.id}
                 sponsor={sponsor}
@@ -119,7 +89,7 @@ const Sponsors = () => {
             Amigos del Equipo
           </h3>
           <div className="sponsors-grid amigos">
-            {getSponsorsByType('amigo').map((sponsor) => (
+            {filterSponsorsByType(sponsors, 'amigo').map((sponsor) => (
               <SponsorCard
                 key={sponsor.id}
                 sponsor={sponsor}
