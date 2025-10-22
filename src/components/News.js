@@ -2,40 +2,23 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useInstagram } from '../hooks/useInstagram';
 import NewsSkeleton from './NewsSkeleton';
 import { trackEvent, SPONSOR_EVENTS } from '../utils/analytics';
+import { transformPostsToNews, combineNews } from '../utils/instagram/transformers';
+import { NEWS_CONFIG, STATIC_NEWS } from '../config/news';
 import './News.css';
-
-// News estáticas como fallback (fuera del componente para evitar re-renders)
-const STATIC_NEWS = [
-  {
-    id: 'static-1',
-    title: "¡Volvió el 'Cachengue'! Dejó el laburo y se suma al mediocampo",
-    excerpt:
-      'Después de 2 años en Río Cuarto, el Negro vuelve a la banda. Ya estamos armando el asado de bienvenida.',
-    date: 'Hace 2 horas',
-    category: 'Se suma la banda',
-    image: 'transfer',
-    featured: true,
-    type: 'static',
-  },
-  {
-    id: 'static-2',
-    title: "¡Ganamos 5-3 y se armó el asado épico! El 'Negro' metió un triplete",
-    excerpt:
-      'Le dimos una paliza a Los del Cerro y después nos cebamos todos los fernets. El Pollo se durmió en la cancha.',
-    date: 'Ayer',
-    category: 'Los Picados',
-    image: 'match',
-    type: 'static',
-  },
-];
 
 const News = () => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
 
-  // Obtener posts de Instagram (máximo 3 para la sección)
-  const { posts: instagramPosts, loading, error } = useInstagram({ limit: 3 });
+  // Obtener posts de Instagram (máximo según configuración)
+  const {
+    posts: instagramPosts,
+    loading,
+    error,
+  } = useInstagram({
+    limit: NEWS_CONFIG.INSTAGRAM_POSTS_LIMIT,
+  });
 
   // Track visualización de sección con Instagram
   useEffect(() => {
@@ -61,73 +44,18 @@ const News = () => {
     });
   };
 
-  // Convertir posts de Instagram a formato de news
+  // Convertir posts de Instagram a formato de news usando transformer
   const instagramNews = useMemo(() => {
-    return instagramPosts.map((post) => {
-      // Extraer primer línea del caption como título
-      const caption = post.caption || '';
-      const firstLine = caption.split('\n')[0] || '📸 Nueva publicación';
-      const title = firstLine.length > 60 ? firstLine.substring(0, 60) + '...' : firstLine;
-
-      // Extraer excerpt (primeros 150 caracteres)
-      const excerpt = caption.length > 150 ? caption.substring(0, 150) + '...' : caption;
-
-      // Formatear fecha
-      const postDate = new Date(post.timestamp);
-      const now = new Date();
-      const diffHours = Math.floor((now - postDate) / (1000 * 60 * 60));
-      const diffDays = Math.floor(diffHours / 24);
-
-      let dateStr;
-      if (diffHours < 1) {
-        dateStr = 'Recién';
-      } else if (diffHours < 24) {
-        dateStr = `Hace ${diffHours}h`;
-      } else if (diffDays === 1) {
-        dateStr = 'Ayer';
-      } else if (diffDays < 7) {
-        dateStr = `Hace ${diffDays} días`;
-      } else {
-        dateStr = postDate.toLocaleDateString('es-AR', {
-          day: 'numeric',
-          month: 'short',
-        });
-      }
-
-      return {
-        id: post.id,
-        title,
-        excerpt,
-        date: dateStr,
-        category: '📸 Instagram',
-        image: post.media_url,
-        thumbnail: post.thumbnail_url, // Para videos
-        link: post.permalink,
-        type: 'instagram',
-        mediaType: post.media_type, // IMAGE, VIDEO, CAROUSEL_ALBUM
-        featured: false,
-      };
-    });
+    return transformPostsToNews(instagramPosts);
   }, [instagramPosts]);
 
   // Combinar Instagram + news estáticas (prioridad a Instagram)
   const allNews = useMemo(() => {
-    // Si hay posts de Instagram, mostrar 3 de Instagram + 0 estáticos
-    // Si NO hay Instagram, mostrar 2 estáticos
-    if (instagramNews.length > 0) {
-      return instagramNews.slice(0, 3);
-    }
-    return STATIC_NEWS;
+    return combineNews(instagramNews, STATIC_NEWS, NEWS_CONFIG.TOTAL_NEWS_TO_SHOW);
   }, [instagramNews]);
 
   const getImagePlaceholder = (type) => {
-    const placeholders = {
-      transfer: '🤝',
-      match: '⚽',
-      facility: '🎨',
-      youth: '🍻',
-    };
-    return placeholders[type] || '📰';
+    return NEWS_CONFIG.IMAGE_PLACEHOLDERS[type] || NEWS_CONFIG.IMAGE_PLACEHOLDERS.default;
   };
 
   const handleNewsletterSubmit = (e) => {
