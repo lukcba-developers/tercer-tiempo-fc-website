@@ -2,76 +2,32 @@ import React, { useState, useEffect } from 'react';
 import './PlayerOfTheWeek.css';
 import SafeImage from './common/SafeImage';
 import '../components/common/SafeImage.css';
-import { loadAndValidateJSON, validateCrackJSON } from '../utils/jsonValidation';
+import { useJsonData } from '../hooks';
+import { validateCrackJSON } from '../utils/jsonValidation';
+import { mapCrackData, getInitials, formatRelativeTime } from '../utils/playerOfTheWeek';
 
 const PlayerOfTheWeek = () => {
-  // Estado para manejar los datos del jugador (cargados desde JSON)
-  const [playerData, setPlayerData] = useState({
-    nombre: 'Cargando...',
-    apodo: '',
-    posicion: '',
-    partidosJugados: 0,
-    goles: 0,
-    asistencias: 0,
-    rendimiento: 0,
-    laRompioPor: '',
-    foto: null,
-  });
-
-  const [cracksAnteriores, setCracksAnteriores] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
-  const [dataLoading, setDataLoading] = useState(true);
 
+  // Cargar datos del crack usando hook genérico
+  const { data, loading } = useJsonData(
+    '/crack-de-la-semana.json',
+    validateCrackJSON,
+    mapCrackData
+  );
+
+  // Extraer datos transformados
+  const playerData = data?.playerData || {};
+  const cracksAnteriores = data?.cracksAnteriores || [];
+
+  // Animación de entrada
   useEffect(() => {
-    // Cargar datos desde JSON con validación
-    const cargarDatosJugador = async () => {
-      const result = await loadAndValidateJSON('/crack-de-la-semana.json', validateCrackJSON);
-
-      if (result.success && result.data) {
-        // Actualizar jugador actual
-        setPlayerData({
-          nombre: result.data.jugadorActual.nombre,
-          apodo: result.data.jugadorActual.apodo,
-          posicion: result.data.jugadorActual.posicion,
-          partidosJugados: result.data.jugadorActual.partidosJugados,
-          goles: result.data.jugadorActual.goles,
-          asistencias: result.data.jugadorActual.asistencias,
-          rendimiento: result.data.jugadorActual.rendimiento || 85,
-          laRompioPor: result.data.jugadorActual.laRompioPor,
-          foto: result.data.jugadorActual.foto,
-        });
-
-        // Actualizar cracks anteriores
-        setCracksAnteriores(result.data.cracksAnteriores || []);
-      } else {
-        console.error('❌ Error validando JSON:', result.errors);
-      }
-
-      setDataLoading(false);
-    };
-
-    cargarDatosJugador();
-
-    // Animación de entrada
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
   }, []);
 
-  // Obtener iniciales para el placeholder
-  const getInitials = (nombre, apodo) => {
-    if (apodo && apodo !== nombre) {
-      return apodo.slice(0, 2).toUpperCase();
-    }
-    const parts = nombre.split(' ');
-    return parts
-      .map((part) => part[0])
-      .join('')
-      .slice(0, 2)
-      .toUpperCase();
-  };
-
   // Mostrar loading mientras carga datos
-  if (dataLoading) {
+  if (loading) {
     return (
       <section id="player-of-week" className="player-of-week section">
         <div className="container">
@@ -239,9 +195,7 @@ const PlayerOfTheWeek = () => {
                       {crack.nombre.split(' ')[0]} "{crack.apodo}"
                     </p>
                     <span className="previous-player-date">
-                      {crack.semanasPasadas === 1
-                        ? 'Semana pasada'
-                        : `Hace ${crack.semanasPasadas} semanas`}
+                      {formatRelativeTime(crack.semanasPasadas)}
                     </span>
                     <div className="previous-player-stats">
                       <span>{crack.destacadoPor}</span>
