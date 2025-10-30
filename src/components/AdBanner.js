@@ -57,20 +57,32 @@ const AdBanner = ({
     };
   }, [isVisible]);
 
-  // Cargar script de AdSense cuando el anuncio es visible
+  // Cargar script de AdSense cuando el anuncio es visible (solo una vez)
   useEffect(() => {
-    if (!isVisible || adLoaded) {
+    if (!isVisible || adLoaded || !slot) {
+      return;
+    }
+
+    // Verificar que el ins element no tenga ya un anuncio cargado
+    const insElement = adRef.current?.querySelector('.adsbygoogle');
+    if (!insElement) {
+      return;
+    }
+
+    // Verificar si ya tiene el atributo data-adsbygoogle-status (significa que ya fue procesado)
+    if (insElement.getAttribute('data-adsbygoogle-status')) {
+      setAdLoaded(true);
       return;
     }
 
     try {
       // Push ad to AdSense queue
-      if (window.adsbygoogle && slot) {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-        setAdLoaded(true);
-      }
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      setAdLoaded(true);
     } catch (error) {
       console.error('Error loading AdSense:', error);
+      // Marcar como cargado incluso si hay error para evitar reintentos infinitos
+      setAdLoaded(true);
     }
   }, [isVisible, slot, adLoaded]);
 
