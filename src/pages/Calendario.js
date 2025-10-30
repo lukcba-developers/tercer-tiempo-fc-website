@@ -195,13 +195,8 @@ const Calendario = () => {
       </div>
 
       <div className="container">
-        {/* Anuncio superior - después del hero */}
-        <AdBanner
-          slot="calendario.topBanner"
-          size="leaderboard"
-          format="horizontal"
-          testMode="test"
-        />
+        {/* Anuncio superior - Calendario Top Banner */}
+        <AdBanner slot="1490263990" size="leaderboard" format="horizontal" />
 
         {/* Tabs de navegación */}
         <div className="calendario-tabs">
@@ -265,8 +260,8 @@ const Calendario = () => {
               ))}
             </div>
 
-            {/* Anuncio entre resultados */}
-            <AdBanner slot="calendario.betweenResults" size="auto" format="auto" testMode="test" />
+            {/* Anuncio entre resultados - Calendario Between Results */}
+            <AdBanner slot="4200187817" size="auto" format="auto" />
           </section>
         )}
 
@@ -367,8 +362,8 @@ const Calendario = () => {
           </div>
         </section>
 
-        {/* Anuncio inferior - antes del CTA */}
-        <AdBanner slot="calendario.sidebar" size="rectangle" format="rectangle" testMode="test" />
+        {/* Anuncio inferior - Calendario Sidebar */}
+        <AdBanner slot="6578939148" size="rectangle" format="rectangle" />
 
         <div className="cta-section">
           <h3>¿Querés venir a alentar?</h3>

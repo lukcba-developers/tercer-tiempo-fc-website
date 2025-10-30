@@ -84,26 +84,21 @@ function HomePage() {
       <SponsorsBanner />
       <WhySupport />
 
-      {/* Anuncio 1: Después de WhySupport */}
-      <AdBanner slot="homepage.topBanner" size="auto" format="auto" testMode="test" />
+      {/* Anuncio 1: Homepage - Top Banner */}
+      <AdBanner slot="1765596163" size="auto" format="auto" />
 
       <PlayerOfTheWeek />
       <Team />
 
-      {/* Anuncio 2: Después de Team */}
-      <AdBanner slot="homepage.betweenSections" size="auto" format="auto" testMode="test" />
+      {/* Anuncio 2: Homepage - Between Sections */}
+      <AdBanner slot="8856143344" size="auto" format="auto" />
 
       <Sponsors />
       <History />
       <News />
 
-      {/* Anuncio 3: Después de News (final de página) */}
-      <AdBanner
-        slot="homepage.bottomBanner"
-        size="leaderboard"
-        format="horizontal"
-        testMode="test"
-      />
+      {/* Anuncio 3: Homepage - Bottom Banner */}
+      <AdBanner slot="8139432827" size="leaderboard" format="horizontal" />
     </>
   );
 }
