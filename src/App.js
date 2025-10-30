@@ -98,7 +98,7 @@ function HomePage() {
       <News />
 
       {/* Anuncio 3: Homepage - Bottom Banner */}
-      <AdBanner slot="8139432827" size="leaderboard" format="horizontal" />
+      <AdBanner slot="8139432827" size="leaderboard" format="auto" />
     </>
   );
 }

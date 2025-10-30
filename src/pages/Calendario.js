@@ -196,7 +196,7 @@ const Calendario = () => {
 
       <div className="container">
         {/* Anuncio superior - Calendario Top Banner */}
-        <AdBanner slot="1490263990" size="leaderboard" format="horizontal" />
+        <AdBanner slot="1490263990" size="leaderboard" format="auto" />
 
         {/* Tabs de navegación */}
         <div className="calendario-tabs">
@@ -363,7 +363,7 @@ const Calendario = () => {
         </section>
 
         {/* Anuncio inferior - Calendario Sidebar */}
-        <AdBanner slot="6578939148" size="rectangle" format="rectangle" />
+        <AdBanner slot="6578939148" size="rectangle" format="auto" />
 
         <div className="cta-section">
           <h3>¿Querés venir a alentar?</h3>
