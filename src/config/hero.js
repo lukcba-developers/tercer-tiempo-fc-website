@@ -15,6 +15,28 @@ export const HERO_CONFIG = {
 };
 
 /**
+ * Estadísticas del Hero
+ * Números clave que se muestran en todos los slides
+ */
+export const HERO_STATS = [
+  {
+    id: 'founded',
+    number: '2025',
+    label: 'Desde que la bocha nos unió',
+  },
+  {
+    id: 'members',
+    number: '15+',
+    label: 'La banda que no para de crecer',
+  },
+  {
+    id: 'laughs',
+    number: '∞',
+    label: 'Risas compartidas',
+  },
+];
+
+/**
  * Definición de slides del carrusel
  *
  * NOTA: Los handlers (ctaAction, secondaryAction) se definen en el componente
@@ -78,6 +100,22 @@ export const getFormattedTitle = (title) => {
   }
 
   return title;
+};
+
+/**
+ * Helper: Construir slides con handlers
+ * Combina el contenido estático con los handlers del componente
+ *
+ * @param {object} handlers - Objeto con los handlers según tipo
+ * @returns {array} Slides completos con handlers
+ */
+export const buildSlidesWithHandlers = (handlers) => {
+  return HERO_SLIDES_CONTENT.map((slide) => ({
+    ...slide,
+    title: getFormattedTitle(slide.title),
+    ctaAction: handlers[slide.ctaType] || (() => {}),
+    secondaryAction: handlers[slide.secondaryCtaType] || (() => {}),
+  }));
 };
 
 export default HERO_CONFIG;
