@@ -59,11 +59,13 @@ Este sitio está **optimizado para captación de sponsors locales**, con un funn
 ### 💰 Marketing & Conversión
 
 - ✅ **Funnel de Sponsors**: Homepage optimizada para conversión
-- ✅ **Prueba Social**: Sección destacada con 12 sponsors actuales
+- ✅ **Prueba Social**: Sección destacada con sponsors actuales
 - ✅ **WhatsApp Integration**: Contacto directo con mensajes pre-cargados
 - ✅ **3 Paquetes de Sponsors**: Desde $5K hasta $20K mensuales
 - ✅ **Analytics Ready**: Sistema de tracking con 18 eventos predefinidos
 - ✅ **Storytelling Emocional**: Historia del club que conecta con sponsors locales
+- ✅ **Instagram Integration**: Posts de Instagram embebidos en sección noticias
+- ✅ **Google AdSense**: Monetización con anuncios en páginas clave
 
 ---
 
@@ -139,7 +141,7 @@ npm run format               # Formatear código con Prettier
 
 **Funnel de Sponsors** (Homepage):
 ```
-Hero → SponsorsSocialProof → WhySupport → Matches →
+Hero → SponsorsBanner → WhySupport →
 PlayerOfTheWeek → Team → Sponsors → History → News
 ```
 
@@ -179,12 +181,20 @@ tercerTiempo/
 │   │   ├── Calendario.js        # Página de calendario
 │   │   ├── Contacto.js          # Página de contacto
 │   │   ├── Bancanos.js          # Página de sponsors (CTA principal)
-│   │   └── Donaciones.js        # Página de donaciones (legacy)
+│   │   ├── Donaciones.js        # Página de donaciones
+│   │   ├── Picados.js           # Página de partidos amistosos
+│   │   └── NotFound.js          # Página 404
 │   │
 │   ├── config/                  # Configuración
 │   │   ├── constants.js         # Constantes globales
 │   │   ├── theme.js             # Sistema de diseño
-│   │   └── analytics.js         # Config de analytics
+│   │   ├── analytics.js         # Config de analytics
+│   │   ├── adsense.js           # Google AdSense config
+│   │   ├── seo.js               # SEO metadata
+│   │   ├── hero.js              # Hero section config
+│   │   ├── news.js              # News section config
+│   │   ├── donations.js         # Donations config
+│   │   └── messages.js          # WhatsApp messages
 │   │
 │   ├── context/                 # Context API
 │   │   └── AppContext.js        # Estado global de la app
@@ -200,12 +210,18 @@ tercerTiempo/
 │   │   ├── useScrollToSection.js# Scroll suave a secciones
 │   │   ├── useMediaQuery.js     # Media queries responsive
 │   │   ├── useTeamFilters.js    # Filtrado del equipo
-│   │   └── useAnalytics.js      # Tracking de eventos
+│   │   ├── useAnalytics.js      # Tracking de eventos
+│   │   ├── useInstagram.js      # Instagram API integration
+│   │   ├── useJsonData.js       # JSON data loading
+│   │   └── useIntersectionObserver.js # Lazy loading
 │   │
 │   ├── services/                # Servicios y APIs
-│   │   └── api/                 # Mock API layer
-│   │       ├── mockApi.js       # Simulación de API
-│   │       └── endpoints.js     # Endpoints disponibles
+│   │   ├── api/                 # Mock API layer
+│   │   │   ├── mockApi.js       # Simulación de API
+│   │   │   └── endpoints.js     # Endpoints disponibles
+│   │   └── instagram/           # Instagram integration
+│   │       ├── instagramAPI.js  # Instagram Basic Display API
+│   │       └── instagramConfig.js # Instagram config
 │   │
 │   ├── types/                   # PropTypes
 │   │   └── propTypes.js         # Definiciones de PropTypes
@@ -229,12 +245,23 @@ tercerTiempo/
 └── README.md                    # Este archivo
 ```
 
-### Archivos de Documentación
+### Archivos de Documentación en `/docs`
 
-- **CLAUDE.md**: Instrucciones para Claude Code sobre arquitectura y convenciones
-- **ANALYTICS_SETUP.md**: Guía completa para configurar Google Analytics 4
-- **SPONSOR_UX_IMPLEMENTATION.md**: Resumen de implementación del funnel de sponsors
-- **IMPLEMENTACION_SPONSORS.md**: Documentación técnica de sistema de sponsors
+- **ACTUALIZAR_CRACK_SEMANAL.md**: Guía para actualizar el crack de la semana
+- **ACTUALIZAR_LEGENDARIOS.md**: Guía para actualizar jugadores legendarios
+- **ACTUALIZAR_PLANTEL.md**: Guía para actualizar el plantel del equipo
+- **ACTUALIZAR_SPONSORS.md**: Guía para actualizar sponsors
+- **ACTUALIZAR_SPONSORS_BANNER.md**: Guía para actualizar banner de sponsors
+- **ADSENSE_SETUP.md**: Configuración completa de Google AdSense
+- **ANALYTICS_SETUP.md**: Configuración de Google Analytics 4
+- **DEPLOYMENT_GUIDE.md**: Guía de deployment automático con GitHub Actions
+- **DEPLOYMENT_README.md**: Instrucciones de deployment
+- **GITHUB_SECRETS_EXAMPLE.md**: Ejemplo de configuración de secrets
+- **GOOGLE_ANALYTICS_SETUP.md**: Setup detallado de Analytics
+- **GUIA_DEPLOYMENT_HOSTINGER.md**: Deployment específico para Hostinger
+- **SOLID_CLEAN_CODE_ANALYSIS.md**: Análisis de código y arquitectura
+- **TECH_STACK.md**: Stack tecnológico completo
+- **VERIFICAR_DEPLOYMENT.md**: Checklist post-deployment
 
 ---
 
@@ -273,11 +300,12 @@ El sitio implementa un **funnel de marketing** completo para convertir visitante
 
 ### Componentes Relacionados
 
-- `src/components/SponsorsSocialProof.js` - Prueba social con 12 sponsors
+- `src/components/SponsorsBanner.js` - Banner horizontal de sponsors
 - `src/components/WhySupport.js` - Beneficios de sponsorear
 - `src/components/Sponsors.js` - Grid de sponsors actuales
 - `src/pages/Bancanos.js` - Landing page de conversión
 - `src/utils/whatsapp.js` - Mensajes pre-cargados
+- `src/hooks/useJsonData.js` - Carga dinámica de sponsors desde JSON
 
 ---
 
@@ -340,9 +368,9 @@ function MyComponent() {
 
 ### Suite de Tests
 
-- ✅ **51 tests** pasando
-- ✅ **4 test suites** creados
-- ✅ **~95% cobertura** promedio
+- ✅ **Tests implementados** con Jest y React Testing Library
+- ✅ **11 archivos de test** en el proyecto
+- ✅ **Alta cobertura** en utilidades y hooks críticos
 
 ### Ejecutar Tests
 
@@ -360,16 +388,21 @@ npm test -- --watch
 npm test -- validation.test.js
 ```
 
-### Cobertura por Archivo
+### Archivos con Tests
 
-| Archivo | Cobertura | Tests |
-|---------|-----------|-------|
-| `utils/validation.js` | 98.03% ✅ | Unitarios |
-| `hooks/useTeamFilters.js` | 100% ✅ | Unitarios |
-| `context/AppContext.js` | 97.22% ✅ | Integración |
-| `components/common/Button` | 100% ✅ | Componente |
+| Archivo | Tipo |
+|---------|------|
+| `utils/validation.js` | Unitarios |
+| `utils/whatsapp.js` | Unitarios |
+| `utils/dates.js` | Unitarios |
+| `hooks/useTeamFilters.js` | Unitarios |
+| `hooks/useWhatsApp.js` | Unitarios |
+| `hooks/useInstagram.js` | Unitarios e Integración |
+| `context/AppContext.js` | Integración |
+| `components/common/Button` | Componente |
+| `services/instagram/instagramAPI.js` | API Layer |
 
-**Objetivo**: Mantener >80% de cobertura en archivos críticos
+**Objetivo**: Mantener alta cobertura en archivos críticos
 
 ### Tipos de Tests
 
@@ -484,15 +517,15 @@ MIT License - ver archivo [LICENSE](LICENSE) para detalles
 
 | Métrica | Valor |
 |---------|-------|
-| **Tamaño Bundle** (gzipped) | 89.44 kB |
-| **Tests Pasando** | 51/51 ✅ |
-| **Cobertura Promedio** | ~95% |
+| **Tamaño Bundle** (gzipped) | ~89 kB |
+| **Tests** | 11 archivos de test |
 | **Score Lighthouse** | 95+ |
 | **Accesibilidad** | WCAG AA ✅ |
-| **Componentes** | 25+ |
-| **Custom Hooks** | 6 |
-| **Páginas** | 4 |
-| **Líneas de Código** | ~3,500 |
+| **Componentes** | 30+ |
+| **Custom Hooks** | 9 |
+| **Páginas** | 6 |
+| **Archivos Config** | 10 |
+| **Documentación** | 15 archivos MD |
 
 ---
 
@@ -505,20 +538,24 @@ MIT License - ver archivo [LICENSE](LICENSE) para detalles
 - [x] Funnel completo de sponsors
 - [x] Analytics ready
 - [x] Suite de testing
-- [x] CI/CD con pre-commit hooks
+- [x] CI/CD con pre-commit hooks y GitHub Actions
+- [x] Instagram integration (Instagram Basic Display API)
+- [x] Google AdSense configurado y activo
+- [x] Sistema de gestión de contenido con JSON
+- [x] Documentación completa (15 archivos MD)
 
 ### 🚧 En Progreso
 
-- [ ] Integración real con Google Analytics 4
+- [ ] Activar Google Analytics 4 en producción
+- [ ] Refresh automático del token de Instagram
 - [ ] Backend para formulario de contacto
-- [ ] Panel de admin para contenido
 
 ### 🔮 Futuro
 
 - [ ] Sistema de login para jugadores
 - [ ] Estadísticas en tiempo real
 - [ ] App móvil (React Native)
-- [ ] Integración con redes sociales (API)
+- [ ] Panel de admin para contenido
 - [ ] Sistema de pagos online para sponsors
 
 ---
