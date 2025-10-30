@@ -12,7 +12,57 @@ export const DONATIONS_CONFIG = {
   // Validación
   MAX_AMOUNT: 1000000, // 1 millón de pesos
   AMOUNT_STEP: 100, // Incrementos de $100
+
+  // Datos bancarios
+  ALIAS: 'tercer-tiempo-fc',
 };
+
+/**
+ * Montos rápidos para página de donaciones
+ * Optimizados para conversión con diferentes opciones
+ */
+export const QUICK_AMOUNTS = [
+  {
+    amount: 500,
+    label: '$500',
+    icon: '💧',
+    desc: 'Hidratación para el equipo',
+    mobileHidden: true,
+  },
+  {
+    amount: 1000,
+    label: '$1.000',
+    icon: '⚽',
+    desc: 'Material deportivo',
+    mobileHidden: true,
+  },
+  {
+    amount: 2500,
+    label: '$2.500',
+    icon: '🥩',
+    desc: 'Asado del tercer tiempo',
+    popular: true,
+  },
+  {
+    amount: 5000,
+    label: '$5.000',
+    icon: '👕',
+    desc: 'Camiseta para un jugador',
+  },
+  {
+    amount: 10000,
+    label: '$10.000',
+    icon: '🏟️',
+    desc: 'Alquiler de cancha',
+  },
+  {
+    amount: 20000,
+    label: '$20.000',
+    icon: '🏆',
+    desc: 'Equipamiento completo',
+    mobileHidden: true,
+  },
+];
 
 /**
  * Niveles de donación

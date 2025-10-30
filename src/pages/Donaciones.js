@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import SEO_CONFIG from '../config/seo';
 import { trackEvent, SPONSOR_EVENTS } from '../utils/analytics';
 import LazyImage from '../components/LazyImage';
+import { DONATIONS_CONFIG, QUICK_AMOUNTS } from '../config/donations';
 
 /**
  * Página de Donaciones - Optimizada para conversión
@@ -14,7 +15,7 @@ const Donaciones = () => {
   const [copiedAlias, setCopiedAlias] = useState(false);
   const { sendDonationMessage } = useWhatsApp();
 
-  const alias = 'tercer-tiempo-fc';
+  const alias = DONATIONS_CONFIG.ALIAS;
 
   // Track page view
   useEffect(() => {
@@ -70,28 +71,6 @@ const Donaciones = () => {
     });
     sendDonationMessage(amount, '');
   };
-
-  // Montos sugeridos optimizados para conversión
-  const quickAmounts = [
-    {
-      amount: 500,
-      label: '$500',
-      icon: '💧',
-      desc: 'Hidratación para el equipo',
-      mobileHidden: true,
-    },
-    { amount: 1000, label: '$1.000', icon: '⚽', desc: 'Material deportivo', mobileHidden: true },
-    { amount: 2500, label: '$2.500', icon: '🥩', desc: 'Asado del tercer tiempo', popular: true },
-    { amount: 5000, label: '$5.000', icon: '👕', desc: 'Camiseta para un jugador' },
-    { amount: 10000, label: '$10.000', icon: '🏟️', desc: 'Alquiler de cancha' },
-    {
-      amount: 20000,
-      label: '$20.000',
-      icon: '🏆',
-      desc: 'Equipamiento completo',
-      mobileHidden: true,
-    },
-  ];
 
   return (
     <div className="donaciones-page">
@@ -157,7 +136,7 @@ const Donaciones = () => {
             <div className="quick-amounts">
               <p className="quick-amounts-title">¿Cuánto querés aportar?</p>
               <div className="quick-amounts-grid">
-                {quickAmounts.map((item) => (
+                {QUICK_AMOUNTS.map((item) => (
                   <button
                     key={item.amount}
                     className={`quick-amount-btn ${item.popular ? 'popular' : ''} ${item.mobileHidden ? 'mobile-hidden' : ''}`}
