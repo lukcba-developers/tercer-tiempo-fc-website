@@ -117,7 +117,7 @@ export const mapTeamData = (data) => {
   };
 };
 
-export default {
+const teamUtils = {
   POSITION_MAP,
   POSITION_FILTER_OPTIONS,
   mapPosition,
@@ -126,3 +126,5 @@ export default {
   mapPlayer,
   mapTeamData,
 };
+
+export default teamUtils;

@@ -115,7 +115,7 @@ export const groupSponsorsByType = (sponsors) => {
   };
 };
 
-export default {
+const sponsorsUtils = {
   SPONSOR_TYPES,
   SPONSOR_CATEGORIES,
   mapSponsor,
@@ -123,3 +123,5 @@ export default {
   getSponsorsByType,
   groupSponsorsByType,
 };
+
+export default sponsorsUtils;

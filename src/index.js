@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import * as serviceWorkerRegistration from './utils/pwa';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -9,3 +10,17 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Registrar Service Worker para PWA
+serviceWorkerRegistration.register({
+  onSuccess: () => console.log('[PWA] Content cached for offline use'),
+  onUpdate: (registration) => {
+    console.log('[PWA] New version available');
+    if (window.confirm('Nueva versión disponible. ¿Actualizar ahora?')) {
+      if (registration && registration.waiting) {
+        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+        window.location.reload();
+      }
+    }
+  },
+});

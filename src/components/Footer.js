@@ -149,9 +149,28 @@ const Footer = () => {
               </a>
             ))}
           </div>
-          <p className="footer-copyright">
-            © {currentYear} Tercer Tiempo FC · Despeñaderos, Córdoba 💚⚽
-          </p>
+          <div className="footer-center">
+            <p className="footer-copyright">
+              © {currentYear} Tercer Tiempo FC · Despeñaderos, Córdoba 💚⚽
+            </p>
+            <div className="footer-dev">
+              <span>Desarrollado por</span>
+              <a
+                href="https://pibelabs.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pibelabs-link"
+                aria-label="Desarrollado por pibelabs"
+              >
+                <LazyImage
+                  src="/pibelabs-logo-dark.svg"
+                  alt="pibelabs"
+                  className="pibelabs-logo"
+                  priority={false}
+                />
+              </a>
+            </div>
+          </div>
           <div className="footer-legal">
             <a href="#privacy">Privacidad</a>
             <span>·</span>

@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import './NewsSkeleton.css';
 
 /**
@@ -46,6 +47,10 @@ const NewsSkeleton = ({ count = 3 }) => {
       ))}
     </>
   );
+};
+
+NewsSkeleton.propTypes = {
+  count: PropTypes.number,
 };
 
 export default NewsSkeleton;

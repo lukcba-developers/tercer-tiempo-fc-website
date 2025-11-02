@@ -24,6 +24,7 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import BackToTop from './components/BackToTop';
 import SkipLink from './components/SkipLink';
+import InstallPWA from './components/InstallPWA';
 
 // Home Page Components (not lazy-loaded for better initial load)
 import Hero from './components/Hero';
@@ -141,8 +142,10 @@ function App() {
                 </PageTransition>
               </main>
               <Footer />
+              {/* Floating Actions */}
               <FloatingWhatsApp />
               <BackToTop />
+              <InstallPWA />
             </div>
           </AppProvider>
         </AnalyticsWrapper>

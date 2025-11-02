@@ -181,7 +181,7 @@ export const loadAdSenseScript = () => {
   });
 };
 
-export default {
+const adsenseConfig = {
   ADSENSE_CONFIG,
   AD_SLOTS,
   AD_BEHAVIOR,
@@ -190,3 +190,5 @@ export default {
   getAdSlot,
   loadAdSenseScript,
 };
+
+export default adsenseConfig;

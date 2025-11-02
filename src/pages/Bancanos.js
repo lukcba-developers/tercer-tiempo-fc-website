@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import useExitIntent from '../hooks/useExitIntent';
+import ExitIntent from '../components/ExitIntent';
 import { CONTACT } from '../config/constants';
 import {
   createWhatsAppLink,
@@ -99,6 +101,9 @@ const Bancanos = () => {
     businessName: '',
     whatsapp: '',
   });
+
+  // Exit Intent Hook
+  const { showExitIntent, hideExitIntent } = useExitIntent(true, 500);
 
   const handleWhatsAppClick = (packageName, price = '') => {
     const message = createSponsorPackageMessage(packageName, price);
@@ -347,6 +352,9 @@ const Bancanos = () => {
           </div>
         </div>
       </section>
+
+      {/* Exit Intent Modal */}
+      <ExitIntent show={showExitIntent} onClose={hideExitIntent} />
     </div>
   );
 };

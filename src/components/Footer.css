@@ -179,10 +179,45 @@
   transform: scale(1.1);
 }
 
+/* Footer Center - Copyright + Dev Credit */
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 .footer-copyright {
   color: rgba(255, 255, 255, 0.5);
   font-size: 0.85rem;
   margin: 0;
+}
+
+/* Desarrollado por pibelabs */
+.footer-dev {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pibelabs-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.pibelabs-link:hover {
+  opacity: 0.8;
+}
+
+.pibelabs-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.2);
 }
 
 .footer-legal {
@@ -249,6 +284,14 @@
 
   .footer-social {
     order: -1;
+  }
+
+  .footer-center {
+    order: 0;
+  }
+
+  .footer-legal {
+    order: 1;
   }
 }
 

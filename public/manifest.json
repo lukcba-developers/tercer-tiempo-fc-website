@@ -1,25 +1,34 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Tercer Tiempo FC",
+  "name": "Tercer Tiempo FC - Club de Fútbol Amateur",
+  "description": "Club de fútbol amateur de Despeñaderos, Córdoba. Únete a la familia verde y oro.",
   "icons": [
     {
-      "src": "favicon.ico",
+      "src": "iconos_o_elementos_de_navegacion.png",
       "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "logo192.png",
+      "src": "escudo-v2.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
-      "src": "logo512.png",
+      "src": "escudo-v2.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#2D5A3D",
+  "background_color": "#1a1a1a",
+  "orientation": "portrait-primary",
+  "categories": ["sports", "entertainment"],
+  "lang": "es-AR",
+  "dir": "ltr",
+  "scope": "/"
 }

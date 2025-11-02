@@ -139,7 +139,7 @@ export const formatRelativeTime = (semanasPasadas) => {
   return `Hace ${semanasPasadas} semanas`;
 };
 
-export default {
+const playerOfTheWeekUtils = {
   DEFAULT_PLAYER,
   getInitials,
   mapPlayer,
@@ -147,3 +147,5 @@ export default {
   mapCrackData,
   formatRelativeTime,
 };
+
+export default playerOfTheWeekUtils;

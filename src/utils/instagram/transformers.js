@@ -170,7 +170,7 @@ export const combineNews = (
   return staticNews.slice(0, limit);
 };
 
-export default {
+const transformers = {
   extractTitle,
   extractExcerpt,
   getHoursDifference,
@@ -179,3 +179,5 @@ export default {
   transformPostsToNews,
   combineNews,
 };
+
+export default transformers;

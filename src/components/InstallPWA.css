@@ -1,0 +1,136 @@
+.install-pwa-banner {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--verde-oscuro) 0%, #1a3d28 100%);
+  color: var(--blanco);
+  padding: var(--spacing-4);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  max-width: 320px;
+  z-index: 9999;
+  animation: slideInRight 0.4s ease-out;
+  border: 2px solid var(--verde-neon);
+}
+
+.install-pwa-content {
+  flex: 1;
+}
+
+.install-pwa-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--verde-neon);
+  margin-bottom: var(--spacing-1);
+}
+
+.install-pwa-text {
+  font-size: var(--font-size-sm);
+  color: var(--blanco);
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.install-pwa-actions {
+  display: flex;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.install-pwa-button {
+  background: var(--dorado);
+  color: var(--verde-oscuro);
+  border: none;
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.install-pwa-button:hover {
+  background: var(--verde-neon);
+  transform: translateY(-2px);
+}
+
+.install-pwa-dismiss {
+  background: transparent;
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 6px;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.install-pwa-dismiss:hover {
+  border-color: var(--blanco);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.install-pwa-icon {
+  font-size: 32px;
+}
+
+.install-pwa-close {
+  background: transparent;
+  border: none;
+  color: var(--blanco);
+  font-size: 20px;
+  cursor: pointer;
+  padding: var(--spacing-1);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.install-pwa-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .install-pwa-banner {
+    bottom: 70px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  .install-pwa-title {
+    font-size: var(--font-size-sm);
+  }
+
+  .install-pwa-text {
+    font-size: var(--font-size-xs);
+  }
+
+  .install-pwa-button,
+  .install-pwa-dismiss {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+}

@@ -39,7 +39,12 @@
     "format:check": "prettier --check \"src/**/*.{js,jsx,css}\"",
     "optimize:images": "node scripts/optimize-images.js",
     "generate:sitemap": "node scripts/generate-sitemap.js",
+    "analyze:bundle": "node scripts/analyze-bundle.js",
+    "verify": "node scripts/verify-deployment.js",
+    "checklist": "node scripts/checklist.js",
+    "predeploy": "bash scripts/pre-deploy.sh",
     "prebuild": "npm run generate:sitemap",
+    "postbuild": "npm run analyze:bundle",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -75,6 +80,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.3",
     "prettier": "^3.6.2",
-    "sharp": "^0.34.4"
+    "sharp": "^0.34.4",
+    "webpack-bundle-analyzer": "^4.10.2"
   }
 }
