@@ -168,6 +168,10 @@
   border-left: 4px solid #ff4444;
 }
 
+.partido-card.empate {
+  border-left: 4px solid var(--dorado);
+}
+
 .partido-header {
   display: flex;
   justify-content: space-between;
@@ -199,6 +203,11 @@
 .partido-resultado.loss {
   background: rgba(255, 68, 68, 0.1);
   color: #ff4444;
+}
+
+.partido-resultado.draw {
+  background: rgba(197, 162, 60, 0.1);
+  color: var(--dorado);
 }
 
 .partido-info h3 {
