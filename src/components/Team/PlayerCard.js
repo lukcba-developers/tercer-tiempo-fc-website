@@ -58,6 +58,17 @@ const PlayerCard = memo(({ member, getStatusBadge }) => {
           <span className="player-position">{member.positionName || member.position}</span>
         </div>
 
+        {/* Mensaje de lesión */}
+        {member.injured && (
+          <div className="injury-notice" role="alert">
+            <span className="injury-icon">🚑</span>
+            <div className="injury-text">
+              <strong>No disponible para jugar</strong>
+              <span>Recuperándose de lesión</span>
+            </div>
+          </div>
+        )}
+
         {member.description && (
           <div
             className="player-description"
@@ -86,6 +97,7 @@ PlayerCard.propTypes = {
     description: PropTypes.string,
     descriptionShort: PropTypes.string,
     stats: PropTypes.object,
+    injured: PropTypes.bool,
   }).isRequired,
   getStatusBadge: PropTypes.func.isRequired,
 };

@@ -75,6 +75,12 @@ export const getStatLabel = (key) => {
  * @returns {Object} Jugador formateado para el componente
  */
 export const mapPlayer = (jugador) => {
+  // Determinar el estado: si está lesionado, ese tiene prioridad
+  let status = jugador.activo ? 'active' : 'inactive';
+  if (jugador.lesionado === true) {
+    status = 'injured';
+  }
+
   return {
     id: jugador.id,
     name: jugador.nombreCompleto,
@@ -86,7 +92,8 @@ export const mapPlayer = (jugador) => {
     description: jugador.descripcion,
     descriptionShort: jugador.descripcionCorta,
     stats: {}, // Stats eliminadas - no se muestran en las tarjetas
-    status: jugador.activo ? 'active' : 'inactive',
+    status: status,
+    injured: jugador.lesionado || false,
   };
 };
 

@@ -199,6 +199,7 @@ export const STATUS_BADGES = {
   [PLAYER_STATUS.SUBSTITUTE]: { text: 'Suplente', class: 'substitute' },
   active: { text: 'Activo', class: 'active' },
   inactive: { text: 'Inactivo', class: 'inactive' },
+  injured: { text: '🚑 Lesionado', class: 'injured' },
 };
 
 /**

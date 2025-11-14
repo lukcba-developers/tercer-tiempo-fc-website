@@ -284,6 +284,39 @@
   opacity: 0.9;
 }
 
+.player-card.injured {
+  border-color: #e74c3c;
+  background: linear-gradient(135deg, var(--white) 0%, #fff5f5 100%);
+  opacity: 0.8;
+  position: relative;
+}
+
+.player-card.injured::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(231, 76, 60, 0.03) 10px,
+    rgba(231, 76, 60, 0.03) 20px
+  );
+  pointer-events: none;
+}
+
+.player-card.injured .player-avatar-wrapper {
+  filter: grayscale(50%);
+  opacity: 0.7;
+}
+
+.player-card.injured .player-name {
+  color: #e74c3c;
+}
+
 /* Header del jugador - ahora es left section con avatar */
 .player-header {
   display: flex;
@@ -370,6 +403,12 @@
 .status-badge.substitute {
   background: rgba(0, 0, 0, 0.6);
   color: var(--white);
+}
+
+.status-badge.injured {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: var(--white);
+  animation: pulse-injured 2s ease-in-out infinite;
 }
 
 /* Contenedor principal de información (lado derecho) */
@@ -491,6 +530,47 @@
   letter-spacing: 0.3px;
 }
 
+/* Aviso de lesión */
+.injury-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: linear-gradient(135deg, #ffe5e5 0%, #ffd5d5 100%);
+  border: 2px solid #e74c3c;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.injury-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  animation: pulse-injured 2s ease-in-out infinite;
+}
+
+.injury-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.injury-text strong {
+  color: #c0392b;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.injury-text span {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-style: italic;
+}
+
 /* Dato curioso */
 .player-fun-fact {
   display: flex;
@@ -573,6 +653,17 @@
   transform: translateY(-3px);
   box-shadow: 0 12px 35px rgba(197, 162, 60, 0.5);
   background: linear-gradient(135deg, #d4b942 0%, var(--dorado) 100%);
+}
+
+/* Animaciones */
+@keyframes pulse-injured {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* Responsive Design */

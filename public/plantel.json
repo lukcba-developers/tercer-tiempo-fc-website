@@ -145,7 +145,8 @@
       "foto": "/fotos-jugadores/lucas-benavidez.jpg",
       "descripcion": "Arquero valiente como guerrero espartano. Se tira a los pies, vuela de palo a palo y no le tiene miedo a nada. **Cuando ataja penales, los delanteros ya saben que la tienen difícil**. Reflejo felino y coraje de 300, culia'o.",
       "descripcionCorta": "Valiente como espartano, vuela como gato",
-      "activo": true
+      "activo": true,
+      "lesionado": true
     },
     {
       "id": 12,
@@ -161,16 +162,42 @@
       "email": "Pola25577@gmail.com",
       "telefono": "39174872",
       "activo": true
+    },
+    {
+      "id": 13,
+      "nombre": "Tomás",
+      "apellido": "Prado",
+      "nombreCompleto": "Tomás Prado",
+      "apodo": "Prado",
+      "posicion": "Arquero",
+      "numero": 12,
+      "foto": "/fotos-jugadores/tomas-prado.jpg",
+      "descripcion": "Arquero seguro bajo los tres palos que no se achica ni con bombardeo. **Te tapa el ángulo, te lee el movimiento y te saca todo con una mano**. Cuando Prado está en el arco, los delanteros ya saben que la van a tener jodida, vo'.",
+      "descripcionCorta": "Seguro bajo los tres palos, no se achica nunca",
+      "activo": true
+    },
+    {
+      "id": 14,
+      "nombre": "Matías",
+      "apellido": "Galindez",
+      "nombreCompleto": "Matías Galindez",
+      "apodo": "El Mila",
+      "posicion": "Mediocampista",
+      "numero": 33,
+      "foto": "/fotos-jugadores/matias-galindez.jpg",
+      "descripcion": "Mediocampista intermitente pero decisivo. Cuando falta, te preguntás dónde está, pero cuando aparece **distribuye más pases que cartero en Navidad**. Toca simple, arma juego y hace que todo fluya. Si llega a venir seguido, no lo para nadie, culia'o.",
+      "descripcionCorta": "Falta seguido, pero cuando viene reparte juego",
+      "activo": true
     }
   ],
   "posiciones": {
-    "Arquero": ["Lucas Benavidez"],
+    "Arquero": ["Lucas Benavidez", "Tomás Prado"],
     "Defensa": ["Cristian Suppo", "Edgar Damian Maldonado", "Diego Farias", "Felipe Mischis", "Eder Gonzalez"],
-    "Mediocampista": ["Marcos Galindez", "Brian Maldonado", "Javier Ezequiel Carranza"],
+    "Mediocampista": ["Marcos Galindez", "Brian Maldonado", "Javier Ezequiel Carranza", "Matías Galindez"],
     "Delantero": ["Pedro Dominguez", "Maico Carranza", "Gabriel Quinteros"]
   },
   "estadisticasEquipo": {
-    "totalJugadores": 12,
+    "totalJugadores": 14,
     "promedioEdad": null,
     "partidosJugados": 7,
     "victorias": 4,
