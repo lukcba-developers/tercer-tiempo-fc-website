@@ -227,20 +227,64 @@
   z-index: 1;
 }
 
-/* Cards de jugadores - Layout horizontal */
+/* Cards de jugadores - Layout horizontal mejorado */
 .player-card {
   background: var(--white);
   border-radius: var(--radius-xl);
-  padding: var(--spacing-lg);
   position: relative;
-  transition: all var(--transition-base);
-  border: 2px solid transparent;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid rgba(45, 90, 61, 0.1);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.08);
+  overflow: visible;
+  isolation: isolate;
+  margin-bottom: var(--spacing-md);
+}
+
+.player-card-inner {
   display: flex;
   flex-direction: row;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
   align-items: flex-start;
+  padding: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+/* Barra superior de estado para lesionados */
+.player-card-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.status-bar-icon {
+  font-size: 1.1rem;
+  animation: pulse-injured 2s ease-in-out infinite;
+}
+
+.status-bar-text {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.player-card.is-injured .player-card-inner {
+  padding-top: calc(var(--spacing-xl) + 40px);
 }
 
 .player-card::before {
@@ -249,10 +293,11 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 5px;
   background: linear-gradient(90deg, var(--verde-claro), var(--dorado), var(--verde-claro));
   transform: scaleX(0);
-  transition: transform var(--transition-base);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
 }
 
 .player-card:hover::before {
@@ -260,8 +305,19 @@
 }
 
 .player-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.12);
+  border-color: var(--verde-claro);
+}
+
+.player-card.is-injured::before {
+  background: linear-gradient(90deg, #e74c3c, #c0392b, #e74c3c);
+}
+
+.player-card.is-injured:hover {
+  border-color: #e74c3c;
 }
 
 /* Tipos de jugadores */
@@ -284,58 +340,119 @@
   opacity: 0.9;
 }
 
-.player-card.injured {
-  border-color: #e74c3c;
-  background: linear-gradient(135deg, var(--white) 0%, #fff5f5 100%);
-  opacity: 0.8;
-  position: relative;
+.player-card.is-injured {
+  border-color: rgba(231, 76, 60, 0.3);
+  background: linear-gradient(135deg, var(--white) 0%, #fffbfb 100%);
 }
 
-.player-card.injured::after {
+.player-card.is-injured::after {
   content: '';
   position: absolute;
-  top: 0;
+  top: 40px;
   left: 0;
   right: 0;
   bottom: 0;
   background: repeating-linear-gradient(
-    45deg,
+    135deg,
     transparent,
-    transparent 10px,
-    rgba(231, 76, 60, 0.03) 10px,
-    rgba(231, 76, 60, 0.03) 20px
+    transparent 20px,
+    rgba(231, 76, 60, 0.015) 20px,
+    rgba(231, 76, 60, 0.015) 40px
   );
   pointer-events: none;
+  z-index: 0;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
 
-.player-card.injured .player-avatar-wrapper {
-  filter: grayscale(50%);
-  opacity: 0.7;
+.player-card.is-injured .player-avatar-photo {
+  filter: grayscale(50%) brightness(0.95);
+  opacity: 0.85;
 }
 
-.player-card.injured .player-name {
-  color: #e74c3c;
+.player-card.is-injured .player-avatar-fallback {
+  filter: grayscale(50%) brightness(0.95);
+  opacity: 0.85;
 }
 
-/* Header del jugador - ahora es left section con avatar */
+.player-card.is-injured .player-name-text {
+  color: #c0392b;
+}
+
+/* Overlay de lesión en el avatar - mejorado */
+.injury-overlay {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border-radius: 50%;
+  border: 4px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 12px rgba(231, 76, 60, 0.5),
+    0 0 0 2px rgba(231, 76, 60, 0.15);
+  z-index: 15;
+  animation: pulse-injured-overlay 2s ease-in-out infinite;
+}
+
+.injury-overlay-icon {
+  font-size: 1.7rem;
+  display: block;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes pulse-injured-overlay {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 4px 12px rgba(231, 76, 60, 0.4),
+      0 0 0 2px rgba(231, 76, 60, 0.1);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 6px 16px rgba(231, 76, 60, 0.6),
+      0 0 0 4px rgba(231, 76, 60, 0.2);
+  }
+}
+
+/* Header del jugador - mejorado */
 .player-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-sm);
+  justify-content: flex-start;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+  width: 140px;
+}
+
+.player-avatar-container {
+  position: relative;
   flex-shrink: 0;
 }
 
-/* Player Avatar - Fotos reales - más grande para layout horizontal */
+/* Player Avatar - diseño mejorado */
 .player-avatar-wrapper {
-  width: 100px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   overflow: hidden;
   background: linear-gradient(135deg, var(--verde-claro) 0%, var(--verde-medio) 100%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all var(--transition-base);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  flex-shrink: 0;
+  border: 3px solid var(--white);
 }
 
 .player-avatar-photo {
@@ -343,6 +460,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  border-radius: 50%;
 }
 
 .player-avatar-fallback {
@@ -368,21 +486,40 @@
 }
 
 .player-card:hover .player-avatar-wrapper {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(74, 140, 99, 0.3);
+  transform: scale(1.06);
+  box-shadow:
+    0 8px 24px rgba(74, 140, 99, 0.25),
+    0 4px 12px rgba(74, 140, 99, 0.15);
 }
 
-.player-badge {
+.player-badge-container {
   flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 var(--spacing-xs);
 }
 
 .status-badge {
-  padding: 6px 12px;
-  border-radius: 15px;
-  font-size: 0.7rem;
-  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  min-width: 100px;
+}
+
+.status-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .status-badge.captain {
@@ -408,67 +545,95 @@
 .status-badge.injured {
   background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
   color: var(--white);
+  font-size: 0.75rem;
+  padding: 8px 16px;
+  box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
   animation: pulse-injured 2s ease-in-out infinite;
 }
 
-/* Contenedor principal de información (lado derecho) */
+/* Contenedor principal de información - mejorado */
 .player-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-lg);
+  min-width: 0;
 }
 
-/* Información del jugador - ahora aligned left */
+/* Información del jugador - diseño mejorado */
 .player-info {
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.player-info-header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
 .player-name {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 800;
   color: var(--verde-oscuro);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.player-name-text {
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .player-nickname {
-  display: block;
-  font-size: 0.95rem;
+  display: inline-block;
+  font-size: 1rem;
   color: var(--dorado);
   font-weight: 600;
   font-style: italic;
-  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.player-position-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }
 
 .player-position {
-  display: inline-block;
-  background: rgba(57, 255, 20, 0.1);
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(57, 255, 20, 0.12) 0%, rgba(74, 140, 99, 0.12) 100%);
   color: var(--verde-medio);
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  border: 1px solid rgba(74, 140, 99, 0.2);
 }
 
 .player-number {
-  display: inline-block;
-  background: var(--dorado);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dorado) 0%, #d4b942 100%);
   color: var(--white);
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
   font-weight: 700;
-  margin-left: 6px;
+  min-width: 36px;
+  box-shadow: 0 2px 6px rgba(197, 162, 60, 0.3);
 }
 
 .player-age {
@@ -478,12 +643,27 @@
   font-weight: 600;
 }
 
+.player-description-container {
+  background: rgba(74, 140, 99, 0.04);
+  border-left: 3px solid var(--verde-claro);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
 .player-description {
   color: var(--texto-secundario);
-  line-height: 1.4;
+  line-height: 1.7;
   font-style: italic;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+.player-description strong {
+  color: var(--verde-oscuro);
+  font-weight: 700;
 }
 
 /* Estadísticas del jugador - más compactas en horizontal */
@@ -534,41 +714,83 @@
 .injury-notice {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  background: linear-gradient(135deg, #ffe5e5 0%, #ffd5d5 100%);
-  border: 2px solid #e74c3c;
+  gap: var(--spacing-md);
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+  border: 2px solid rgba(231, 76, 60, 0.4);
+  border-left: 4px solid #e74c3c;
   border-radius: var(--radius-md);
-  padding: var(--spacing-md);
-  margin: var(--spacing-sm) 0;
+  padding: var(--spacing-md) var(--spacing-lg);
   position: relative;
-  z-index: 1;
+  box-shadow:
+    0 3px 10px rgba(231, 76, 60, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  width: 100%;
+  z-index: 2;
 }
 
-.injury-icon {
-  font-size: 1.5rem;
+.injury-notice::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 15px,
+    rgba(231, 76, 60, 0.02) 15px,
+    rgba(231, 76, 60, 0.02) 30px
+  );
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.injury-notice-icon {
   flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.35);
   animation: pulse-injured 2s ease-in-out infinite;
 }
 
-.injury-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.injury-notice-icon span {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
-.injury-text strong {
+.injury-notice-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.injury-notice-title {
   color: #c0392b;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  line-height: 1.4;
+  margin: 0;
+  display: block;
 }
 
-.injury-text span {
+.injury-notice-description {
   color: #e74c3c;
   font-size: 0.85rem;
   font-weight: 600;
-  font-style: italic;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  margin: 0;
 }
 
 /* Dato curioso */
@@ -660,40 +882,96 @@
   0%,
   100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.7;
+    opacity: 0.75;
+    transform: scale(1.05);
   }
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   /* En mobile, volver a layout vertical */
-  .player-card {
+  .player-card-inner {
     flex-direction: column;
     align-items: center;
     padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+
+  .player-card.is-injured .player-card-inner {
+    padding-top: calc(var(--spacing-lg) + 40px);
   }
 
   .player-header {
-    margin-bottom: var(--spacing-md);
+    margin-bottom: 0;
+    width: auto;
+  }
+
+  .player-avatar-wrapper {
+    width: 100px;
+    height: 100px;
   }
 
   .player-content {
     width: 100%;
+    gap: var(--spacing-md);
   }
 
   .player-info {
-    text-align: center;
     align-items: center;
+  }
+
+  .player-info-header {
+    align-items: center;
+    text-align: center;
   }
 
   .player-name {
     justify-content: center;
+    font-size: 1.25rem;
   }
 
-  .player-description {
+  .player-nickname {
     text-align: center;
+  }
+
+  .player-position-container {
+    justify-content: center;
+  }
+
+  .player-description-container {
+    text-align: center;
+  }
+
+  .injury-notice {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .injury-notice-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .injury-notice-icon span {
+    font-size: 1.4rem;
+  }
+
+  .injury-notice-content {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .injury-notice-title {
+    font-size: 0.85rem;
+  }
+
+  .injury-notice-description {
+    font-size: 0.8rem;
   }
 
   .stats-grid {
@@ -741,8 +1019,23 @@
     width: 200px;
   }
 
-  .player-card {
+  .player-card-inner {
     padding: var(--spacing-md);
+  }
+
+  .player-card.is-injured .player-card-inner {
+    padding-top: calc(var(--spacing-md) + 40px);
+  }
+
+  .player-avatar-wrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .status-badge {
+    font-size: 0.7rem;
+    padding: 8px 12px;
+    min-width: 90px;
   }
 
   .join-team-btn {

@@ -7,24 +7,24 @@ const Matches = () => {
   const recentResults = [
     {
       id: 1,
-      rival: 'Pampa FC',
-      resultado: '7 - 0',
-      fecha: 'Sáb 27/09',
+      rival: 'El Gallo',
+      resultado: '7 - 4',
+      fecha: 'Sáb 15/11',
       ganado: true,
     },
     {
       id: 2,
-      rival: 'Basile',
-      resultado: '4 - 3',
-      fecha: 'Sáb 20/09',
+      rival: 'Algo Tranqui',
+      resultado: '8 - 2',
+      fecha: 'Sáb 08/11',
       ganado: true,
     },
     {
       id: 3,
-      rival: 'La Vecchia Signora',
-      resultado: '0 - 3',
-      fecha: 'Sáb 13/09',
-      ganado: false,
+      rival: 'Notti Pa',
+      resultado: '3 - 3',
+      fecha: 'Sáb 01/11',
+      ganado: null,
     },
   ];
 
@@ -38,30 +38,47 @@ const Matches = () => {
         <div className="results-summary">
           <div className="summary-stats">
             <div className="stat-box">
-              <span className="stat-number">3</span>
+              <span className="stat-number">7</span>
               <span className="stat-label">Victorias</span>
             </div>
             <div className="stat-box">
-              <span className="stat-number">2</span>
+              <span className="stat-number">3</span>
               <span className="stat-label">Derrotas</span>
             </div>
             <div className="stat-box">
-              <span className="stat-number">4º</span>
+              <span className="stat-number">3º</span>
               <span className="stat-label">Posición</span>
             </div>
             <div className="stat-box">
-              <span className="stat-number">26</span>
+              <span className="stat-number">51</span>
               <span className="stat-label">Goles a favor</span>
             </div>
           </div>
 
           <div className="recent-matches">
             {recentResults.map((partido) => (
-              <div key={partido.id} className={`match-result ${partido.ganado ? 'win' : 'loss'}`}>
+              <div
+                key={partido.id}
+                className={`match-result ${
+                  partido.ganado === null ? 'draw' : partido.ganado ? 'win' : 'loss'
+                }`}
+              >
                 <div className="match-result-header">
                   <span className="match-date">{partido.fecha}</span>
-                  <span className={`match-badge ${partido.ganado ? 'badge-win' : 'badge-loss'}`}>
-                    {partido.ganado ? '✅ Victoria' : '❌ Derrota'}
+                  <span
+                    className={`match-badge ${
+                      partido.ganado === null
+                        ? 'badge-draw'
+                        : partido.ganado
+                          ? 'badge-win'
+                          : 'badge-loss'
+                    }`}
+                  >
+                    {partido.ganado === null
+                      ? '⚖️ Empate'
+                      : partido.ganado
+                        ? '✅ Victoria'
+                        : '❌ Derrota'}
                   </span>
                 </div>
                 <div className="match-result-teams">
