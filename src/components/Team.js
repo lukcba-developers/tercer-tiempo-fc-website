@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useTeamFilters } from '../hooks';
 import { useJsonData } from '../hooks/useJsonData';
 import { validatePlantelJSON } from '../utils/jsonValidation';
-import { mapTeamData, POSITION_FILTER_OPTIONS, getStatusBadge, getStatLabel } from '../utils/team';
+import { mapTeamData, POSITION_FILTER_OPTIONS, getStatusBadge } from '../utils/team';
 import PlayerCard from './Team/PlayerCard';
 import AccordionTeam from './Team/AccordionTeam';
 import FadeIn from './FadeIn';
@@ -124,20 +124,11 @@ const Team = () => {
 
         {/* Renderizado condicional según modo de vista */}
         {viewMode === 'accordion' ? (
-          <AccordionTeam
-            members={teamMembers}
-            getStatusBadge={getStatusBadge}
-            getStatLabel={getStatLabel}
-          />
+          <AccordionTeam members={teamMembers} getStatusBadge={getStatusBadge} />
         ) : (
           <div className="team-grid">
             {filteredMembers.map((member) => (
-              <PlayerCard
-                key={member.id}
-                member={member}
-                getStatusBadge={getStatusBadge}
-                getStatLabel={getStatLabel}
-              />
+              <PlayerCard key={member.id} member={member} getStatusBadge={getStatusBadge} />
             ))}
           </div>
         )}

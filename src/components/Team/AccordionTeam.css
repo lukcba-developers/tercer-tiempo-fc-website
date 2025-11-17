@@ -1,9 +1,9 @@
 .accordion-team {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   max-width: 1200px;
-  margin: var(--spacing-xl) auto 0;
+  margin: var(--spacing-lg) auto 0;
 }
 
 .accordion-section {
@@ -75,13 +75,51 @@
 }
 
 .accordion-content {
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
   animation: slideDown 0.3s ease;
-  background: var(--white);
+  background: linear-gradient(135deg, var(--white) 0%, rgba(74, 140, 99, 0.02) 100%);
   border: 2px solid var(--verde-medio);
   border-top: none;
   border-bottom-left-radius: 12px;
   border-bottom-right-radius: 12px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Indicador de scroll */
+.accordion-content::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Scrollbar personalizado para accordion */
+.accordion-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.accordion-content::-webkit-scrollbar-track {
+  background: rgba(74, 140, 99, 0.1);
+  border-radius: 4px;
+}
+
+.accordion-content::-webkit-scrollbar-thumb {
+  background: var(--verde-medio);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.accordion-content::-webkit-scrollbar-thumb:hover {
+  background: var(--verde-oscuro);
 }
 
 @keyframes slideDown {
@@ -96,19 +134,87 @@
 }
 
 .players-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Tarjetas más compactas en accordion */
+.accordion-content .player-card {
+  min-height: auto;
+}
+
+.accordion-content .player-card-inner {
+  padding: var(--spacing-md) var(--spacing-lg);
+  gap: var(--spacing-lg);
+}
+
+.accordion-content .player-avatar-wrapper {
+  width: 90px;
+  height: 90px;
+}
+
+.accordion-content .injury-overlay {
+  width: 38px;
+  height: 38px;
+  top: -4px;
+  right: -4px;
+}
+
+.accordion-content .injury-overlay-icon {
+  font-size: 1.3rem;
+}
+
+.accordion-content .player-header {
+  width: 110px;
+}
+
+.accordion-content .player-content {
+  gap: var(--spacing-sm);
+}
+
+.accordion-content .player-description-container {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.accordion-content .player-name {
+  font-size: 1.2rem;
+}
+
+.accordion-content .injury-notice {
+  padding: var(--spacing-md);
+}
+
+.accordion-content .injury-notice-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.accordion-content .injury-notice-icon span {
+  font-size: 1.5rem;
+}
+
+.accordion-content .player-card-status-bar {
+  height: 32px;
+}
+
+.accordion-content .status-bar-text {
+  font-size: 0.8rem;
+}
+
+.accordion-content .player-card.is-injured .player-card-inner {
+  padding-top: calc(var(--spacing-md) + 32px);
 }
 
 /* Mobile optimization */
 @media (max-width: 768px) {
   .accordion-team {
-    gap: var(--spacing-xs);
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
   }
 
   .accordion-header {
-    padding: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
     font-size: var(--font-size-md);
   }
 
@@ -122,18 +228,34 @@
 
   .accordion-content {
     padding: var(--spacing-sm);
+    max-height: 500px;
   }
 
   .players-grid {
-    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+
+  .accordion-content .player-card-inner {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .accordion-content .player-avatar-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .accordion-content .player-header {
+    width: 95px;
+  }
+
+  .accordion-content .player-name {
+    font-size: 1.1rem;
+  }
+
+  .accordion-content .injury-notice {
+    padding: var(--spacing-sm);
     gap: var(--spacing-sm);
-  }
-}
-
-/* Tablet */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .players-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

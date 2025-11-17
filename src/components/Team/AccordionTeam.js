@@ -10,7 +10,7 @@ const POSITION_CONFIG = {
   FWD: { emoji: '🎯', label: 'Delanteros' },
 };
 
-const AccordionTeam = ({ members, getStatusBadge, getStatLabel }) => {
+const AccordionTeam = ({ members, getStatusBadge }) => {
   // Agrupar por posición
   const groupedMembers = members.reduce((acc, member) => {
     const position = member.position;
@@ -63,12 +63,7 @@ const AccordionTeam = ({ members, getStatusBadge, getStatLabel }) => {
               <div className="accordion-content">
                 <div className="players-grid">
                   {players.map((player) => (
-                    <PlayerCard
-                      key={player.id}
-                      member={player}
-                      getStatusBadge={getStatusBadge}
-                      getStatLabel={getStatLabel}
-                    />
+                    <PlayerCard key={player.id} member={player} getStatusBadge={getStatusBadge} />
                   ))}
                 </div>
               </div>
@@ -93,7 +88,6 @@ AccordionTeam.propTypes = {
     })
   ).isRequired,
   getStatusBadge: PropTypes.func.isRequired,
-  getStatLabel: PropTypes.func.isRequired,
 };
 
 export default AccordionTeam;
