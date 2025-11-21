@@ -195,7 +195,7 @@
       "apellido": "Oviedo",
       "nombreCompleto": "Mauricio Oviedo",
       "apodo": "El Bocón",
-      "posicion": "Mediocampista",
+      "posicion": "Delantero",
       "numero": null,
       "foto": "/fotos-jugadores/mauricio-oviedo.jpg",
       "descripcion": "El más bocón del equipo, no se calla nunca. **Te habla antes del partido, durante el partido, en el entretiempo, después del partido y hasta por WhatsApp a las 3 AM**. Puede que no sea Messi, pero habla más que comentarista de ESPN. Si te toca marcarlo, preparate para escuchar boludeces toda la cancha. Lo queremos igual, culia'o.",
@@ -206,8 +206,8 @@
   "posiciones": {
     "Arquero": ["Lucas Benavidez", "Tomás Prado"],
     "Defensa": ["Cristian Suppo", "Edgar Damian Maldonado", "Diego Farias", "Felipe Mischis", "Eder Gonzalez"],
-    "Mediocampista": ["Marcos Galindez", "Brian Maldonado", "Javier Ezequiel Carranza", "Matías Galindez", "Mauricio Oviedo"],
-    "Delantero": ["Pedro Dominguez", "Maico Carranza", "Gabriel Quinteros"]
+    "Mediocampista": ["Marcos Galindez", "Brian Maldonado", "Javier Ezequiel Carranza", "Matías Galindez"],
+    "Delantero": ["Pedro Dominguez", "Maico Carranza", "Gabriel Quinteros", "Mauricio Oviedo"]
   },
   "estadisticasEquipo": {
     "totalJugadores": 15,
