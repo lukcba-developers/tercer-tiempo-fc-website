@@ -1,24 +1,32 @@
 {
   "jugadorActual": {
-    "nombre": "Gabriel Quinteros",
-    "apodo": "El Huracán",
-    "posicion": "Delantero",
-    "foto": "/fotos-jugadores/gabriel-quinteros.jpg",
-    "partidosJugados": 10,
-    "goles": 1,
-    "asistencias": 2,
-    "rendimiento": 92,
-    "laRompioPor": "¡Imparable! 1 gol, 2 asistencias y corrió como un guerrero toda la cancha. El Huracán arrasó con todo, che.",
-    "fecha": "2025-11-14"
+    "nombre": "Mauricio Oviedo",
+    "apodo": "El Bocón",
+    "posicion": "Mediocampista",
+    "foto": "/fotos-jugadores/mauricio-oviedo.jpg",
+    "partidosJugados": 8,
+    "goles": 2,
+    "asistencias": 1,
+    "rendimiento": 88,
+    "laRompioPor": "¡Imposible pero cierto! El más bocón del equipo metió 2 goles y 1 asistencia. Entre cargada y cargada al rival, se dio tiempo para la romper. Los defensores no sabían si marcarlo o pedirle que se calle. Lo peor es que jugó bien, culia'o.",
+    "fecha": "2025-11-21"
   },
   "cracksAnteriores": [
+    {
+      "nombre": "Gabriel Quinteros",
+      "apodo": "El Huracán",
+      "iniciales": "GQ",
+      "foto": "/fotos-jugadores/gabriel-quinteros.jpg",
+      "destacadoPor": "1 gol, 2 asistencias y corrió toda la cancha",
+      "semanasPasadas": 1
+    },
     {
       "nombre": "Marcos Galindez",
       "apodo": "El Pela",
       "iniciales": "MG",
       "foto": "/fotos-jugadores/marcos-galindez.jpg",
       "destacadoPor": "Volante total: 1 gol y 1 asistencia",
-      "semanasPasadas": 1
+      "semanasPasadas": 2
     },
     {
       "nombre": "Eder Gonzalez",
